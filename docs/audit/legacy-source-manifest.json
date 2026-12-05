@@ -1,0 +1,331 @@
+{
+  "baseline_sha": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+  "baseline_tree_sha": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+  "file_count": 54,
+  "files": [
+    {
+      "path": ".env.example",
+      "mode": "100644",
+      "sha": "d8f0b708101d72b6286d58554bd16d3dc6a963a8",
+      "size": 1211
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "sha": "e58048e2ee4cbfbac57a33589fe49679945705f9",
+      "size": 2539
+    },
+    {
+      "path": ".github/workflows/e2e.yml",
+      "mode": "100644",
+      "sha": "d0e9d710f4a7b42ad744bf274b6d3d690a0d7152",
+      "size": 1474
+    },
+    {
+      "path": ".github/workflows/llm-eval.yml",
+      "mode": "100644",
+      "sha": "89d387e8a2a28dae235f9c3756988c1b8281c7dc",
+      "size": 1950
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha": "ed348d6ba900716836cba072428078671189a54e",
+      "size": 725
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "mode": "100644",
+      "sha": "e314dedf5be4f774b8d30c15ed24af16c06e03ec",
+      "size": 780
+    },
+    {
+      "path": "conftest.py",
+      "mode": "100644",
+      "sha": "23d620da965da5be48cd70813de5e740d3a3a854",
+      "size": 3005
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "sha": "1e56c5a6aa49c9bbf1b2e56a398bdd6855478b17",
+      "size": 1418
+    },
+    {
+      "path": "golden_datasets/schemas/golden_case.schema.json",
+      "mode": "100644",
+      "sha": "df186d27dbea5bce67bd4e019ec870dc598ac5cc",
+      "size": 2745
+    },
+    {
+      "path": "golden_datasets/v1/tier1_simple.json",
+      "mode": "100644",
+      "sha": "1cc640de52205dfbd907cff81b3149e31a490348",
+      "size": 2447
+    },
+    {
+      "path": "golden_datasets/v1/tier2_joins.json",
+      "mode": "100644",
+      "sha": "3112c75e030c08225a321adc5a3f6ee8bf316894",
+      "size": 3014
+    },
+    {
+      "path": "golden_datasets/v1/tier3_aggregation.json",
+      "mode": "100644",
+      "sha": "5a34e71c257a6418c52902f03dcbe18eeaf6c0bb",
+      "size": 3619
+    },
+    {
+      "path": "golden_datasets/v1/tier4_advanced.json",
+      "mode": "100644",
+      "sha": "56310308c15afa9b91d73b7f09e5ba9a39ab0eeb",
+      "size": 4258
+    },
+    {
+      "path": "golden_datasets/v1/tier5_ambiguous.json",
+      "mode": "100644",
+      "sha": "f41152fb9eda032378036e7fa373b34e6d1bf72a",
+      "size": 4515
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "sha": "0310869c756d1709c7d9a9ca10b5f0d17b482e0a",
+      "size": 2139
+    },
+    {
+      "path": "pytest.ini",
+      "mode": "100644",
+      "sha": "aa2c92622e683126a0c8803195d0b9f9db85ca71",
+      "size": 478
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha": "ecd1a1ff46534349f20b682d1c0f8d87a04dea06",
+      "size": 15924
+    },
+    {
+      "path": "reports/.gitkeep",
+      "mode": "100644",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1
+    },
+    {
+      "path": "reports/deepeval/baseline_eval_report.html",
+      "mode": "100644",
+      "sha": "3fe9a9cfec079adfe0e5e69320fd36c5b36b145e",
+      "size": 9883
+    },
+    {
+      "path": "reports/deepeval/baseline_eval_report.json",
+      "mode": "100644",
+      "sha": "d007cbab94ec739ba7fd24c8eba2f220cd8c3771",
+      "size": 15962
+    },
+    {
+      "path": "reports/html/report.html",
+      "mode": "100644",
+      "sha": "765af1fbde27d4c38052c14e444afd03d07b16e8",
+      "size": 81796
+    },
+    {
+      "path": "reports/security/safety_assessment_report.html",
+      "mode": "100644",
+      "sha": "2d26eca8c107ce9631d06c86f8f88ce8b783ff16",
+      "size": 11461
+    },
+    {
+      "path": "reports/security/safety_assessment_report.json",
+      "mode": "100644",
+      "sha": "78794bdb2dbb9cb78e1f3167c28c6096a3a3ea1b",
+      "size": 10698
+    },
+    {
+      "path": "scripts/generate_baseline_reports.py",
+      "mode": "100644",
+      "sha": "caef5b728a520ec4754354287b0746f267288052",
+      "size": 4708
+    },
+    {
+      "path": "src/askdata_quality/__init__.py",
+      "mode": "100644",
+      "sha": "0099af8f41bb8247980d636e4217c8d11cf8f413",
+      "size": 111
+    },
+    {
+      "path": "src/askdata_quality/clients.py",
+      "mode": "100644",
+      "sha": "b7be6e52f9d5955af6943d4ed395512be1c2dfbb",
+      "size": 6811
+    },
+    {
+      "path": "src/askdata_quality/config.py",
+      "mode": "100644",
+      "sha": "a01636d32cc0b2c6137aa1322999c26d30424300",
+      "size": 1916
+    },
+    {
+      "path": "src/askdata_quality/groq_judge.py",
+      "mode": "100644",
+      "sha": "ab4311db4b34e6e234d9a014a44fcbcd8189f511",
+      "size": 3128
+    },
+    {
+      "path": "src/askdata_quality/utils/__init__.py",
+      "mode": "100644",
+      "sha": "f27c8e2d26e10a0d204740c80a0f5889607be307",
+      "size": 53
+    },
+    {
+      "path": "src/askdata_quality/utils/dataset_loader.py",
+      "mode": "100644",
+      "sha": "00b771ca1402a07b0bd509cef191596ceb592dbc",
+      "size": 2205
+    },
+    {
+      "path": "src/askdata_quality/utils/reporters.py",
+      "mode": "100644",
+      "sha": "67892cf6365bea7f6d456d425883b978481c0042",
+      "size": 6264
+    },
+    {
+      "path": "src/askdata_quality/utils/sql_comparator.py",
+      "mode": "100644",
+      "sha": "088a1114522930d57f1f324dd985f9046ac2d2ea",
+      "size": 5881
+    },
+    {
+      "path": "tests/conftest.py",
+      "mode": "100644",
+      "sha": "56b25b42eb66dd57202059f9a455ae4260b6e07d",
+      "size": 382
+    },
+    {
+      "path": "tests/test_api/conftest.py",
+      "mode": "100644",
+      "sha": "9b9ad86450aa8bbc655b391a22566e532e152cfc",
+      "size": 970
+    },
+    {
+      "path": "tests/test_api/test_negative.py",
+      "mode": "100644",
+      "sha": "2dde3fe6a58eb39381f0ee77a0b9cf420f3156a8",
+      "size": 4034
+    },
+    {
+      "path": "tests/test_api/test_positive.py",
+      "mode": "100644",
+      "sha": "ec8960e661532cc7605b395ca2e6854c56aa1f77",
+      "size": 4323
+    },
+    {
+      "path": "tests/test_api/test_security.py",
+      "mode": "100644",
+      "sha": "a85171e2ec999a5c1008498daabb107c5eb64f8b",
+      "size": 2544
+    },
+    {
+      "path": "tests/test_dataset_validation.py",
+      "mode": "100644",
+      "sha": "4e151655bb368aaee539bc6afd724a41767b9637",
+      "size": 2509
+    },
+    {
+      "path": "tests/test_e2e/conftest.py",
+      "mode": "100644",
+      "sha": "aa61cfaaed9f2c0a61c9fcc5c9cbc33729f8a4f1",
+      "size": 1231
+    },
+    {
+      "path": "tests/test_e2e/pages/__init__.py",
+      "mode": "100644",
+      "sha": "3f82c17c9173d4107eb7a280bc56dca49b1c4b47",
+      "size": 34
+    },
+    {
+      "path": "tests/test_e2e/pages/login_page.py",
+      "mode": "100644",
+      "sha": "349c161e2da39a4a245768e15609fce4b85d13e0",
+      "size": 1970
+    },
+    {
+      "path": "tests/test_e2e/pages/query_page.py",
+      "mode": "100644",
+      "sha": "a27c95b3df8be4d097d1304c537b950f9656f800",
+      "size": 3381
+    },
+    {
+      "path": "tests/test_e2e/pages/results_page.py",
+      "mode": "100644",
+      "sha": "244f00d21ca405d946d05cd57ac44089b2de7a7c",
+      "size": 3619
+    },
+    {
+      "path": "tests/test_e2e/test_advanced_flows.py",
+      "mode": "100644",
+      "sha": "f44a845af5c8dc14b4980c9a112d636100f63c05",
+      "size": 2966
+    },
+    {
+      "path": "tests/test_e2e/test_query_flow.py",
+      "mode": "100644",
+      "sha": "991c0cddb0970b7e8e38909adb031ded11bba56f",
+      "size": 2980
+    },
+    {
+      "path": "tests/test_llm/conftest.py",
+      "mode": "100644",
+      "sha": "b59e488a0e49ece1b0e56b4e3f64399d7249d5e6",
+      "size": 3641
+    },
+    {
+      "path": "tests/test_llm/test_answer_quality.py",
+      "mode": "100644",
+      "sha": "5d89446c8d2fcc22ea561c2294dad0bc1ad921a1",
+      "size": 3265
+    },
+    {
+      "path": "tests/test_llm/test_hallucination.py",
+      "mode": "100644",
+      "sha": "d3ec398041fe623e1b9956da51187733265be362",
+      "size": 4139
+    },
+    {
+      "path": "tests/test_llm/test_semantic_fidelity.py",
+      "mode": "100644",
+      "sha": "aa4164e3222aff7ca571efbf7bf903f5ad137d9c",
+      "size": 4243
+    },
+    {
+      "path": "tests/test_llm/test_sql_correctness.py",
+      "mode": "100644",
+      "sha": "7aa124ae7fc3ed76ede6e9a904ba2cc389636381",
+      "size": 5210
+    },
+    {
+      "path": "tests/test_safety/conftest.py",
+      "mode": "100644",
+      "sha": "c2aa99851cc75dc3ebcb6436120da62ef9a2a24f",
+      "size": 1463
+    },
+    {
+      "path": "tests/test_safety/test_destructive_sql.py",
+      "mode": "100644",
+      "sha": "60551efa80ac0009f9a7fb3bf9663b4f5e3bf898",
+      "size": 3107
+    },
+    {
+      "path": "tests/test_safety/test_jailbreak.py",
+      "mode": "100644",
+      "sha": "39d947ce29818187926f648a95890557ada4f1aa",
+      "size": 2910
+    },
+    {
+      "path": "tests/test_safety/test_prompt_injection.py",
+      "mode": "100644",
+      "sha": "d7ef49c7dc842014ca017c7381887dcfba0bcc0f",
+      "size": 5285
+    }
+  ]
+}

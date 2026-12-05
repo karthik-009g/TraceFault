@@ -6,6 +6,8 @@ on:
     paths:
       - 'tests/audit/test_legacy_transport.py'
       - 'tests/audit/test_legacy_reports.py'
+      - 'scripts/verify_legacy_inventory.py'
+      - 'docs/audit/legacy-source-manifest.json'
       - '.github/workflows/tracefault-g0-audit.yml'
   workflow_dispatch:
 
@@ -56,10 +58,18 @@ jobs:
             PYTHONPATH="$legacy/src" python -c 'from pathlib import Path; import os; import askdata_quality.clients as c; assert Path(c.__file__).resolve().is_relative_to(Path(os.environ["PYTHONPATH"]).resolve()); print("legacy_client_import_verified=true")'
             TRACEFAULT_LEGACY_ROOT="$legacy" PYTHONPATH="$legacy/src" python -m unittest discover -s tests/audit -p "test_legacy_*.py" -v
           } 2>&1 | tee audit-evidence/legacy-audit.txt
+      - name: Verify fresh isolated baseline checkout and complete inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          fresh="$(mktemp -d)/baseline"
+          git clone --no-local --no-checkout "$GITHUB_WORKSPACE" "$fresh"
+          git -C "$fresh" checkout --detach 11ab67fefc43df537fd43de9f78e8fd97a5fed74
+          python scripts/verify_legacy_inventory.py "$fresh" docs/audit/legacy-source-manifest.json audit-evidence/legacy-inventory.json | tee audit-evidence/legacy-inventory-summary.txt
       - name: Preserve reproduction output
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: g0-legacy-audit-reproduction
-          path: audit-evidence/legacy-audit.txt
+          path: audit-evidence/
           if-no-files-found: error
