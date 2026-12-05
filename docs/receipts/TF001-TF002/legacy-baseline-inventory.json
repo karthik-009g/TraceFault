@@ -1,0 +1,78 @@
+{
+  "schema_version": "provisional-G0-1",
+  "checkpoints": [
+    "TF001",
+    "TF002"
+  ],
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "formal_acceptance_status": "PENDING_LEDGER_FREEZE_TF007",
+  "tested_sha": "aaf66d9e5a4f9baaa0c76bf5bbb72a46612835e9",
+  "baseline_commit": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+  "baseline_tree": "66c5f346d8a342f88581d02cee0ae1713c9e53fe",
+  "verification": {
+    "workflow_run_id": 47560844164,
+    "job_id": 145801511101,
+    "workflow_conclusion": "success",
+    "run_started_at": "2026-12-05T19:39:26Z",
+    "run_completed_at": "2026-12-05T19:39:37Z",
+    "command": "git clone --no-local --no-checkout \"$GITHUB_WORKSPACE\" \"$fresh\"; git -C \"$fresh\" checkout --detach 11ab67fefc43df537fd43de9f78e8fd97a5fed74; python scripts/verify_legacy_inventory.py \"$fresh\" docs/audit/legacy-source-manifest.json audit-evidence/legacy-inventory.json",
+    "clean_checkout_verified": true,
+    "git_fsck_exit_zero": true,
+    "tracked_files_verified": 54,
+    "python_files_parsed": 32,
+    "static_test_functions": 59,
+    "legacy_case_count": 25,
+    "tier_count": 5,
+    "workflow_count": 3,
+    "regression_tests_passed": 13,
+    "regression_tests_failed": 0,
+    "artifact": {
+      "id": 15949208508,
+      "name": "g0-legacy-audit-reproduction",
+      "size_bytes": 10126,
+      "github_reported_zip_digest": "sha256:d1e9950638f97971fbcf9b8db9bef7e630b9ff6a9753bb011f9f7cfa1d72264c",
+      "verification_scope": "Run logs, artifact ID, size and GitHub-reported digest verified; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "historical_ci": {
+    "baseline_run": 44116630706,
+    "api": {
+      "job": 134156891713,
+      "passed": 20,
+      "xfailed": 3
+    },
+    "safety": {
+      "job": 134156891603,
+      "passed": 30
+    },
+    "lint": {
+      "job": 134156351814,
+      "conclusion": "success"
+    },
+    "llm": {
+      "run": 44058970985,
+      "job": 133955532465,
+      "source_sha": "92048ab46a78f3869b0ed6d6f2ff16c7c3817225",
+      "collected": 25,
+      "passed": 0,
+      "failed": 1,
+      "remaining_not_executed": 24,
+      "conclusion": "failure",
+      "cause": "empty authorization header / connection error"
+    }
+  },
+  "prior_failure": {
+    "run": 47560793042,
+    "job": 145801343348,
+    "sha": "5c193c48adb145222d93d1efbac1bf8905d6dae7",
+    "cause": "Manifest incorrectly used tree endpoint response's commit SHA in place of actual root tree SHA; all 54 entries cross-checked against actual tree endpoint before correction.",
+    "corrected_sha": "aaf66d9e5a4f9baaa0c76bf5bbb72a46612835e9"
+  },
+  "limitations": [
+    "GitHub runner isolated clone, not owner's workstation; uncommitted local work not inspected.",
+    "59 static test functions is not a collected or executed test count.",
+    "Source and fixture inventory complete at pinned baseline; historical tests and reports do not establish genuine SUT quality.",
+    "No TF005 work, no changes to AskData, no new V3 core implementation or live provider calls. Formal gate acceptance deferred to frozen ledger."
+  ]
+}
