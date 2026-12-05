@@ -1,0 +1,62 @@
+{
+  "schema_version": "provisional-G0-1",
+  "checkpoint": "TF003",
+  "scope": "Pinned legacy transport defect reproduction (L01-L02)",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "formal_acceptance_status": "PENDING_LEDGER_FREEZE_TF007",
+  "tested_sha": "61b900e410623a4ed74680b636f55cb2b1f45a17",
+  "legacy_sha": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+  "source_blobs": {
+    "src/askdata_quality/clients.py": "b7be6e52f9d5955af6943d4ed395512be1c2dfbb",
+    "src/askdata_quality/utils/sql_comparator.py": "088a1114522930d57f1f324dd985f9046ac2d2ea"
+  },
+  "verification": {
+    "mode": "FIXTURE",
+    "transport": "httpx.MockTransport",
+    "command": "PYTHONPATH=\"$legacy/src\" python -m unittest discover -s tests/audit -p test_legacy_transport.py -v",
+    "workflow_run_id": 47543770158,
+    "job_id": 145747675745,
+    "workflow_conclusion": "success",
+    "verified_job_log": "https://github.com/karthik-009g/TraceFault/actions/runs/47543770158/job/145747675745",
+    "actual_run_started_at": "2026-12-05T16:44:39Z",
+    "run_completed_at": "2026-12-05T16:44:52Z",
+    "python": "3.11.18",
+    "httpx": "0.28.1",
+    "sqlparse": "0.5.3",
+    "import_path_verified": true,
+    "source_blob_checks_passed": true,
+    "tests_executed": 8,
+    "tests_passed": 8,
+    "tests_failed": 0,
+    "unittest_elapsed_seconds": 0.051,
+    "external_sut_or_provider_calls": 0,
+    "observed_log_lines": [
+      "candidate=61b900e410623a4ed74680b636f55cb2b1f45a17",
+      "legacy_base=11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+      "client_blob=b7be6e52f9d5955af6943d4ed395512be1c2dfbb",
+      "comparator_blob=088a1114522930d57f1f324dd985f9046ac2d2ea",
+      "legacy_client_import_verified=true",
+      "Ran 8 tests in 0.051s",
+      "OK"
+    ],
+    "artifact": {
+      "id": 15942572926,
+      "name": "g0-legacy-transport-reproduction",
+      "size_bytes": 875,
+      "github_reported_zip_digest": "sha256:5cc5b4bf654d00d4847ec5fb338623c34a04cd749c6c422212d3265462a87038",
+      "verification_scope": "Artifact existence, size and GitHub-reported digest verified through run artifact metadata; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "findings": [
+    "L01: legacy health check converts connection failures and timeouts to synthetic HTTP 200.",
+    "L02: legacy page, query and raw-query calls synthesize success on controlled connection errors/timeouts; submit_query substitutes synthetic success for HTTP 408/504.",
+    "Explicit fixture mode performs no transport call; controlled 200/401/429/503 query responses are preserved."
+  ],
+  "limitations": [
+    "Historical defect reproduction, not a fix or real AskData capability/security result.",
+    "Full local clone unavailable in chat execution environment due to DNS failure; CI checked out and extracted the pinned source.",
+    "TF004 report/comparator reproduction, TF005 real integration, TF006 provenance relabeling, TF007 frozen acceptance ledger and other G0 obligations remain open.",
+    "No weighted progress established before ledger freeze. No delivery gate accepted. No merge or deployment."
+  ]
+}
