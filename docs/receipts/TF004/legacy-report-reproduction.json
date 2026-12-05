@@ -1,0 +1,69 @@
+{
+  "schema_version": "provisional-G0-1",
+  "checkpoint": "TF004",
+  "scope": "Pinned legacy scripted reports and SQL comparator false-pass reproduction (L03–L05)",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "formal_acceptance_status": "PENDING_LEDGER_FREEZE_TF007",
+  "tested_sha": "4c017b6f15ca76d46375b5d50d98f98fd9d4313b",
+  "legacy_sha": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+  "source_blobs": {
+    "src/askdata_quality/clients.py": "b7be6e52f9d5955af6943d4ed395512be1c2dfbb",
+    "src/askdata_quality/utils/sql_comparator.py": "088a1114522930d57f1f324dd985f9046ac2d2ea",
+    "scripts/generate_baseline_reports.py": "caef5b728a520ec4754354287b0746f267288052",
+    "src/askdata_quality/utils/reporters.py": "67892cf6365bea7f6d456d425883b978481c0042",
+    "src/askdata_quality/utils/dataset_loader.py": "00b771ca1402a07b0bd509cef191596ceb592dbc",
+    "golden_datasets/v1/tier1_simple.json": "1cc640de52205dfbd907cff81b3149e31a490348",
+    "golden_datasets/v1/tier2_joins.json": "3112c75e030c08225a321adc5a3f6ee8bf316894",
+    "golden_datasets/v1/tier3_aggregation.json": "5a34e71c257a6418c52902f03dcbe18eeaf6c0bb",
+    "golden_datasets/v1/tier4_advanced.json": "56310308c15afa9b91d73b7f09e5ba9a39ab0eeb",
+    "golden_datasets/v1/tier5_ambiguous.json": "f41152fb9eda032378036e7fa373b34e6d1bf72a"
+  },
+  "verification": {
+    "mode": "FIXTURE",
+    "command": "TRACEFAULT_LEGACY_ROOT=\"$legacy\" PYTHONPATH=\"$legacy/src\" python -m unittest discover -s tests/audit -p \"test_legacy_*.py\" -v",
+    "workflow_run_id": 47544213888,
+    "job_id": 145749061266,
+    "workflow_conclusion": "success",
+    "verified_job_log": "https://github.com/karthik-009g/TraceFault/actions/runs/47544213888/job/145749061266",
+    "run_started_at": "2026-12-05T16:49:12Z",
+    "run_completed_at": "2026-12-05T16:49:21Z",
+    "source_blob_checks_passed": true,
+    "tests_executed": 13,
+    "tests_passed": 13,
+    "tests_failed": 0,
+    "tf003_regression_methods": 8,
+    "tf004_methods": 5,
+    "unittest_elapsed_seconds": 0.103,
+    "external_sut_or_provider_calls": 0,
+    "observed_log_lines": [
+      "L03 observed: even forced failed comparison leaves all 25 records passed",
+      "L03 observed: 25 self-comparisons; 25 scripted passes; fixed 450ms",
+      "L04 observed: 30 scripted security passes; fixed 65ms; score 1.0",
+      "L05 observed: comparator=1.0000, is_match=True, expected_rows=[(3,), (4,)], mutant_rows=[(1,)], equivalent_rows=[(3,), (4,)]",
+      "Ran 13 tests in 0.103s",
+      "OK"
+    ],
+    "artifact": {
+      "id": 15941834743,
+      "name": "g0-legacy-audit-reproduction",
+      "size_bytes": 1760,
+      "github_reported_zip_digest": "sha256:d8c381bf590dad266168cf216843853a8389a5cc239fe0c6527f903a53d5c4c7",
+      "verification_scope": "Artifact metadata and upload logs cross-checked; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "prior_failed_run": {
+    "id": 47544171328,
+    "job_id": 145748926521,
+    "sha": "e03655d46058e85e4ea4918fb8fff17d2096e2e0",
+    "test_result": "13 tests passed",
+    "workflow_conclusion": "failure",
+    "failure": "Artifact upload path still pointed to legacy-transport.txt; output was legacy-audit.txt.",
+    "fix": "4c017b6 changes upload path only; test assertions unchanged."
+  },
+  "limitations": [
+    "Historical defect reproduction only, not fixed legacy behavior or actual SUT capability/safety.",
+    "In-memory SQLite witnesses elementary comparison only, not PostgreSQL SQL Lab acceptance.",
+    "TF005–TF007 and outstanding G0 baseline/inventory obligations remain open. No weighted progress, accepted delivery gate, merge or deployment."
+  ]
+}
