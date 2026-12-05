@@ -61,5 +61,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: g0-legacy-audit-reproduction
-          path: audit-evidence/legacy-transport.txt
+          path: audit-evidence/legacy-audit.txt
           if-no-files-found: error
