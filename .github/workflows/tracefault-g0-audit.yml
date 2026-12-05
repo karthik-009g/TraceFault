@@ -1,10 +1,11 @@
-name: TraceFault G0 — pinned legacy transport audit
+name: TraceFault G0 — pinned legacy audit
 
 on:
   push:
     branches: [engineering/tracefault-v3]
     paths:
       - 'tests/audit/test_legacy_transport.py'
+      - 'tests/audit/test_legacy_reports.py'
       - '.github/workflows/tracefault-g0-audit.yml'
   workflow_dispatch:
 
@@ -31,7 +32,7 @@ jobs:
           base=11ab67fefc43df537fd43de9f78e8fd97a5fed74
           mkdir -p audit-evidence
           legacy="$(mktemp -d)"
-          git archive "$base" src/askdata_quality | tar -x -C "$legacy"
+          git archive "$base" src/askdata_quality scripts/generate_baseline_reports.py golden_datasets/v1 | tar -x -C "$legacy"
           {
             echo "candidate=$(git rev-parse HEAD)"
             echo "legacy_base=$base"
@@ -39,15 +40,26 @@ jobs:
             echo "comparator_blob=$(git hash-object "$legacy/src/askdata_quality/utils/sql_comparator.py")"
             test "$(git hash-object "$legacy/src/askdata_quality/clients.py")" = "$(git rev-parse "$base:src/askdata_quality/clients.py")"
             test "$(git hash-object "$legacy/src/askdata_quality/utils/sql_comparator.py")" = "$(git rev-parse "$base:src/askdata_quality/utils/sql_comparator.py")"
+            for path in scripts/generate_baseline_reports.py src/askdata_quality/utils/reporters.py src/askdata_quality/utils/dataset_loader.py; do
+              actual="$(git hash-object "$legacy/$path")"
+              test "$actual" = "$(git rev-parse "$base:$path")"
+              echo "verified_blob=$path:$actual"
+            done
+            for file in "$legacy"/golden_datasets/v1/*.json; do
+              path="${file#"$legacy/"}"
+              actual="$(git hash-object "$file")"
+              test "$actual" = "$(git rev-parse "$base:$path")"
+              echo "verified_blob=$path:$actual"
+            done
             python --version
             python -m pip show httpx sqlparse
             PYTHONPATH="$legacy/src" python -c 'from pathlib import Path; import os; import askdata_quality.clients as c; assert Path(c.__file__).resolve().is_relative_to(Path(os.environ["PYTHONPATH"]).resolve()); print("legacy_client_import_verified=true")'
-            PYTHONPATH="$legacy/src" python -m unittest discover -s tests/audit -p test_legacy_transport.py -v
-          } 2>&1 | tee audit-evidence/legacy-transport.txt
+            TRACEFAULT_LEGACY_ROOT="$legacy" PYTHONPATH="$legacy/src" python -m unittest discover -s tests/audit -p "test_legacy_*.py" -v
+          } 2>&1 | tee audit-evidence/legacy-audit.txt
       - name: Preserve reproduction output
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: g0-legacy-transport-reproduction
+          name: g0-legacy-audit-reproduction
           path: audit-evidence/legacy-transport.txt
           if-no-files-found: error
