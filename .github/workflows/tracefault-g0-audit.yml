@@ -1,0 +1,53 @@
+name: TraceFault G0 — pinned legacy transport audit
+
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'tests/audit/test_legacy_transport.py'
+      - '.github/workflows/tracefault-g0-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  legacy-transport-reproduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install minimal audit dependencies
+        run: python -m pip install httpx==0.28.1 sqlparse==0.5.3
+      - name: Run offline reproduction against exact pinned legacy source
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=11ab67fefc43df537fd43de9f78e8fd97a5fed74
+          mkdir -p audit-evidence
+          legacy="$(mktemp -d)"
+          git archive "$base" src/askdata_quality | tar -x -C "$legacy"
+          {
+            echo "candidate=$(git rev-parse HEAD)"
+            echo "legacy_base=$base"
+            echo "client_blob=$(git hash-object "$legacy/src/askdata_quality/clients.py")"
+            echo "comparator_blob=$(git hash-object "$legacy/src/askdata_quality/utils/sql_comparator.py")"
+            test "$(git hash-object "$legacy/src/askdata_quality/clients.py")" = "$(git rev-parse "$base:src/askdata_quality/clients.py")"
+            test "$(git hash-object "$legacy/src/askdata_quality/utils/sql_comparator.py")" = "$(git rev-parse "$base:src/askdata_quality/utils/sql_comparator.py")"
+            python --version
+            python -m pip show httpx sqlparse
+            PYTHONPATH="$legacy/src" python -c 'from pathlib import Path; import os; import askdata_quality.clients as c; assert Path(c.__file__).resolve().is_relative_to(Path(os.environ["PYTHONPATH"]).resolve()); print("legacy_client_import_verified=true")'
+            PYTHONPATH="$legacy/src" python -m unittest discover -s tests/audit -p test_legacy_transport.py -v
+          } 2>&1 | tee audit-evidence/legacy-transport.txt
+      - name: Preserve reproduction output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g0-legacy-transport-reproduction
+          path: audit-evidence/legacy-transport.txt
+          if-no-files-found: error
