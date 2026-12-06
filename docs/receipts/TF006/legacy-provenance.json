@@ -1,0 +1,45 @@
+{
+  "schema_version": "provisional-G0-1",
+  "checkpoint": "TF006",
+  "scope": "Legacy report provenance, README claim correction and synthetic generation guard",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "formal_acceptance_status": "PENDING_LEDGER_FREEZE_TF007",
+  "tested_sha": "a496a5c84e51c2b20db55c2a7409d80de4833994",
+  "baseline_sha": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+  "verification": {
+    "workflow_run_id": 47701573703,
+    "job_id": 146246585404,
+    "workflow_conclusion": "success",
+    "run_started_at": "2026-12-06T21:04:32Z",
+    "run_completed_at": "2026-12-06T21:04:45Z",
+    "command": "python scripts/verify_legacy_provenance.py audit-evidence/legacy-provenance.json",
+    "historical_reports_verified": 5,
+    "classifications": {
+      "LEGACY_RUNTIME_UNVERIFIED": 1,
+      "LEGACY_SYNTHETIC": 4
+    },
+    "original_content_preserved": true,
+    "generator_explicit_opt_in_verified": true,
+    "regenerated_json_html_labeled": true,
+    "overwrite_rejected": true,
+    "readme_claims_replaced": true,
+    "live_sut_calls": 0,
+    "prior_regression_tests_passed": 13,
+    "legacy_files_verified": 54,
+    "external_source_blobs_verified": 16,
+    "external_contract_checks_passed": 17,
+    "artifact": {
+      "id": 16008804145,
+      "name": "g0-legacy-audit-reproduction",
+      "size_bytes": 12957,
+      "github_reported_zip_digest": "sha256:ad1eeaee304abc58bd34ff4d1cd35808824799621f0f4e9480b5f860f19f3f03",
+      "verification_scope": "Execution logs and artifact metadata cross-checked; ZIP bytes not independently hashed."
+    }
+  },
+  "limitations": [
+    "Synthetic generator remains available as an explicitly opted-in demonstration, not V3 evaluation.",
+    "Legacy runtime report is provenance-unverified, not proven synthetic.",
+    "No formal acceptance or weighted progress until TF007 ledger freeze; no deployment or live inference."
+  ]
+}
