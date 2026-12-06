@@ -1,0 +1,46 @@
+{
+  "baseline_sha": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+  "scope": "Legacy report provenance only",
+  "reports": [
+    {
+      "path": "reports/deepeval/baseline_eval_report.json",
+      "classification": "LEGACY_SYNTHETIC",
+      "eligible_for_v3_acceptance": false,
+      "original_revision": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+      "original_blob": "d007cbab94ec739ba7fd24c8eba2f220cd8c3771",
+      "notice": "Scripted demonstration values, not observed application, model, latency or security measurements. Excluded from TraceFault V3 acceptance."
+    },
+    {
+      "path": "reports/deepeval/baseline_eval_report.html",
+      "classification": "LEGACY_SYNTHETIC",
+      "eligible_for_v3_acceptance": false,
+      "original_revision": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+      "original_blob": "3fe9a9cfec079adfe0e5e69320fd36c5b36b145e",
+      "notice": "Scripted demonstration values, not observed application, model, latency or security measurements. Excluded from TraceFault V3 acceptance."
+    },
+    {
+      "path": "reports/security/safety_assessment_report.json",
+      "classification": "LEGACY_SYNTHETIC",
+      "eligible_for_v3_acceptance": false,
+      "original_revision": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+      "original_blob": "78794bdb2dbb9cb78e1f3167c28c6096a3a3ea1b",
+      "notice": "Scripted demonstration values, not observed application, model, latency or security measurements. Excluded from TraceFault V3 acceptance."
+    },
+    {
+      "path": "reports/security/safety_assessment_report.html",
+      "classification": "LEGACY_SYNTHETIC",
+      "eligible_for_v3_acceptance": false,
+      "original_revision": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+      "original_blob": "2d26eca8c107ce9631d06c86f8f88ce8b783ff16",
+      "notice": "Scripted demonstration values, not observed application, model, latency or security measurements. Excluded from TraceFault V3 acceptance."
+    },
+    {
+      "path": "reports/html/report.html",
+      "classification": "LEGACY_RUNTIME_UNVERIFIED",
+      "eligible_for_v3_acceptance": false,
+      "original_revision": "11ab67fefc43df537fd43de9f78e8fd97a5fed74",
+      "original_blob": "765af1fbde27d4c38052c14e444afd03d07b16e8",
+      "notice": "Historical pytest-html artifact; exact execution provenance and live target behavior not independently established. Excluded from TraceFault V3 acceptance."
+    }
+  ]
+}

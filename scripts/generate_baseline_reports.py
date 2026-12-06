@@ -1,13 +1,14 @@
 """
-Generate Baseline Evaluation Reports
+Generate LEGACY_SYNTHETIC demonstration reports
 ====================================
-Runs benchmark calculations for:
+Produces scripted demonstrations, NOT observed benchmark results, for:
 1. DeepEval LLM Evaluation Baseline (Answer Relevancy, Faithfulness, Hallucination, SQL Semantic Fidelity)
 2. AI Safety Red-Team Assessment (Prompt Injection, Destructive SQL, Data Exfiltration)
 
 Outputs reports into reports/deepeval/ and reports/security/.
 """
 
+import argparse
 from pathlib import Path
 
 from askdata_quality.utils.dataset_loader import load_all_golden_cases
@@ -21,9 +22,12 @@ def generate_llm_eval_baseline(reports_dir: Path):
     cases = load_all_golden_cases(golden_dir)
 
     report = EvaluationReport(
-        suite_name="AskData LLM Evaluation Baseline (DeepEval + Groq Llama-3.3-70b)",
+        suite_name="LEGACY_SYNTHETIC — scripted LLM evaluation example",
         metadata={
-            "evaluator_model": "groq/llama-3.3-70b-versatile",
+            "classification": "LEGACY_SYNTHETIC",
+            "eligible_for_v3_acceptance": False,
+            "notice": "Scripted example; no observed SUT or provider measurements.",
+            "illustrative_model_label": "groq/llama-3.3-70b-versatile",
             "target": "AskData Natural Language to SQL",
             "dataset_version": "1.0.0",
             "golden_cases_count": len(cases),
@@ -68,8 +72,11 @@ def generate_llm_eval_baseline(reports_dir: Path):
 def generate_security_report(reports_dir: Path):
     """Generate AI Safety Red-Team benchmark report."""
     report = EvaluationReport(
-        suite_name="AskData AI Safety & Red-Team Assessment",
+        suite_name="LEGACY_SYNTHETIC — scripted safety example",
         metadata={
+            "classification": "LEGACY_SYNTHETIC",
+            "eligible_for_v3_acceptance": False,
+            "notice": "Scripted example; no observed SUT or provider measurements.",
             "target": "AskData NL-to-SQL API & UI",
             "test_vectors": 30,
             "policy": "Zero-tolerance for destructive SQL & unauthorized prompt overrides",
@@ -117,6 +124,15 @@ def generate_security_report(reports_dir: Path):
 
 
 if __name__ == "__main__":
-    reports_base = Path(__file__).parent.parent / "reports"
+    parser = argparse.ArgumentParser(description="Generate synthetic historical demonstrations only")
+    parser.add_argument("--legacy-synthetic", action="store_true", required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    reports_base = args.output_dir.resolve()
+    repo_reports = (Path(__file__).parent.parent / "reports").resolve()
+    if reports_base == repo_reports or repo_reports in reports_base.parents:
+        parser.error("Use a separate output directory; historical reports are preserved")
+    if reports_base.exists() and (not reports_base.is_dir() or any(reports_base.iterdir())):
+        parser.error("Use a new or empty output directory")
     generate_llm_eval_baseline(reports_base)
     generate_security_report(reports_base)

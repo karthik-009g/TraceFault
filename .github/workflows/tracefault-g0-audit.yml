@@ -10,6 +10,10 @@ on:
       - 'docs/audit/legacy-source-manifest.json'
       - 'docs/audit/external-contract-manifest.json'
       - 'scripts/verify_external_contract.py'
+      - 'scripts/verify_legacy_provenance.py'
+      - 'scripts/generate_baseline_reports.py'
+      - 'reports/**'
+      - 'README.md'
       - '.github/workflows/tracefault-g0-audit.yml'
   workflow_dispatch:
 
@@ -76,6 +80,11 @@ jobs:
           git init --bare "$external"
           git -C "$external" fetch --no-tags --depth=1 https://github.com/karthik-009g/Ask_Data.git 645eb08a7c7a51502293c8ad8efec71752299de1
           python scripts/verify_external_contract.py "$external" docs/audit/external-contract-manifest.json audit-evidence/external-contract.json | tee audit-evidence/external-contract-summary.txt
+      - name: Verify historical report provenance and generation guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/verify_legacy_provenance.py audit-evidence/legacy-provenance.json | tee audit-evidence/legacy-provenance-summary.txt
       - name: Preserve reproduction output
         if: always()
         uses: actions/upload-artifact@v4
