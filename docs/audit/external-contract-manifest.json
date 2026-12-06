@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/karthik-009g/Ask_Data",
+  "source_revision": "645eb08a7c7a51502293c8ad8efec71752299de1",
+  "source_tree": "9126aca15070803d579b15f6c039952b5273cb5b",
+  "source_files": {
+    "expo_project/backend/app/main.py": "c761d82ae7e8f8db796c0ffb575b93c3f6543827",
+    "expo_project/backend/app/core/config.py": "bbf8756fba74a0de2914c3a2273cb4c4aa6072cf",
+    "expo_project/backend/app/api/v1/router.py": "6a5b3809fc2b6e9d1a4d1f136a36ab8ae438aa66",
+    "expo_project/backend/app/api/v1/query.py": "701ecf3242eef66dcf38b0868741a966b819747b",
+    "expo_project/backend/app/schemas/query.py": "c6f58553bd4493ac0101ad7e791cbc1cc5c404da",
+    "expo_project/backend/app/core/dependencies.py": "cff04c3c3b0b1045e1e606a04379075d49c7d5a4",
+    "expo_project/backend/app/api/v1/auth.py": "9e1b444457f54156e9406273b5b343788e4ccb42",
+    "expo_project/backend/app/schemas/auth.py": "fea1416941825050635401cdc1e92ddd65d197eb",
+    "expo_project/backend/app/services/ai_query_service.py": "f2aa9e7983b260f7da5c55b6987e4149fa9f5648",
+    "expo_project/backend/app/services/query_service.py": "3947075fd875d12299e91f1fc47cc121acc1bac0",
+    "expo_project/backend/app/services/agentic_query_service.py": "5c2b808f5b4e1d8d17806145337f97e646480f5e",
+    "expo_project/backend/app/services/sql_guardrails.py": "fa31d397a06f2f0376ccc594fc797c7d3049707e",
+    "expo_project/backend/app/api/v1/system_assistant.py": "ffdd4cfe0ee746dbfb9c2c33bbeecf46d5ef00c3",
+    "expo_project/backend/app/schemas/system_assistant.py": "bf253104ffbf3a15a1c55dfe94929bf4c8cc6f59",
+    "expo_project/frontend/app/api/chat/route.ts": "f2658eb6990c8fd359a2bd8550b7bb5b348df8cc",
+    "expo_project/frontend/app/api/proxy/[...path]/route.ts": "8d066104c628d0a40aec3d99b13c48523fdab953"
+  },
+  "scope": "STATIC_SOURCE_ONLY",
+  "runtime_verified": false,
+  "external_integration_required_for_core": false
+}

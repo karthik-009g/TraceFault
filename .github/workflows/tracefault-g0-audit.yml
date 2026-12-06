@@ -8,6 +8,8 @@ on:
       - 'tests/audit/test_legacy_reports.py'
       - 'scripts/verify_legacy_inventory.py'
       - 'docs/audit/legacy-source-manifest.json'
+      - 'docs/audit/external-contract-manifest.json'
+      - 'scripts/verify_external_contract.py'
       - '.github/workflows/tracefault-g0-audit.yml'
   workflow_dispatch:
 
@@ -66,6 +68,14 @@ jobs:
           git clone --no-local --no-checkout "$GITHUB_WORKSPACE" "$fresh"
           git -C "$fresh" checkout --detach 11ab67fefc43df537fd43de9f78e8fd97a5fed74
           python scripts/verify_legacy_inventory.py "$fresh" docs/audit/legacy-source-manifest.json audit-evidence/legacy-inventory.json | tee audit-evidence/legacy-inventory-summary.txt
+      - name: Verify pinned external SUT contract (read-only source)
+        shell: bash
+        run: |
+          set -euo pipefail
+          external="$(mktemp -d)/external"
+          git init --bare "$external"
+          git -C "$external" fetch --no-tags --depth=1 https://github.com/karthik-009g/Ask_Data.git 645eb08a7c7a51502293c8ad8efec71752299de1
+          python scripts/verify_external_contract.py "$external" docs/audit/external-contract-manifest.json audit-evidence/external-contract.json | tee audit-evidence/external-contract-summary.txt
       - name: Preserve reproduction output
         if: always()
         uses: actions/upload-artifact@v4
