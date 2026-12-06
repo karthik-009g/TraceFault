@@ -1,0 +1,48 @@
+{
+  "schema_version": "provisional-G0-1",
+  "checkpoint": "TF005",
+  "scope": "Read-only pinned external SUT contract audit",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "formal_acceptance_status": "PENDING_LEDGER_FREEZE_TF007",
+  "tested_sha": "333ef345562e21abcb3a5d043c0d3a125888b51a",
+  "external_source": {
+    "repository": "karthik-009g/Ask_Data",
+    "revision": "645eb08a7c7a51502293c8ad8efec71752299de1",
+    "tree": "9126aca15070803d579b15f6c039952b5273cb5b",
+    "runtime_verified": false
+  },
+  "verification": {
+    "mode": "STATIC_SOURCE_ONLY",
+    "workflow_run_id": 47700533220,
+    "job_id": 146243317800,
+    "workflow_conclusion": "success",
+    "run_started_at": "2026-12-06T20:54:31Z",
+    "run_completed_at": "2026-12-06T20:54:48Z",
+    "command": "python scripts/verify_external_contract.py \"$external\" docs/audit/external-contract-manifest.json audit-evidence/external-contract.json",
+    "source_blobs_verified": 16,
+    "static_contract_checks_passed": 17,
+    "application_calls": 0,
+    "regression_tests_passed": 13,
+    "regression_tests_failed": 0,
+    "legacy_files_verified": 54,
+    "artifact": {
+      "id": 16009570220,
+      "name": "g0-legacy-audit-reproduction",
+      "size_bytes": 12239,
+      "github_reported_zip_digest": "sha256:e55244e7a03e325d82eb62d0c3e657446ebb29f55b05bf0705280a89bb66c2d6",
+      "verification_scope": "Logs and GitHub artifact metadata verified, ZIP bytes not independently hashed."
+    }
+  },
+  "findings": [
+    "Dedicated authenticated SQL query endpoint is distinct from frontend system-assistant chat wrapper.",
+    "The source-level SQL response includes generated_sql, columns, rows and execution_time; not a complete internal trace or independent state proof.",
+    "Core and reference labs must not depend on AskData; any external integration uses explicit capability/provenance and independent oracle contracts."
+  ],
+  "limitations": [
+    "Static source audit only; no deployed endpoint, authentication, actual database effects or live-provider validation.",
+    "No target repository changes or target code execution; any instrumentation requires team authorization.",
+    "Runtime acceptance remains G2 work or explicitly unverified if access unavailable.",
+    "No weighted verification denominator until TF007 freezes ledger; no accepted gate or deployment."
+  ]
+}
