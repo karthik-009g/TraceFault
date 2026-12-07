@@ -32,7 +32,7 @@ class AuthIntegration(unittest.TestCase):
             if conn.scalar(text("select version_num from alembic_version")) != "0001":
                 raise RuntimeError("Run TF009 regression first")
             print("auth_postgres_server=" + version, flush=True)
-        migrate(cls.url)
+        migrate(cls.url,"0002")
         cls.config = JWTConfig(secrets.token_bytes(32), "tracefault-test", "tracefault-api")
         cls.client = TestClient(create_app(cls.engine, cls.config))
 
@@ -220,7 +220,7 @@ class ZAuthMigrationTests(unittest.TestCase):
             with engine.connect() as conn:
                 self.assertEqual(conn.scalar(text("select count(*) from projects")),count)
                 self.assertNotIn("project_memberships",inspect(conn).get_table_names())
-            migrate(url)
+            migrate(url,"0002")
             with engine.connect() as conn:
                 self.assertEqual(conn.scalar(text("select version_num from alembic_version")),"0002")
                 self.assertEqual(conn.scalar(text("select count(*) from projects")),count)
