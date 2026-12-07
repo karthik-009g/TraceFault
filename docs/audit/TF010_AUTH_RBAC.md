@@ -1,0 +1,7 @@
+# TF010 local JWT and RBAC
+
+Use one explicitly configured local HS256 JWT issuer/audience and a minimum 32-byte random secret provided by the operator, with short token lifetime and required temporal/identity claims. No public token issuance, no plaintext key committed, no role trust from JWT. The server resolves active user and memberships on each request. Tenant ADMIN alone grants no project membership. Project roles: VIEWER read; REVIEWER read/review; OPERATOR read/execute/credential-use; ADMIN all defined permissions. Composite FK constraints enforce tenant membership and project ownership.
+
+Migration 0002 adds four authorization tables without altering 0001. Existing projects are inaccessible until explicitly provisioned. Downgrade removes grants; only on disposable/backed-up DB with authorization. Credential references are project/provider scoped and available internally only to permitted actors; HTTP list exposes only IDs/providers. No secret resolution, actual identity provider deployment, user provisioning endpoint, token issuance service or complete control-plane routes here. Those integrations and operational security remain later checkpoints. Authorization is checked by the current routes; future routes must reuse the same boundary. Real PostgreSQL tests use synthetic identities and signed tokens, ASGI in-process requests, not live provider calls.
+
+This checkpoint is a candidate until observed test results and receipt validation pass.

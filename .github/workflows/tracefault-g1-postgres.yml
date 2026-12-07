@@ -5,6 +5,9 @@ on:
     branches: [engineering/tracefault-v3]
     paths:
       - 'src/tracefault/db/**'
+      - 'src/tracefault/auth/**'
+      - 'src/tracefault/api/**'
+      - 'tests/integration/test_auth_rbac.py'
       - 'pyproject.toml'
       - 'tests/integration/test_postgres_persistence.py'
       - '.github/workflows/tracefault-g1-postgres.yml'
@@ -59,6 +62,10 @@ jobs:
         run: |
           set -euo pipefail
           "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_postgres_persistence.py -v 2>&1 | tee db-evidence/postgres-tests.txt
+      - name: Execute signed JWT and real PostgreSQL RBAC tests
+        run: |
+          set -euo pipefail
+          "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_auth_rbac.py -v 2>&1 | tee db-evidence/auth-tests.txt
       - name: Verify frozen progress
         run: |
           set -euo pipefail
