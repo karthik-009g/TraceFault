@@ -3,15 +3,19 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "askdata-quality-suite"
-version = "1.0.0"
-description = "AI Quality Suite: Automated Testing & LLM Evaluation Framework for AskData"
+name = "tracefault"
+version = "3.0.0.dev0"
+description = "Evidence-grounded AI-system reliability engineering"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 authors = [{ name = "AI Quality Engineer" }]
 
-dependencies = [
+dependencies = ["pydantic==2.11.10"]
+
+[project.optional-dependencies]
+legacy = [
+    # Historical AskData suite dependencies; never required by the V3 core.
     # --- Test Framework ---
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
@@ -34,7 +38,6 @@ dependencies = [
     "playwright>=1.45",
 
     # --- Configuration & Validation ---
-    "pydantic>=2.7",
     "pydantic-settings>=2.3",
     "python-dotenv>=1.0",
 
@@ -48,8 +51,8 @@ dependencies = [
     "pre-commit>=3.7",
 ]
 
-[project.optional-dependencies]
 dev = [
+    "tracefault[legacy]",
     "pytest-cov>=5.0",
     "pytest-recording>=0.13",  # VCR cassettes for API mocking
     "respx>=0.21",             # HTTPX mock transport
@@ -85,4 +88,4 @@ ignore = ["S101", "E501"]  # Allow assert in tests; line length handled by ruff 
 "tests/**" = ["S", "ARG"]  # Relax security warnings in test files
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/askdata_quality"]
+packages = ["src/tracefault"]
