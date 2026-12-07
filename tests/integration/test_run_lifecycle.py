@@ -57,9 +57,9 @@ class LifecycleTests(unittest.TestCase):
             self.m=RunManifest.model_validate({"run_id":str(uuid4()),"purpose":"SUT_CAPABILITY","execution_mode":"FIXTURE","project_id":str(self.p),"sut":{"adapter":"reference","version":"v1"},"evaluator_versions":{"oracle":H},"dataset":{"id":str(self.dv),"sha256":canonical_digest(self.draft),"split":"DEVELOPMENT"},"environment":{"clock_utc":NOW,"role":"reader"},"runtime":{"python_lock_hash":H,"container_digests":[],"seed":1,"budget_usd":"0"},"integrity":{"artifact_index_sha256":H,"created_at_utc":NOW}})
             self.env=self.add(c,"environment_snapshots",snapshot_sha256=H,manifest=self.m.environment.model_dump(mode="json"))
 
-    def add(self,c,name,**values):
+    def add(self,c,table_name,**values):
         ident=uuid4()
-        c.execute(t[name].insert().values(id=ident,project_id=self.p,**values))
+        c.execute(t[table_name].insert().values(id=ident,project_id=self.p,**values))
         return ident
 
     def schedule(self,c,**changes):
