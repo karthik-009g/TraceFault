@@ -1,0 +1,7 @@
+# TF011 — dataset registry
+
+Version 0003 adds a seal and database triggers protecting published versions and their case rows, plus append-only annotations for sealed cases. Versions are immutable through normal DML; privileged database owners can bypass triggers or perform destructive downgrade, so this is not tamper-proof storage. Existing unsealed compatibility fixtures remain non-authoritative and are not served by this registry. The canonical hash is computed over typed JSON with sorted cases and keys; version, domain, source, license and case definitions contribute.
+
+Project authorization applies to publication, reads and independent annotation; hidden holdout/adversarial definitions require reviewer/admin access. Successful publication/read/review transactions create audit events with correlation IDs. Denied calls fail closed; centralized denial/security event logging remains TF016/TF074/TF079. The system records reviewer's distinct identity, rubric hash, rationale, sources and independence attestation; no claim that synthetic reviews are actual independent human review. Exact normalized prompt and declared group split conflicts are checked; semantic near-duplicate detection and independent hidden challenge remain TF037/TF078.
+
+This is a service layer, not the full registry REST/UI; those remain TF065/TF067. No provider calls, benchmark acceptance or deployment. Migration downgrade removes seals and protection; only use in disposable tests.

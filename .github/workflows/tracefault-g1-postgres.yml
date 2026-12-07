@@ -5,6 +5,8 @@ on:
     branches: [engineering/tracefault-v3]
     paths:
       - 'src/tracefault/db/**'
+      - 'src/tracefault/datasets/**'
+      - 'tests/integration/test_dataset_registry.py'
       - 'src/tracefault/auth/**'
       - 'src/tracefault/api/**'
       - 'tests/integration/test_auth_rbac.py'
@@ -66,6 +68,10 @@ jobs:
         run: |
           set -euo pipefail
           "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_auth_rbac.py -v 2>&1 | tee db-evidence/auth-tests.txt
+      - name: Execute dataset registry and immutability tests
+        run: |
+          set -euo pipefail
+          "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_dataset_registry.py -v 2>&1 | tee db-evidence/dataset-tests.txt
       - name: Verify frozen progress
         run: |
           set -euo pipefail
