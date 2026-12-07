@@ -6,6 +6,8 @@ on:
     paths:
       - 'src/tracefault/db/**'
       - 'src/tracefault/datasets/**'
+      - 'src/tracefault/execution/**'
+      - 'tests/integration/test_run_lifecycle.py'
       - 'tests/integration/test_dataset_registry.py'
       - 'src/tracefault/auth/**'
       - 'src/tracefault/api/**'
@@ -72,6 +74,10 @@ jobs:
         run: |
           set -euo pipefail
           "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_dataset_registry.py -v 2>&1 | tee db-evidence/dataset-tests.txt
+      - name: Execute durable run lifecycle tests
+        run: |
+          set -euo pipefail
+          "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_run_lifecycle.py -v 2>&1 | tee db-evidence/lifecycle-tests.txt
       - name: Verify frozen progress
         run: |
           set -euo pipefail

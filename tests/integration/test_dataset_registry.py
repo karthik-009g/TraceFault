@@ -33,7 +33,7 @@ class DatasetIntegration(unittest.TestCase):
             if conn.scalar(text("select version_num from alembic_version"))!="0002":
                 raise RuntimeError("run TF010 regression first")
             print("dataset_postgres_server="+server,flush=True)
-        migrate(cls.url)
+        migrate(cls.url,"0003")
 
     @classmethod
     def tearDownClass(cls):
@@ -170,7 +170,7 @@ class ZDatasetMigration(unittest.TestCase):
             with e.connect() as c:
                 self.assertEqual(c.scalar(text("select count(*) from dataset_versions")),count)
                 self.assertIsNone(c.scalar(text("select to_regclass('dataset_seals')")))
-            migrate(url)
+            migrate(url,"0003")
             with e.connect() as c:
                 self.assertEqual(c.scalar(text("select version_num from alembic_version")),"0003")
                 self.assertEqual(c.scalar(text("select count(*) from dataset_versions")),count)
