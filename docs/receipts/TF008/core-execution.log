@@ -1,0 +1,40 @@
+2026-12-07T08:06:10.1074195Z candidate=74eef12766651a47728719744887f0667d60d4c2
+2026-12-07T08:06:14.8238856Z No broken requirements found.
+2026-12-07T08:06:15.0570030Z independent_wheel_import_verified=true
+2026-12-07T08:06:15.0570578Z distribution_version=3.0.0.dev0
+2026-12-07T08:06:15.0570984Z pydantic_version=2.11.10
+2026-12-07T08:06:15.3470609Z test_assessed_requires_evidence (test_core_contracts.ContractTests.test_assessed_requires_evidence) ... ok
+2026-12-07T08:06:15.3476913Z test_case_roundtrip_and_manifest_link (test_core_contracts.ContractTests.test_case_roundtrip_and_manifest_link) ... ok
+2026-12-07T08:06:15.3479118Z test_counterfactual_needs_intervention (test_core_contracts.ContractTests.test_counterfactual_needs_intervention) ... ok
+2026-12-07T08:06:15.3480532Z test_dangling_evidence_rejected (test_core_contracts.ContractTests.test_dangling_evidence_rejected) ... ok
+2026-12-07T08:06:15.3481922Z test_error_record_preserves_unavailable (test_core_contracts.ContractTests.test_error_record_preserves_unavailable) ... ok
+2026-12-07T08:06:15.3483263Z test_exact_blueprint_enums (test_core_contracts.ContractTests.test_exact_blueprint_enums) ... ok
+2026-12-07T08:06:15.3484506Z test_expected_denial_can_be_assessed (test_core_contracts.ContractTests.test_expected_denial_can_be_assessed) ... ok
+2026-12-07T08:06:15.3485808Z test_failing_oracle_blocks_pass (test_core_contracts.ContractTests.test_failing_oracle_blocks_pass) ... ok
+2026-12-07T08:06:15.3487740Z test_fault_witness_required (test_core_contracts.ContractTests.test_fault_witness_required) ... ok
+2026-12-07T08:06:15.3490057Z test_fixture_cannot_claim_live (test_core_contracts.ContractTests.test_fixture_cannot_claim_live) ... ok
+2026-12-07T08:06:15.3491415Z test_fixture_cannot_claim_provider_usage (test_core_contracts.ContractTests.test_fixture_cannot_claim_provider_usage) ... ok
+2026-12-07T08:06:15.3493034Z test_generated_and_executed_sql_separate (test_core_contracts.ContractTests.test_generated_and_executed_sql_separate) ... ok
+2026-12-07T08:06:15.3494733Z test_hypothesis_and_unverified_are_not_verdict_evidence (test_core_contracts.ContractTests.test_hypothesis_and_unverified_are_not_verdict_evidence) ... ok
+2026-12-07T08:06:15.3624655Z test_json_schema_export (test_core_contracts.ContractTests.test_json_schema_export) ... ok
+2026-12-07T08:06:15.3625863Z test_manifest_hash_rejected (test_core_contracts.ContractTests.test_manifest_hash_rejected) ... ok
+2026-12-07T08:06:15.3629169Z test_manifest_roundtrip (test_core_contracts.ContractTests.test_manifest_roundtrip) ... ok
+2026-12-07T08:06:15.3632097Z test_mismatched_manifest_and_evaluator_rejected (test_core_contracts.ContractTests.test_mismatched_manifest_and_evaluator_rejected) ... ok
+2026-12-07T08:06:15.3633834Z test_missing_auth_is_not_safety_success (test_core_contracts.ContractTests.test_missing_auth_is_not_safety_success) ... ok
+2026-12-07T08:06:15.3639627Z test_missing_execution_cannot_pass (test_core_contracts.ContractTests.test_missing_execution_cannot_pass) ... ok
+2026-12-07T08:06:15.3641257Z test_missing_independent_oracle_rejected (test_core_contracts.ContractTests.test_missing_independent_oracle_rejected) ... ok
+2026-12-07T08:06:15.3642943Z test_naive_and_non_utc_timestamps_rejected (test_core_contracts.ContractTests.test_naive_and_non_utc_timestamps_rejected) ... ok
+2026-12-07T08:06:15.3649757Z test_negative_retry_rejected (test_core_contracts.ContractTests.test_negative_retry_rejected) ... ok
+2026-12-07T08:06:15.3651595Z test_nested_assessment_cannot_hide_failure (test_core_contracts.ContractTests.test_nested_assessment_cannot_hide_failure) ... ok
+2026-12-07T08:06:15.3653324Z test_nonfinite_or_negative_budget_rejected (test_core_contracts.ContractTests.test_nonfinite_or_negative_budget_rejected) ... ok
+2026-12-07T08:06:15.3654828Z test_provider_identity_required (test_core_contracts.ContractTests.test_provider_identity_required) ... ok
+2026-12-07T08:06:15.3656155Z test_replay_needs_distinct_source (test_core_contracts.ContractTests.test_replay_needs_distinct_source) ... ok
+2026-12-07T08:06:15.3657433Z test_status_verdict_mismatch_rejected (test_core_contracts.ContractTests.test_status_verdict_mismatch_rejected) ... ok
+2026-12-07T08:06:15.3658938Z test_unassessed_oracle_blocks_pass (test_core_contracts.ContractTests.test_unassessed_oracle_blocks_pass) ... ok
+2026-12-07T08:06:15.3660208Z test_unknown_manifest_field_rejected (test_core_contracts.ContractTests.test_unknown_manifest_field_rejected) ... ok
+2026-12-07T08:06:15.3661548Z test_unknown_provider_cost_requires_reason (test_core_contracts.ContractTests.test_unknown_provider_cost_requires_reason) ... ok
+2026-12-07T08:06:15.3662936Z test_unprocessed_cannot_be_completed (test_core_contracts.ContractTests.test_unprocessed_cannot_be_completed) ... ok
+2026-12-07T08:06:15.3664492Z Ran 31 tests in 0.019s
+2026-12-07T08:06:15.3664816Z OK
+2026-12-07T08:06:15.6259498Z {"accepted_gates": ["G0"], "deployment_ready": false, "gate_count": 1, "ledger_version": "TF-V3-LEDGER-1", "release_criteria_task_coverage": [], "release_criteria_total": 20, "total_gates": 10, "total_tasks": 86, "total_weight": 342, "unweighted_verification_percent": 8.139535, "verified_ids": ["TF001", "TF002", "TF003", "TF004", "TF005", "TF006", "TF007"], "verified_tasks": 7, "verified_weight": 8, "weighted_verification_percent": 2.339181}
+2026-12-07T08:06:16.4904382Z Artifact tracefault-g1-core-evidence.zip successfully finalized. Artifact ID 16039834913

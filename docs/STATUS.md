@@ -7,3 +7,7 @@ A verified checkpoint receives its entire weight only after evidence review; no 
 The five legacy G0 receipts (covering six tasks) are grandfathered only through their pinned blob, exact tested commit, run/job, verified observations and artifact digest metadata. New receipts must provide exact criterion, tested SHA, command, execution mode, run/job, exit code, observations, evidence file hashes, limitations, and explicit review in the index. A validator cannot prove that arbitrary observations are truthful; independent log/artifact/semantic review remains mandatory. Artifact ZIP bytes in prior receipts were not independently hashed. TF007 candidate tests executed; the reviewed receipt is indexed. G0 closure was verified by run 47776130415; cross-review of prior evidence and ledger hardening is recorded in docs/audit/G0_CROSS_REVIEW.md. G1 is not accepted.
 
 Future changes to weights, task IDs or requirements require a versioned decision and old/new progress disclosure. The ledger is a planning allocation, not a claim that the same percentage of source code exists.
+
+## G1 — foundation started
+
+TF008 core package and typed contracts were executed on 74eef12766651a47728719744887f0667d60d4c2 in run 47777283722 (31 tests passed). Reviewed receipt indexed; final progress is computed by CI. TF009 PostgreSQL persistence and migrations is next after TF008 validation. G1 gate remains open.

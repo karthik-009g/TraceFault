@@ -79,7 +79,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Candidate run success, exact SHA, 16 self-tests, 13 regressions and artifact metadata inspected; captured log excerpt hashed."
+    },
+    {
+      "path": "docs/receipts/TF008/core-contracts.json",
+      "blob": "e5c72d2654e58c395e0fa416e86cd20ee62ff9cc",
+      "tasks": [
+        "TF008"
+      ],
+      "sha": "74eef12766651a47728719744887f0667d60d4c2",
+      "run": 47777283722,
+      "job": 146487469205,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact revision, successful clean wheel install and 31 executed contract tests, schema export and artifact metadata independently inspected via GitHub logs."
     }
   ],
-  "note": "TF007 candidate evidence reviewed. Gate acceptance is computed by validator; no other tasks accepted without new reviewed evidence."
+  "note": "G0 cross-reviewed and TF008 evidence reviewed. Verified progress is computed by validator, not manually assigned."
 }

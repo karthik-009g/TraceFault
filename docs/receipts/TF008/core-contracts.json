@@ -1,0 +1,44 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF008",
+  "criterion": "Install tracefault independently of legacy package; exact status enums, mode/purpose and evidence grades; RunManifest and case records validated.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "74eef12766651a47728719744887f0667d60d4c2",
+  "verification": {
+    "mode": "FIXTURE",
+    "workflow_run_id": 47777283722,
+    "job_id": 146487469205,
+    "workflow_conclusion": "success",
+    "command": "python -m venv \"$envdir/venv\"; \"$vpy\" -m pip wheel --no-deps . --wheel-dir \"$envdir/wheels\"; \"$vpy\" -m pip install \"$envdir\"/wheels/tracefault-*.whl; \"$vpy\" -m pip check; \"$CORE_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/unit\" -p test_core_contracts.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Independent wheel import succeeded outside repository; no AskData package, DeepEval or Groq installed.",
+      "Distribution version 3.0.0.dev0; Pydantic 2.11.10; pip check reports no broken requirements.",
+      "31 contract tests passed, including failure/provenance/auth/evidence rejection and manifest/case round trips.",
+      "RunManifest and CaseRecord JSON schemas exported successfully."
+    ],
+    "tests_passed": 31,
+    "tests_failed": 0,
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF008/core-execution.log",
+        "sha256": "fe61ed5ca40f605a4783b76314f46aa9246420835667006edead2e54d40179b4"
+      }
+    ],
+    "artifact": {
+      "id": 16039834913,
+      "name": "tracefault-g1-core-evidence",
+      "size_bytes": 6658,
+      "github_reported_zip_digest": "sha256:7467db37f52e2be7e45b91b1c0eb3accffd6e34bc3dc178285332f66cefbc0d3",
+      "verification_scope": "Job logs and artifact metadata inspected; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "limitations": [
+    "Synthetic contract tests only; not evidence of actual LIVE calls, actual authorization or independent oracle implementation.",
+    "Package install verified on GitHub runner, not owner's workstation; full lockfile and container pinning remains TF018.",
+    "Legacy suite kept as historical source; migration of old workflow behavior is separate from TF008.",
+    "G1 remaining checkpoints are open."
+  ]
+}

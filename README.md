@@ -1,6 +1,6 @@
 # TraceFault V3 — AI-system reliability engineering
 
-**Status: development / G0 audit. Not deployment ready.**
+**Status: development / G1 foundation. Not deployment ready.**
 
 TraceFault is being redesigned into an application-independent platform for evaluation, tracing, controlled fault injection, evaluator adequacy, diagnosis, replay and release regression across SQL, RAG, agents and Data/ML systems. The original AskData-specific AI Quality Suite is a historical migration baseline, not the architecture of the new core.
 
@@ -15,4 +15,4 @@ The previous repository's report generator emitted scripted values and compared 
 
 Original report bytes remain accessible at the pinned historical revision and are linked by blob identity in the provenance manifest. No claim of measured model quality, complete safety, production defects or deployment readiness is made from these historical files.
 
-The new core will not depend on AskData. No V3 release until all original blueprint gates have verified receipts.
+The new core package is independently installable and does not depend on AskData. Database, execution workers, adapters and domain labs remain unimplemented. No V3 release until all original blueprint gates have verified receipts.
