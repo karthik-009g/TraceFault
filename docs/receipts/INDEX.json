@@ -118,7 +118,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Observed successful signed JWT, ASGI and PostgreSQL integration execution; 18 authorization and 17 persistence tests, migration rollback, prior failure and artifact metadata checked."
+    },
+    {
+      "path": "docs/receipts/TF011/dataset-registry.json",
+      "blob": "deae07344dd96dbd5436812d4ddbf13909c740b4",
+      "tasks": [
+        "TF011"
+      ],
+      "sha": "74d657e6798da798f0f0892aa25700af76c0c6ec",
+      "run": 47889558028,
+      "job": 146875775925,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact revision and actual PostgreSQL 16.16 logs: 11 registry tests plus 35 database/auth regressions, downgrade/reupgrade, failed attempt and artifact metadata inspected."
     }
   ],
-  "note": "G0 and TF008–TF010 evidence reviewed. Progress remains validator-derived."
+  "note": "TF011 registry evidence reviewed; verified progress derived from frozen ledger and receipts."
 }

@@ -19,3 +19,7 @@ Implemented initial Alembic revision and all 32 blueprint metadata entities plus
 ## TF010 — Authentication and RBAC
 
 Local JWT verification, explicit tenant/project memberships, database-derived permissions, scoped credential-reference access and protected read-only FastAPI routes implemented. Run 47887980984 passed 18 auth and 17 persistence tests at 9455fce59fd1b7542d77366bcd1eec2bf0bc89f8. Prior run 47887806479 failed the forged-role test fixture before assertion; fixed without weakening assertion. Migration 0002 verified. No live identity provider or production deployment. TF011 dataset registry and versioning is next.
+
+## TF011 — Dataset registry and versioning
+
+Sealed registry, canonical hashes, split validation, scope and hidden split restrictions, append-only independent reviewer provenance and successful access auditing implemented. Run 47889558028 verified 11 dataset tests plus 35 database/auth regressions at 74d657e6798da798f0f0892aa25700af76c0c6ec. Initial run 47889493153 failed earlier auth revision assertions; fixed by explicitly pinning prior migration tests. Receipt indexed. Full REST/UI, centralized denial audit, actual human review and live provider execution remain pending. TF012 durable lifecycle is next.

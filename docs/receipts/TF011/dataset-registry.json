@@ -1,0 +1,49 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF011",
+  "criterion": "Immutable hashes, versions, splits, case contracts, independent annotation provenance and access auditing.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "74d657e6798da798f0f0892aa25700af76c0c6ec",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 47889558028,
+    "job_id": 146875775925,
+    "workflow_conclusion": "success",
+    "command": "\"$DB_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_dataset_registry.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Actual PostgreSQL 16.16, migration 0003; 11 dataset tests passed and 35 prior PostgreSQL/authentication regressions passed.",
+      "Canonical hash, split conflicts, project/role and hidden split restrictions, SQL mutation guards, version preservation, independent annotation identity, successful access audit, rollback and unsealed exclusion verified.",
+      "Run 47889493153 failed two prior auth migration assertions due to implicit head revision; pinned to revision 0002 in 74d657e, unchanged assertions, then reran successfully.",
+      "Core contracts passed in 47889493079 on production source revision f34b7f4; subsequent commit only changed auth integration fixture migration calls."
+    ],
+    "tests_passed": 11,
+    "tests_failed": 0,
+    "postgres_regression_passed": 17,
+    "auth_regression_passed": 18,
+    "postgres_version": "16.16",
+    "alembic_revision": "0003",
+    "migration_downgrade_reupgrade_verified": true,
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF011/dataset-execution.log",
+        "sha256": "412314a2d3f260fcc7ac570e7a3ce3f9d3a3f0699eb150af54142c81dedaf838"
+      }
+    ],
+    "artifact": {
+      "id": 16090188625,
+      "name": "tracefault-g1-postgres-evidence",
+      "size_bytes": 4818,
+      "github_reported_zip_digest": "sha256:0f4a2d9ce619357323274b72661e6409bbc5a1155b5695ac305a7b178d199227",
+      "verification_scope": "Exact run/job logs and artifact metadata inspected; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "limitations": [
+    "Synthetic labels and distinct reviewer identities prove provenance mechanics, not actual independent human adjudication; later human review and hidden challenge remain open.",
+    "Exact prompt/group leakage check is not semantic near-duplicate detection. Successful access events are recorded; centralized denial audit remains later work.",
+    "Normal DML protections do not defend against privileged owner bypass, TRUNCATE or destructive migration downgrade. Downgrade removes seals; tested only on disposable data.",
+    "Registry service implemented, full REST/UI and enforcement at run scheduling remain later checkpoints. No external SUT, provider calls or deployment."
+  ]
+}

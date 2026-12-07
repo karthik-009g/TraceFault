@@ -1,0 +1,21 @@
+2026-12-07T18:21:20.7022099Z candidate=74d657e6798da798f0f0892aa25700af76c0c6ec
+2026-12-07T18:21:29.7197508Z Ran 17 tests in 0.787s
+2026-12-07T18:21:29.7197719Z OK
+2026-12-07T18:21:30.8408462Z Ran 18 tests in 0.500s
+2026-12-07T18:21:30.8408692Z OK
+2026-12-07T18:21:31.4608541Z dataset_postgres_server=PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-07T18:21:31.5074143Z test_atomic_publication_on_audit_failure (test_dataset_registry.DatasetIntegration.test_atomic_publication_on_audit_failure) ... ok
+2026-12-07T18:21:31.5143090Z test_canonical_hash_stable_and_sensitive (test_dataset_registry.DatasetIntegration.test_canonical_hash_stable_and_sensitive) ... ok
+2026-12-07T18:21:31.5314634Z test_cross_tenant_and_role_denial (test_dataset_registry.DatasetIntegration.test_cross_tenant_and_role_denial) ... ok
+2026-12-07T18:21:31.5591233Z test_independent_annotation_and_audit (test_dataset_registry.DatasetIntegration.test_independent_annotation_and_audit) ... ok
+2026-12-07T18:21:31.5822742Z test_new_version_does_not_mutate_old (test_dataset_registry.DatasetIntegration.test_new_version_does_not_mutate_old) ... ok
+2026-12-07T18:21:31.6018432Z test_publication_and_hidden_access (test_dataset_registry.DatasetIntegration.test_publication_and_hidden_access) ... ok
+2026-12-07T18:21:31.6098345Z test_requires_explicit_transaction (test_dataset_registry.DatasetIntegration.test_requires_explicit_transaction) ... ok
+2026-12-07T18:21:31.6351487Z test_sealed_rows_reject_sql_mutation (test_dataset_registry.DatasetIntegration.test_sealed_rows_reject_sql_mutation) ... ok
+2026-12-07T18:21:31.6450487Z test_split_group_and_prompt_leakage_rejected (test_dataset_registry.DatasetIntegration.test_split_group_and_prompt_leakage_rejected) ... ok
+2026-12-07T18:21:31.6554399Z test_unsealed_version_is_not_registry_evidence (test_dataset_registry.DatasetIntegration.test_unsealed_version_is_not_registry_evidence) ... ok
+2026-12-07T18:21:31.7015459Z test_downgrade_reupgrade (test_dataset_registry.ZDatasetMigration.test_downgrade_reupgrade) ... dataset_migration_downgrade_reupgrade_preserves_versions=true
+2026-12-07T18:21:31.7016939Z Ran 11 tests in 0.287s
+2026-12-07T18:21:31.7017149Z OK
+2026-12-07T18:21:31.9068299Z {"accepted_gates": ["G0"], "deployment_ready": false, "gate_count": 1, "ledger_version": "TF-V3-LEDGER-1", "release_criteria_task_coverage": [], "release_criteria_total": 20, "total_gates": 10, "total_tasks": 86, "total_weight": 342, "unweighted_verification_percent": 11.627907, "verified_ids": ["TF001", "TF002", "TF003", "TF004", "TF005", "TF006", "TF007", "TF008", "TF009", "TF010"], "verified_tasks": 10, "verified_weight": 20, "weighted_verification_percent": 5.847953}
+2026-12-07T18:21:33.1051149Z Artifact tracefault-g1-postgres-evidence.zip successfully finalized. Artifact ID 16090188625
