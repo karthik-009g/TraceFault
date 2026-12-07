@@ -105,7 +105,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Actual PostgreSQL 16.16 test log, all 17 tests, 34 tables, migration rollback/reupgrade, prior failed attempts and exact artifact metadata reviewed."
+    },
+    {
+      "path": "docs/receipts/TF010/auth-rbac.json",
+      "blob": "9125d5d7ff0bf4d3412eedcccf71ec57bd6ac43e",
+      "tasks": [
+        "TF010"
+      ],
+      "sha": "9455fce59fd1b7542d77366bcd1eec2bf0bc89f8",
+      "run": 47887980984,
+      "job": 146870158436,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Observed successful signed JWT, ASGI and PostgreSQL integration execution; 18 authorization and 17 persistence tests, migration rollback, prior failure and artifact metadata checked."
     }
   ],
-  "note": "G0 and TF008–TF009 evidence reviewed. Progress remains validator-derived."
+  "note": "G0 and TF008–TF010 evidence reviewed. Progress remains validator-derived."
 }

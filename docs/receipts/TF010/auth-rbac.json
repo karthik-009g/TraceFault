@@ -1,0 +1,50 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF010",
+  "criterion": "JWT/OIDC, project and tenant roles, scoped credential refs, negative authorization tests.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "9455fce59fd1b7542d77366bcd1eec2bf0bc89f8",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 47887980984,
+    "job_id": 146870158436,
+    "workflow_conclusion": "success",
+    "command": "\"$DB_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_auth_rbac.py -v",
+    "exit_code": 0,
+    "observations": [
+      "PostgreSQL 16.16, actual signed local-issuer JWTs and in-process ASGI requests; 18 auth tests and 17 PostgreSQL regression tests passed.",
+      "Four tenant/project membership tables added by Alembic 0002; downgrade/reupgrade preserves base project data and removes grants.",
+      "Invalid signature, missing claims, issuer, audience, expiry, algorithm, future token and forged admin claims rejected. Role matrix, cross-tenant and cross-project denial, inactive identity, revocation and scoped credential references verified.",
+      "Prior run 47887806479 failed one auth test due to fixture argument-name collision with deliberately forged role claim; corrected in 9455fce without weakening assertion.",
+      "Core regression previously passed on production code revision e6cb5b6 in run 47887625317."
+    ],
+    "tests_passed": 18,
+    "tests_failed": 0,
+    "postgres_regression_passed": 17,
+    "postgres_version": "16.16",
+    "auth_metadata_tables_verified": 4,
+    "alembic_revision": "0002",
+    "migration_downgrade_reupgrade_verified": true,
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF010/auth-execution.log",
+        "sha256": "a02e82b9227a8f13e942ecdcd804188983cb83a2dc961148e41f0a5c5debbc91"
+      }
+    ],
+    "artifact": {
+      "id": 16090731441,
+      "name": "tracefault-g1-postgres-evidence",
+      "size_bytes": 4226,
+      "github_reported_zip_digest": "sha256:cb3a583da45f8eecd9021b9f212007a4ec67e7e17e9e56391565d8b0ce9a9334",
+      "verification_scope": "Exact run/job logs and artifact metadata reviewed; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "limitations": [
+    "Local HS256 issuer chosen instead of external OIDC; production key management, token issuance and provisioning workflow not implemented here.",
+    "Synthetic accounts and credentials only; no real identity provider, external provider secret resolution, production deployment, or browser verification.",
+    "Authorization primitives and current three read-only API routes verified; future routes must enforce authorization and full multiuser security review remains TF074/TF079.",
+    "Migration downgrade removes grants and is destructive for those tables; tested only in disposable PostgreSQL."
+  ]
+}

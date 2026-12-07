@@ -15,3 +15,7 @@ TF008 core package and typed contracts were executed on 74eef12766651a4772871974
 ## TF009 — PostgreSQL persistence
 
 Implemented initial Alembic revision and all 32 blueprint metadata entities plus two evidence association tables. Run 47886602065 verified 17 PostgreSQL integration tests and upgrade/downgrade/reupgrade at 9bd31230ee9dbba3cef27b3419843933aa730fb6. Earlier runs 47886135798 and 47886313990 failed; fixes retained in history. Reviewed receipt indexed. TF010 application authentication and RBAC remains next. No G1 acceptance or deployment claim.
+
+## TF010 — Authentication and RBAC
+
+Local JWT verification, explicit tenant/project memberships, database-derived permissions, scoped credential-reference access and protected read-only FastAPI routes implemented. Run 47887980984 passed 18 auth and 17 persistence tests at 9455fce59fd1b7542d77366bcd1eec2bf0bc89f8. Prior run 47887806479 failed the forged-role test fixture before assertion; fixed without weakening assertion. Migration 0002 verified. No live identity provider or production deployment. TF011 dataset registry and versioning is next.

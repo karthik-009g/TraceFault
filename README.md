@@ -15,4 +15,4 @@ The previous repository's report generator emitted scripted values and compared 
 
 Original report bytes remain accessible at the pinned historical revision and are linked by blob identity in the provenance manifest. No claim of measured model quality, complete safety, production defects or deployment readiness is made from these historical files.
 
-The new core package is independently installable and does not depend on AskData. PostgreSQL metadata persistence and its initial migration are implemented; authentication, execution workers, adapters and domain labs remain unimplemented. No V3 release until all original blueprint gates have verified receipts.
+The new core package is independently installable and does not depend on AskData. PostgreSQL metadata persistence and its initial migration are implemented; local JWT authentication and scoped project/tenant RBAC are implemented. Execution workers, adapters and domain labs remain unimplemented. No V3 release until all original blueprint gates have verified receipts.
