@@ -10,7 +10,8 @@ from sqlalchemy import inspect, select, text, func
 from sqlalchemy.exc import IntegrityError, NoResultFound
 from tracefault.core.contracts import RunManifest, CaseRecord
 from tracefault.db import migrate as migrations
-from tracefault.db.models import metadata, tables as t
+from tracefault.db.schema_v0001 import metadata
+t = metadata.tables
 from tracefault.db.repository import persist_manifest, persist_case, load_case
 from tracefault.db.session import make_engine
 
@@ -31,7 +32,7 @@ class PostgresTests(unittest.TestCase):
             if inspect(conn).get_table_names():
                 raise RuntimeError("Refusing destructive migration on nonempty test database")
             print("postgres_server=" + version, flush=True)
-        migrations.migrate(cls.url)
+        migrations.migrate(cls.url, "0001")
         print("migration_initial_upgrade=0001", flush=True)
 
     @classmethod
@@ -220,7 +221,7 @@ class ZMigrationRollbackTests(unittest.TestCase):
             with engine.connect() as conn:
                 self.assertEqual(set(inspect(conn).get_table_names()), {"alembic_version"})
                 self.assertIsNone(conn.scalar(text("select version_num from alembic_version")))
-            migrations.migrate(url)
+            migrations.migrate(url, "0001")
             with engine.connect() as conn:
                 self.assertEqual(set(inspect(conn).get_table_names()), EXPECTED | {"alembic_version"})
                 self.assertEqual(conn.scalar(text("select version_num from alembic_version")), "0001")
