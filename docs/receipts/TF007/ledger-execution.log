@@ -1,0 +1,10 @@
+2026-12-07T07:56:15.4972542Z candidate=704c0613577010f6177b8e98155123d68a4430d1
+2026-12-07T07:56:16.1961094Z Ran 13 tests in 0.133s
+2026-12-07T07:56:16.1965746Z OK
+2026-12-07T07:56:16.3601249Z {"baseline_commit": "11ab67fefc43df537fd43de9f78e8fd97a5fed74", "baseline_tree": "66c5f346d8a342f88581d02cee0ae1713c9e53fe", "clean_checkout_verified": true, "dataset_tier_counts": {"golden_datasets/v1/tier1_simple.json": 5, "golden_datasets/v1/tier2_joins.json": 5, "golden_datasets/v1/tier3_aggregation.json": 5, "golden_datasets/v1/tier4_advanced.json": 5, "golden_datasets/v1/tier5_ambiguous.json": 5}, "files_verified": 54, "git_fsck_exit_zero": true, "limitations": "Static definitions are not collected or executed test counts; no target or model invocation.", "python_files_parsed": 32, "static_test_functions": 59, "unique_legacy_case_ids": 25, "workflow_count": 3}
+2026-12-07T07:56:17.1395822Z {"application_calls": 0, "blobs_verified": 16, "contract_checks_passed": 17, "revision": "645eb08a7c7a51502293c8ad8efec71752299de1", "runtime_verified": false}
+2026-12-07T07:56:17.3841019Z {"classifications": {"LEGACY_RUNTIME_UNVERIFIED": 1, "LEGACY_SYNTHETIC": 4}, "generator_explicit_opt_in_verified": true, "historical_reports_verified": 5, "live_sut_calls": 0, "original_content_preserved": true, "overwrite_rejected": true, "readme_claims_replaced": true, "regenerated_json_html_labeled": true}
+2026-12-07T07:56:17.4656373Z Ran 16 tests in 0.030s
+2026-12-07T07:56:17.4656706Z OK
+2026-12-07T07:56:17.5016270Z {"accepted_gates": [], "deployment_ready": false, "gate_count": 0, "ledger_version": "TF-V3-LEDGER-1", "release_criteria_task_coverage": [], "release_criteria_total": 20, "total_gates": 10, "total_tasks": 86, "total_weight": 342, "unweighted_verification_percent": 6.976744, "verified_ids": ["TF001", "TF002", "TF003", "TF004", "TF005", "TF006"], "verified_tasks": 6, "verified_weight": 6, "weighted_verification_percent": 1.754386}
+2026-12-07T07:56:18.7929216Z Artifact g0-legacy-audit-reproduction.zip successfully finalized. Artifact ID 16040885442

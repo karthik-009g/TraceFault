@@ -1,0 +1,43 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF007",
+  "criterion": "86 task weights, dependencies, blueprint section mappings, 20 release criteria and 78 fault families frozen; validator rejects invalid evidence and reports separate metrics.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "704c0613577010f6177b8e98155123d68a4430d1",
+  "verification": {
+    "mode": "AUDIT",
+    "workflow_run_id": 47775895324,
+    "job_id": 146482957414,
+    "workflow_conclusion": "success",
+    "command": "python -m unittest discover -s tests/audit -p test_blueprint_ledger.py -v; python scripts/verify_blueprint_ledger.py --output audit-evidence/blueprint-progress.json",
+    "exit_code": 0,
+    "ledger_self_tests_passed": 16,
+    "ledger_self_tests_failed": 0,
+    "ledger_blob": "8b86d2bf967679db0bdd8afae381a1327416f51e",
+    "observations": [
+      "86 checkpoints, 10 gates, 20 release criteria, 78 fault families; 342 effort points.",
+      "16 validator self-tests passed, including negative controls; 13 legacy defect tests passed.",
+      "Prior 6 G0 checkpoints validated from pinned receipts; TF007 intentionally absent from its own candidate run."
+    ],
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF007/ledger-execution.log",
+        "sha256": "358a80ce2195be6fd02db5018a98393054e3e3b7d46a36a68393aa90a2fedf19"
+      }
+    ],
+    "artifact": {
+      "id": 16040885442,
+      "name": "g0-legacy-audit-reproduction",
+      "size_bytes": 14140,
+      "github_reported_zip_digest": "sha256:166a1fb7e04ed3444b8c5c6acd976d0872ff4095d9c9ab9c542a6461a491036d",
+      "verification_scope": "Job log and metadata cross-checked; artifact ZIP bytes not independently hashed."
+    }
+  },
+  "limitations": [
+    "Weights are assigned relative planning effort points, not measured hours.",
+    "Validator checks pinned evidence integrity and acceptance structure, not arbitrary claim truth; semantic review remains mandatory.",
+    "No live SUT or deployment acceptance established."
+  ]
+}

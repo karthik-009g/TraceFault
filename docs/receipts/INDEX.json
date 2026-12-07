@@ -66,7 +66,20 @@
       "format": "legacy_g0",
       "decision": "VERIFIED",
       "review_basis": "Prior GitHub job logs and artifact metadata cross-checked; exact blob pinned."
+    },
+    {
+      "path": "docs/receipts/TF007/ledger-verification.json",
+      "blob": "108e41808ddddcfe52e5e1fb19ca757857848700",
+      "tasks": [
+        "TF007"
+      ],
+      "sha": "704c0613577010f6177b8e98155123d68a4430d1",
+      "run": 47775895324,
+      "job": 146482957414,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Candidate run success, exact SHA, 16 self-tests, 13 regressions and artifact metadata inspected; captured log excerpt hashed."
     }
   ],
-  "note": "TF007 has no receipt until this candidate passes; verified audit tasks are not formal gate acceptance until all G0 tasks verified. Future receipts require explicit review and separate evidence, never self-approve."
+  "note": "TF007 candidate evidence reviewed. Gate acceptance is computed by validator; no other tasks accepted without new reviewed evidence."
 }
