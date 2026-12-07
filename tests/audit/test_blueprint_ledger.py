@@ -72,6 +72,19 @@ class LedgerTests(unittest.TestCase):
         self.index["reviewed_receipts"].pop(0)
         with self.assertRaises(ValueError): m.verify_receipts(ROOT,self.ledger,self.index)
 
+    def test_redistributed_weight_rejected_even_if_total_unchanged(self):
+        self.ledger["tasks"][0]["weight"] = 2
+        self.ledger["tasks"][7]["weight"] = 2
+        with self.assertRaises(ValueError): m.verify_receipts(ROOT,self.ledger,self.index)
+
+    def test_increased_denominator_rejected(self):
+        self.ledger["tasks"][0]["weight"] = 2
+        with self.assertRaises(ValueError): m.validate_ledger(self.ledger)
+
+    def test_changed_criterion_rejected(self):
+        self.ledger["tasks"][7]["criterion"] = "Weaker criterion"
+        with self.assertRaises(ValueError): m.verify_receipts(ROOT,self.ledger,self.index)
+
     def test_no_premature_gate(self):
         p=m.progress(self.ledger,{f"TF{i:03d}" for i in range(1,7)})
         self.assertEqual(p["accepted_gates"],[])

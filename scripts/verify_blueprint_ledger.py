@@ -14,6 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SHA = re.compile(r"^[a-f0-9]{40}$")
 DIGEST = re.compile(r"^(sha256:)?[a-f0-9]{64}$")
+FROZEN_LEDGER_BLOB = "8b86d2bf967679db0bdd8afae381a1327416f51e"
+FROZEN_LEDGER_VERSION = "TF-V3-LEDGER-1"
+FROZEN_TOTAL_WEIGHT = 342
 
 
 def require(condition, message):
@@ -41,10 +44,12 @@ def blob(data):
 
 def validate_ledger(ledger):
     tasks = ledger["tasks"]
+    require(ledger["version"] == FROZEN_LEDGER_VERSION, "ledger version changed")
     ids = [f"TF{i:03d}" for i in range(1, 87)]
     require([t["id"] for t in tasks] == ids, "task IDs/order")
     require(all(type(t["weight"]) is int and 1 <= t["weight"] <= 5 for t in tasks), "invalid weight")
     require(all(t["criterion"].strip() for t in tasks), "missing criterion")
+    require(sum(t["weight"] for t in tasks) == FROZEN_TOTAL_WEIGHT, "frozen denominator changed")
     require([g["id"] for g in ledger["gates"]] == [f"G{i}" for i in range(10)], "gate IDs")
     require([x for g in ledger["gates"] for x in g["task_ids"]] == ids, "gate membership")
     for g in ledger["gates"]:
@@ -79,6 +84,9 @@ def check_g0(tid, receipt):
 
 def verify_receipts(root, ledger, index):
     tasks = validate_ledger(ledger)
+    locked_bytes = (root / "docs/TASK_LEDGER.json").read_bytes()
+    require(blob(locked_bytes) == FROZEN_LEDGER_BLOB, "frozen ledger bytes changed")
+    require(json.loads(locked_bytes) == ledger, "in-memory ledger differs from frozen file")
     by_id = {t["id"]:t for t in tasks}
     require(index["version"] == ledger["version"], "index version mismatch")
     verified = set()
@@ -99,7 +107,7 @@ def verify_receipts(root, ledger, index):
         require(v["workflow_run_id"] == entry["run"] and v["job_id"] == entry["job"] and type(entry["run"]) is int and entry["run"] > 0 and type(entry["job"]) is int and entry["job"] > 0, "run identity")
         a = v["artifact"]
         require(type(a["id"]) is int and a["id"] > 0 and a["size_bytes"] > 0 and DIGEST.fullmatch(a["github_reported_zip_digest"]), "artifact identity/digest")
-        require(r["limitations"], "missing limitations")
+        require(isinstance(r["limitations"], list) and r["limitations"] and all(isinstance(x, str) and x.strip() for x in r["limitations"]), "missing limitations")
         if entry["format"] == "legacy_g0":
             for tid in ids:
                 check_g0(tid, r)
