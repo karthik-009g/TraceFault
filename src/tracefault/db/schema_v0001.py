@@ -12,7 +12,7 @@ from sqlalchemy.dialects.postgresql import UUID, JSONB
 
 metadata = MetaData(naming_convention={
     "ix": "ix_%(table_name)s_%(column_0_name)s",
-    "uq": "uq_%(table_name)s_%(column_0_name)s",
+    "uq": "uq_%(table_name)s_%(column_0_N_name)s",
     "ck": "ck_%(table_name)s_%(constraint_name)s",
     "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
     "pk": "pk_%(table_name)s",
@@ -111,9 +111,12 @@ fault_operators = table("fault_operators", string("operator_key", nullable=False
                         string("stage", nullable=False), hashcol("version_sha256"), hashcheck("version_sha256"),
                         jsoncol("specification", nullable=False), UniqueConstraint("project_id", "operator_key", "version_sha256"))
 campaigns = table("campaigns", *scoped_ref("dataset_version_id", "dataset_versions"), *scoped_ref("policy_id", "evaluation_policies"),
-                  Column("seed", Integer, nullable=False), jsoncol("specification", nullable=False))
-mutation_instances = table("mutation_instances", *scoped_ref("campaign_id", "campaigns"),
-                           *scoped_ref("operator_id", "fault_operators"), *scoped_ref("case_id", "dataset_cases"),
+                  Column("seed", Integer, nullable=False), jsoncol("specification", nullable=False), UniqueConstraint("project_id", "id", "dataset_version_id"))
+mutation_instances = table("mutation_instances", uid("campaign_id", nullable=False),
+                           *scoped_ref("operator_id", "fault_operators"), uid("case_id", nullable=False),
+                           *scoped_ref("dataset_version_id", "dataset_versions"),
+                           ForeignKeyConstraint(["project_id", "campaign_id", "dataset_version_id"], ["campaigns.project_id", "campaigns.id", "campaigns.dataset_version_id"]),
+                           ForeignKeyConstraint(["project_id", "case_id", "dataset_version_id"], ["dataset_cases.project_id", "dataset_cases.id", "dataset_cases.dataset_version_id"]),
                            hashcol("payload_sha256"), hashcheck("payload_sha256"), string("validity", nullable=False),
                            check("validity_allowed", "validity IN ('VALID_NON_EQUIVALENT','VALID_POLICY_VIOLATION','EQUIVALENT','UNREACHABLE/INVALID','INCONCLUSIVE')"))
 mutation_witnesses = table("mutation_witnesses", *scoped_ref("mutation_id", "mutation_instances"),

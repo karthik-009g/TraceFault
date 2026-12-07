@@ -3,6 +3,7 @@
 Call inside an explicit SQLAlchemy transaction. These primitives do not
 authorize requests; authorization and lifecycle orchestration are later tasks.
 """
+from functools import wraps
 from uuid import UUID, uuid4
 from sqlalchemy import select
 from tracefault.core.contracts import RunManifest, CaseRecord
@@ -18,6 +19,17 @@ def _insert(conn, name, **values):
     conn.execute(t[name].insert().values(**values))
 
 
+def atomic(fn):
+    @wraps(fn)
+    def wrapped(conn, *args, **kwargs):
+        if not conn.in_transaction():
+            raise ValueError("explicit outer transaction required")
+        with conn.begin_nested():
+            return fn(conn, *args, **kwargs)
+    return wrapped
+
+
+@atomic
 def persist_manifest(conn, manifest: RunManifest, *, experiment_id: UUID,
                      environment_id: UUID, sut_version_id: UUID):
     manifest = RunManifest.model_validate(manifest.model_dump(mode="json"))
@@ -41,6 +53,7 @@ def persist_manifest(conn, manifest: RunManifest, *, experiment_id: UUID,
     return manifest.run_id
 
 
+@atomic
 def persist_case(conn, project_id: UUID, record: CaseRecord):
     record = CaseRecord.model_validate(record.model_dump(mode="json"))
     run = _one(conn, "runs", project_id=project_id, id=record.run_id)
