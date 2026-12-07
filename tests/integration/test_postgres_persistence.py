@@ -41,6 +41,8 @@ class PostgresTests(unittest.TestCase):
     def setUp(self):
         self.conn = self.engine.connect()
         self.tx = self.conn.begin()
+        self.addCleanup(self.conn.close)
+        self.addCleanup(self.tx.rollback)
         self.p = self.add("projects", name="Synthetic", slug=str(uuid4()))
         self.other = self.add("projects", name="Other", slug=str(uuid4()))
         self.user = self.add("users", subject=str(uuid4()))
@@ -64,21 +66,17 @@ class PostgresTests(unittest.TestCase):
         self.env = self.add("environment_snapshots", snapshot_sha256=H, manifest=self.m.environment.model_dump(mode="json"))
         persist_manifest(self.conn, self.m, experiment_id=self.exp, environment_id=self.env, sut_version_id=self.sut)
 
-    def tearDown(self):
-        self.tx.rollback()
-        self.conn.close()
-
-    def add(self, name, **kwargs):
+    def add(self, table_name, **kwargs):
         ident = kwargs.pop("id", uuid4())
-        if "project_id" in t[name].c:
+        if "project_id" in t[table_name].c:
             kwargs.setdefault("project_id", self.p)
-        self.conn.execute(t[name].insert().values(id=ident, **kwargs))
+        self.conn.execute(t[table_name].insert().values(id=ident, **kwargs))
         return ident
 
-    def reject(self, name, **kwargs):
+    def reject(self, table_name, **kwargs):
         with self.assertRaises(IntegrityError):
             with self.conn.begin_nested():
-                self.add(name, **kwargs)
+                self.add(table_name, **kwargs)
 
     def case(self, **changes):
         evidence = str(uuid4())
