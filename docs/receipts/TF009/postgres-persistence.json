@@ -1,0 +1,49 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF009",
+  "criterion": "All blueprint metadata entities, constraints, lineage, migrations and rollback tested on real PostgreSQL.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "9bd31230ee9dbba3cef27b3419843933aa730fb6",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 47886602065,
+    "job_id": 146865234672,
+    "workflow_conclusion": "success",
+    "command": "\"$DB_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_postgres_persistence.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Real PostgreSQL 16.16 server; clean migration 0001 from empty dedicated tracefault_test database.",
+      "34 metadata tables checked, representing all 32 blueprint entities plus 2 association tables.",
+      "17 executed integration tests passed; schema checks, manifest/case roundtrip, scope and dataset lineage, duplicate and status rejection, partial transaction rollback, and downgrade/reupgrade.",
+      "Previous run 47886135798 failed on UUID helper constraint argument; run 47886313990 successfully migrated but failed integration fixture naming and connection cleanup. Fixes f89966c and 9bd3123; no failed attempt counted as successful.",
+      "Core contract regression run 47886313935 passed 31 tests on same production source, before fixture-only correction."
+    ],
+    "tests_passed": 17,
+    "tests_failed": 0,
+    "postgres_version": "16.16",
+    "metadata_tables_verified": 34,
+    "alembic_revision": "0001",
+    "migration_downgrade_reupgrade_verified": true,
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF009/postgres-execution.log",
+        "sha256": "5e139b6b3d3dc9cc7330087b0746b6df2bc775d615ccebadedc7450b04974d6b"
+      }
+    ],
+    "artifact": {
+      "id": 16089637039,
+      "name": "tracefault-g1-postgres-evidence",
+      "size_bytes": 2991,
+      "github_reported_zip_digest": "sha256:c5b411d366aa9001bb5fc162079c3260b8de0a49b372d9ff0e847b2ee0466617",
+      "verification_scope": "Exact job log and artifact metadata inspected; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "limitations": [
+    "Disposable PostgreSQL CI instance with synthetic data, not owner workstation or production deployment.",
+    "DB scope constraints and repository checks are not complete application authorization; TF010 remains open.",
+    "Migration rollback is destructive on data, tested only on disposable DB. Dataset immutability, lifecycle orchestration, artifact storage and full pinned environment remain later tasks.",
+    "No provider calls, live SUT execution or domain benchmark."
+  ]
+}

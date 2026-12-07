@@ -1,0 +1,24 @@
+2026-12-07T18:06:22.2585773Z candidate=9bd31230ee9dbba3cef27b3419843933aa730fb6
+2026-12-07T18:06:30.7447404Z postgres_server=PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-07T18:06:31.0702736Z migration_initial_upgrade=0001
+2026-12-07T18:06:31.0936952Z test_all_blueprint_entities_and_alembic_revision (test_postgres_persistence.PostgresTests.test_all_blueprint_entities_and_alembic_revision) ... metadata_tables_verified=34
+2026-12-07T18:06:31.1055513Z test_bad_hash_and_plaintext_credential_rejected (test_postgres_persistence.PostgresTests.test_bad_hash_and_plaintext_credential_rejected) ... ok
+2026-12-07T18:06:31.1290190Z test_cross_case_evidence_link_rejected (test_postgres_persistence.PostgresTests.test_cross_case_evidence_link_rejected) ... ok
+2026-12-07T18:06:31.1430354Z test_cross_project_load_rejected (test_postgres_persistence.PostgresTests.test_cross_project_load_rejected) ... ok
+2026-12-07T18:06:31.1534187Z test_cross_project_reference_rejected (test_postgres_persistence.PostgresTests.test_cross_project_reference_rejected) ... ok
+2026-12-07T18:06:31.1703416Z test_duplicate_case_and_version_rejected (test_postgres_persistence.PostgresTests.test_duplicate_case_and_version_rejected) ... ok
+2026-12-07T18:06:31.2279950Z test_every_table_has_primary_key_and_scope (test_postgres_persistence.PostgresTests.test_every_table_has_primary_key_and_scope) ... ok
+2026-12-07T18:06:31.2389676Z test_infrastructure_failure_cannot_pass_even_direct_sql (test_postgres_persistence.PostgresTests.test_infrastructure_failure_cannot_pass_even_direct_sql) ... ok
+2026-12-07T18:06:31.2501771Z test_invalid_status_and_negative_retry_rejected (test_postgres_persistence.PostgresTests.test_invalid_status_and_negative_retry_rejected) ... ok
+2026-12-07T18:06:31.2638109Z test_judge_cannot_be_registered_as_independent_oracle (test_postgres_persistence.PostgresTests.test_judge_cannot_be_registered_as_independent_oracle) ... ok
+2026-12-07T18:06:31.2798538Z test_manifest_and_case_roundtrip_with_normalized_evidence (test_postgres_persistence.PostgresTests.test_manifest_and_case_roundtrip_with_normalized_evidence) ... ok
+2026-12-07T18:06:31.2936484Z test_missing_evaluator_rolls_back_partial_case (test_postgres_persistence.PostgresTests.test_missing_evaluator_rolls_back_partial_case) ... ok
+2026-12-07T18:06:31.3018655Z test_non_postgres_rejected (test_postgres_persistence.PostgresTests.test_non_postgres_rejected) ... ok
+2026-12-07T18:06:31.3334304Z test_remaining_domain_entities_linked (test_postgres_persistence.PostgresTests.test_remaining_domain_entities_linked) ... ok
+2026-12-07T18:06:31.3438979Z test_same_project_wrong_dataset_lineage_rejected (test_postgres_persistence.PostgresTests.test_same_project_wrong_dataset_lineage_rejected) ... ok
+2026-12-07T18:06:31.3526258Z test_unknown_manifest_dataset_hash_rejected (test_postgres_persistence.PostgresTests.test_unknown_manifest_dataset_hash_rejected) ... ok
+2026-12-07T18:06:31.6321761Z test_downgrade_and_reupgrade (test_postgres_persistence.ZMigrationRollbackTests.test_downgrade_and_reupgrade) ... postgres_migration_downgrade_reupgrade_verified=true
+2026-12-07T18:06:31.6324452Z Ran 17 tests in 0.996s
+2026-12-07T18:06:31.6324826Z OK
+2026-12-07T18:06:31.7765309Z {"accepted_gates": ["G0"], "deployment_ready": false, "gate_count": 1, "ledger_version": "TF-V3-LEDGER-1", "release_criteria_task_coverage": [], "release_criteria_total": 20, "total_gates": 10, "total_tasks": 86, "total_weight": 342, "unweighted_verification_percent": 9.302326, "verified_ids": ["TF001", "TF002", "TF003", "TF004", "TF005", "TF006", "TF007", "TF008"], "verified_tasks": 8, "verified_weight": 11, "weighted_verification_percent": 3.216374}
+2026-12-07T18:06:33.1182859Z Artifact tracefault-g1-postgres-evidence.zip successfully finalized. Artifact ID 16089637039

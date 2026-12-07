@@ -92,7 +92,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact revision, successful clean wheel install and 31 executed contract tests, schema export and artifact metadata independently inspected via GitHub logs."
+    },
+    {
+      "path": "docs/receipts/TF009/postgres-persistence.json",
+      "blob": "8e744c60c4f262ae66b6ae73712667ed1cb28c55",
+      "tasks": [
+        "TF009"
+      ],
+      "sha": "9bd31230ee9dbba3cef27b3419843933aa730fb6",
+      "run": 47886602065,
+      "job": 146865234672,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Actual PostgreSQL 16.16 test log, all 17 tests, 34 tables, migration rollback/reupgrade, prior failed attempts and exact artifact metadata reviewed."
     }
   ],
-  "note": "G0 cross-reviewed and TF008 evidence reviewed. Verified progress is computed by validator, not manually assigned."
+  "note": "G0 and TF008–TF009 evidence reviewed. Progress remains validator-derived."
 }
