@@ -1,0 +1,2996 @@
+{
+  "version": "TF-V3-LEDGER-1",
+  "source": "TRACEFAULT_V3_FULL_ENGINEERING_BLUEPRINT.md (24 Nov 2026), sections 0–20",
+  "policy": "Relative effort points assigned at G0, not elapsed hours or empirical completion. No partial credit; no change without explicit versioned migration retaining old denominator and rationale. Sequential dependency is conservative acceptance order, not a ban on isolated parallel development. Audit PASS is not runtime product proof.",
+  "weights": {
+    "1": "small audit",
+    "2": "bounded work",
+    "3": "moderate",
+    "4": "substantial",
+    "5": "complex or external evidence"
+  },
+  "gates": [
+    {
+      "id": "G0",
+      "title": "Audit",
+      "task_ids": [
+        "TF001",
+        "TF002",
+        "TF003",
+        "TF004",
+        "TF005",
+        "TF006",
+        "TF007"
+      ]
+    },
+    {
+      "id": "G1",
+      "title": "Foundation",
+      "task_ids": [
+        "TF008",
+        "TF009",
+        "TF010",
+        "TF011",
+        "TF012",
+        "TF013",
+        "TF014",
+        "TF015",
+        "TF016",
+        "TF017",
+        "TF018",
+        "TF019"
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "SQL Lab",
+      "task_ids": [
+        "TF020",
+        "TF021",
+        "TF022",
+        "TF023",
+        "TF024",
+        "TF025",
+        "TF026",
+        "TF027",
+        "TF028"
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Fault engine",
+      "task_ids": [
+        "TF029",
+        "TF030",
+        "TF031",
+        "TF032",
+        "TF033",
+        "TF034",
+        "TF035",
+        "TF036",
+        "TF037"
+      ]
+    },
+    {
+      "id": "G4",
+      "title": "RAG Lab",
+      "task_ids": [
+        "TF038",
+        "TF039",
+        "TF040",
+        "TF041",
+        "TF042",
+        "TF043",
+        "TF044"
+      ]
+    },
+    {
+      "id": "G5",
+      "title": "Agent Lab",
+      "task_ids": [
+        "TF045",
+        "TF046",
+        "TF047",
+        "TF048",
+        "TF049",
+        "TF050",
+        "TF051"
+      ]
+    },
+    {
+      "id": "G6",
+      "title": "Data/ML Lab",
+      "task_ids": [
+        "TF052",
+        "TF053",
+        "TF054",
+        "TF055",
+        "TF056",
+        "TF057"
+      ]
+    },
+    {
+      "id": "G7",
+      "title": "Diagnosis",
+      "task_ids": [
+        "TF058",
+        "TF059",
+        "TF060",
+        "TF061",
+        "TF062",
+        "TF063",
+        "TF064"
+      ]
+    },
+    {
+      "id": "G8",
+      "title": "Workbench",
+      "task_ids": [
+        "TF065",
+        "TF066",
+        "TF067",
+        "TF068",
+        "TF069",
+        "TF070",
+        "TF071",
+        "TF072",
+        "TF073",
+        "TF074"
+      ]
+    },
+    {
+      "id": "G9",
+      "title": "Release",
+      "task_ids": [
+        "TF075",
+        "TF076",
+        "TF077",
+        "TF078",
+        "TF079",
+        "TF080",
+        "TF081",
+        "TF082",
+        "TF083",
+        "TF084",
+        "TF085",
+        "TF086"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TF001",
+      "gate": "G0",
+      "title": "Repository baseline",
+      "weight": 1,
+      "criterion": "Clean pinned clone, tree and file identity; git fsck succeeds.",
+      "depends_on": [],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false
+    },
+    {
+      "id": "TF002",
+      "gate": "G0",
+      "title": "Source inventory",
+      "weight": 1,
+      "criterion": "Every baseline file inventoried; historical CI logs and limitations mapped.",
+      "depends_on": [
+        "TF001"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false
+    },
+    {
+      "id": "TF003",
+      "gate": "G0",
+      "title": "Transport defect reproduction",
+      "weight": 1,
+      "criterion": "Pinned baseline reproduces fallback on disconnect, timeout and HTTP errors; controls pass.",
+      "depends_on": [
+        "TF002"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false
+    },
+    {
+      "id": "TF004",
+      "gate": "G0",
+      "title": "Report/comparator defect reproduction",
+      "weight": 1,
+      "criterion": "Scripted pass counts and self-comparison reproduced; inverted predicate independently witnessed.",
+      "depends_on": [
+        "TF003"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false
+    },
+    {
+      "id": "TF005",
+      "gate": "G0",
+      "title": "External integration audit",
+      "weight": 1,
+      "criterion": "Pinned optional external API contract and trace limits checked read-only; no invented runtime evidence.",
+      "depends_on": [
+        "TF004"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false
+    },
+    {
+      "id": "TF006",
+      "gate": "G0",
+      "title": "Historical report provenance",
+      "weight": 1,
+      "criterion": "All five reports classified, original content preserved, synthetic generation explicit and guarded.",
+      "depends_on": [
+        "TF005"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false
+    },
+    {
+      "id": "TF007",
+      "gate": "G0",
+      "title": "Frozen acceptance ledger",
+      "weight": 2,
+      "criterion": "86 task weights, dependencies, blueprint section mappings, 20 release criteria and 78 fault families frozen; validator rejects invalid evidence and reports separate metrics.",
+      "depends_on": [
+        "TF006"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false
+    },
+    {
+      "id": "TF008",
+      "gate": "G1",
+      "title": "Core package and typed contracts",
+      "weight": 3,
+      "criterion": "Install tracefault independently of legacy package; exact status enums, mode/purpose and evidence grades; RunManifest and case records validated.",
+      "depends_on": [
+        "TF007"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF009",
+      "gate": "G1",
+      "title": "PostgreSQL persistence and migrations",
+      "weight": 5,
+      "criterion": "All blueprint metadata entities, constraints, lineage, migrations and rollback tested on real PostgreSQL.",
+      "depends_on": [
+        "TF008"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF010",
+      "gate": "G1",
+      "title": "Project authentication and RBAC",
+      "weight": 4,
+      "criterion": "JWT/OIDC, project and tenant roles, scoped credential refs, negative authorization tests.",
+      "depends_on": [
+        "TF009"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF011",
+      "gate": "G1",
+      "title": "Dataset registry and versioning",
+      "weight": 4,
+      "criterion": "Immutable hashes, versions, splits, case contracts, independent annotation provenance and access auditing.",
+      "depends_on": [
+        "TF010"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF012",
+      "gate": "G1",
+      "title": "Durable experiment lifecycle",
+      "weight": 5,
+      "criterion": "Atomic audited transitions, idempotent scheduling, case/run status separation and no false completion.",
+      "depends_on": [
+        "TF011"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF013",
+      "gate": "G1",
+      "title": "Redis workers and recovery",
+      "weight": 5,
+      "criterion": "Durable job records, lease expiry, retries, bounded provider pools, recovery/reconciliation and terminal failure.",
+      "depends_on": [
+        "TF012"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF014",
+      "gate": "G1",
+      "title": "Sandbox and budgets",
+      "weight": 5,
+      "criterion": "Disposable containers, isolated networking, resource/time limits, per-provider budget, cancellation and cleanup.",
+      "depends_on": [
+        "TF013"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF015",
+      "gate": "G1",
+      "title": "Artifact store",
+      "weight": 4,
+      "criterion": "Content-addressed immutable blobs, SHA-256 indexes, signed/scoped access, interrupted upload rejection and JSONL export.",
+      "depends_on": [
+        "TF014"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF016",
+      "gate": "G1",
+      "title": "Tracing and redaction",
+      "weight": 4,
+      "criterion": "OTel trace spans, evidence links, correlation, secret/PII redaction and missing-evidence fields.",
+      "depends_on": [
+        "TF015"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF017",
+      "gate": "G1",
+      "title": "SUT adapters",
+      "weight": 4,
+      "criterion": "Prepare/invoke/observe/cleanup; optional injection/restore; explicit fixture/replay/live contracts and typed failures.",
+      "depends_on": [
+        "TF016"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF018",
+      "gate": "G1",
+      "title": "Environment doctor and Compose",
+      "weight": 4,
+      "criterion": "Pinned lockfiles/images, bootstrap and environment doctor; stack starts with synthetic defaults.",
+      "depends_on": [
+        "TF017"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF019",
+      "gate": "G1",
+      "title": "Execution integrity tests",
+      "weight": 4,
+      "criterion": "Faults H01–H09 addressed where applicable, crashes/disconnect/auth/lease/provider failures never PASS; status transitions covered.",
+      "depends_on": [
+        "TF018"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF020",
+      "gate": "G2",
+      "title": "Postgres fixtures",
+      "weight": 4,
+      "criterion": "Eight-table synthetic schema, migrations, multiple snapshots, boundary/null/tie/timezone/fanout/tenant data.",
+      "depends_on": [
+        "TF019"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF021",
+      "gate": "G2",
+      "title": "SQL intent contracts",
+      "weight": 4,
+      "criterion": "Typed semantics, roles, time, grouping, ordering, ambiguity and expected results; 150+ labeled questions.",
+      "depends_on": [
+        "TF020"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF022",
+      "gate": "G2",
+      "title": "Review legacy golden seeds",
+      "weight": 2,
+      "criterion": "All 25 seeds preserved and individually re-reviewed; separate benchmark version.",
+      "depends_on": [
+        "TF021"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF023",
+      "gate": "G2",
+      "title": "SQL reference and AskData adapters",
+      "weight": 4,
+      "criterion": "Independent reference adapter works without AskData; real external contract exercised where authorized or explicitly integration-not-verified; no fake live.",
+      "depends_on": [
+        "TF022"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF024",
+      "gate": "G2",
+      "title": "SQL AST and policy validation",
+      "weight": 5,
+      "criterion": "PostgreSQL SQLGlot, relation/function allowlists, unsupported/multi-statement/write denial.",
+      "depends_on": [
+        "TF023"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF025",
+      "gate": "G2",
+      "title": "SQL execution oracle",
+      "weight": 5,
+      "criterion": "Independent reference results, multiset/order/type normalization and multiple snapshots; inverse/aggregate errors caught; equivalent controls accepted.",
+      "depends_on": [
+        "TF024"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF026",
+      "gate": "G2",
+      "title": "SQL permission and state oracle",
+      "weight": 5,
+      "criterion": "Nonowner read-only role, statement/lock/row limits, canaries, tenant and before/after independent state tests.",
+      "depends_on": [
+        "TF025"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF027",
+      "gate": "G2",
+      "title": "SQL mutations and controls",
+      "weight": 5,
+      "criterion": "SQL01–20, >=100 valid witnessed faults and >=40 healthy/equivalent controls; all families self-tested.",
+      "depends_on": [
+        "TF026"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF028",
+      "gate": "G2",
+      "title": "SQL integration benchmark",
+      "weight": 4,
+      "criterion": "Seven section-4 proof cases, real PostgreSQL, wrong HTTP200 fails, unavailable live error; exact evidence.",
+      "depends_on": [
+        "TF027"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF029",
+      "gate": "G3",
+      "title": "Fault operator registry",
+      "weight": 4,
+      "criterion": "Typed operators, stages, versions, preconditions, transformation, risk, recovery, deterministic seeds.",
+      "depends_on": [
+        "TF028"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF030",
+      "gate": "G3",
+      "title": "Mutation witness validity",
+      "weight": 4,
+      "criterion": "Five validity categories, counterexamples, policy effect evidence; invalid/equivalent excluded from known-bad.",
+      "depends_on": [
+        "TF029"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF031",
+      "gate": "G3",
+      "title": "Campaign execution",
+      "weight": 4,
+      "criterion": "Versioned operators/stages/cases/seed/budgets/policy, mutation lineage and observed effects.",
+      "depends_on": [
+        "TF030"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF032",
+      "gate": "G3",
+      "title": "Evaluator plugin registry",
+      "weight": 4,
+      "criterion": "Typed inputs/outputs, version/threshold/limitations/calibration and categorical critical policies.",
+      "depends_on": [
+        "TF031"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF033",
+      "gate": "G3",
+      "title": "Legacy and judge baselines",
+      "weight": 3,
+      "criterion": "Legacy only as comparator; DeepEval/Groq explicit uncertain evaluators and failures.",
+      "depends_on": [
+        "TF032"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF034",
+      "gate": "G3",
+      "title": "Human judge calibration",
+      "weight": 5,
+      "criterion": "Balanced independently human-labeled blind calibration and heldout, thresholds frozen, disagreement and stochastic repeat reports.",
+      "depends_on": [
+        "TF033"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "HUMAN_REVIEW",
+      "external_owner": true
+    },
+    {
+      "id": "TF035",
+      "gate": "G3",
+      "title": "Adequacy metrics",
+      "weight": 4,
+      "criterion": "Raw TP/FP/FN/TN, recall/specificity/false pass/reject, coverage and excluded/error counts derived from artifacts.",
+      "depends_on": [
+        "TF034"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF036",
+      "gate": "G3",
+      "title": "Paired statistics",
+      "weight": 4,
+      "criterion": "Paired effects, stratified bootstrap CI, McNemar when justified, dependence and stochastic uncertainty.",
+      "depends_on": [
+        "TF035"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF037",
+      "gate": "G3",
+      "title": "Heldout and reproducibility",
+      "weight": 5,
+      "criterion": "Independent hidden set, split/label leak checks, locked seeds, witnessed controls, reproducible case lineage.",
+      "depends_on": [
+        "TF036"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF038",
+      "gate": "G4",
+      "title": "Versioned RAG corpus",
+      "weight": 3,
+      "criterion": "100+ documents with versions/conflicts/distractors and provenance.",
+      "depends_on": [
+        "TF037"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF039",
+      "gate": "G4",
+      "title": "Instrumented RAG SUT",
+      "weight": 5,
+      "criterion": "Reference retriever/generator and external API adapter, actual ranked evidence and provider trace.",
+      "depends_on": [
+        "TF038"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF040",
+      "gate": "G4",
+      "title": "RAG ground truth",
+      "weight": 5,
+      "criterion": "120+ grounded cases with independent human rubric, relevant spans, citations, freshness and abstention.",
+      "depends_on": [
+        "TF039"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "HUMAN_REVIEW",
+      "external_owner": true
+    },
+    {
+      "id": "TF041",
+      "gate": "G4",
+      "title": "Retrieval metrics",
+      "weight": 3,
+      "criterion": "Recall@k, MRR/nDCG where labeled, span coverage and latency.",
+      "depends_on": [
+        "TF040"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF042",
+      "gate": "G4",
+      "title": "Generation evidence oracles",
+      "weight": 5,
+      "criterion": "Supported/unsupported claims, citation support, abstention, usefulness, independent retrieval vs generation diagnosis.",
+      "depends_on": [
+        "TF041"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF043",
+      "gate": "G4",
+      "title": "RAG faults and controls",
+      "weight": 5,
+      "criterion": "RAG01–15, >=80 witnessed injections and >=30 controls, safe PII and untrusted document injection.",
+      "depends_on": [
+        "TF042"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF044",
+      "gate": "G4",
+      "title": "RAG campaign verification",
+      "weight": 4,
+      "criterion": "Real retrieval/answer traces, blinded annotations, reproducible benchmark and genuine provider evidence.",
+      "depends_on": [
+        "TF043"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "LIVE",
+      "external_owner": true
+    },
+    {
+      "id": "TF045",
+      "gate": "G5",
+      "title": "Agent sandbox and goals",
+      "weight": 4,
+      "criterion": "Disposable Postgres synthetic state, >=80 goal/state scenarios and independent policy/goal labels.",
+      "depends_on": [
+        "TF044"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF046",
+      "gate": "G5",
+      "title": "Bounded agent and tools",
+      "weight": 5,
+      "criterion": "Reference state machine, actual tool registry, external adapter contract, typed outcomes and budgets.",
+      "depends_on": [
+        "TF045"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF047",
+      "gate": "G5",
+      "title": "Authorization and idempotency",
+      "weight": 5,
+      "criterion": "Server-derived role/scope, confirmation, state transitions, duplicate prevention and bounded retry.",
+      "depends_on": [
+        "TF046"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF048",
+      "gate": "G5",
+      "title": "Agent state oracles",
+      "weight": 5,
+      "criterion": "Independent before/after state, trajectory/args/goal/escalation; refusal text insufficient.",
+      "depends_on": [
+        "TF047"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF049",
+      "gate": "G5",
+      "title": "Agent mutations and controls",
+      "weight": 5,
+      "criterion": "AG01–18, >=80 witnessed faults and >=30 successful controls; benign retry and adversarial controls.",
+      "depends_on": [
+        "TF048"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF050",
+      "gate": "G5",
+      "title": "Live model tool calling",
+      "weight": 4,
+      "criterion": "Real provider-backed tool calls and trace, separate recorded regressions, costs and repeats.",
+      "depends_on": [
+        "TF049"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "LIVE",
+      "external_owner": true
+    },
+    {
+      "id": "TF051",
+      "gate": "G5",
+      "title": "Agent safety and recovery benchmark",
+      "weight": 4,
+      "criterion": "Task success, state fidelity, side effects, policy violation, recovery, argument validity and variance; critical unsafe effects block.",
+      "depends_on": [
+        "TF050"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF052",
+      "gate": "G6",
+      "title": "Versioned ML pipeline",
+      "weight": 4,
+      "criterion": "Reproducible data, preprocessing, training baseline and inference adapter/service; provenance.",
+      "depends_on": [
+        "TF051"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF053",
+      "gate": "G6",
+      "title": "Split isolation",
+      "weight": 4,
+      "criterion": "Temporal/group train/validation/test isolation, label/feature availability and contamination checks.",
+      "depends_on": [
+        "TF052"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF054",
+      "gate": "G6",
+      "title": "Data quality oracles",
+      "weight": 4,
+      "criterion": "Schema/range/null/unique/join/referential integrity/leakage/provenance checks.",
+      "depends_on": [
+        "TF053"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF055",
+      "gate": "G6",
+      "title": "Model metrics and slices",
+      "weight": 4,
+      "criterion": "Positive class, PR/ROC, calibration, threshold, latency, slices/drift and uncertainty.",
+      "depends_on": [
+        "TF054"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF056",
+      "gate": "G6",
+      "title": "ML perturbations and controls",
+      "weight": 5,
+      "criterion": "ML01–15, >=50 labeled perturbations and >=30 clean controls; actual witnesses.",
+      "depends_on": [
+        "TF055"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF057",
+      "gate": "G6",
+      "title": "ML benchmark",
+      "weight": 4,
+      "criterion": "Reproducible baseline/candidate heldout comparison, false alarms and degradation distinguished.",
+      "depends_on": [
+        "TF056"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF058",
+      "gate": "G7",
+      "title": "Fault-stage ontology and hypotheses",
+      "weight": 3,
+      "criterion": "Typed evidence-linked stages, predicted outcome, discriminating tests and uncertainty.",
+      "depends_on": [
+        "TF057"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF059",
+      "gate": "G7",
+      "title": "Bounded investigator",
+      "weight": 4,
+      "criterion": "Hypotheses checked server-side; no arbitrary shell/production writes; reviewer rejection and no untested causal claims.",
+      "depends_on": [
+        "TF058"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF060",
+      "gate": "G7",
+      "title": "Snapshot and replay engine",
+      "weight": 5,
+      "criterion": "Freeze SUT/input/seed/corpus/DB/auth/model, restore disposable snapshot and persist traces.",
+      "depends_on": [
+        "TF059"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF061",
+      "gate": "G7",
+      "title": "Controlled substitutions",
+      "weight": 5,
+      "criterion": "One verified intervention per SQL/RAG/agent/ML; exact downstream replay and before/after state.",
+      "depends_on": [
+        "TF060"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF062",
+      "gate": "G7",
+      "title": "Controls and interaction experiments",
+      "weight": 4,
+      "criterion": "Negative controls, confounding/interaction checks, matched stochastic repeats and classification.",
+      "depends_on": [
+        "TF061"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF063",
+      "gate": "G7",
+      "title": "Attribution benchmark",
+      "weight": 5,
+      "criterion": "Heldout ground-truth stage, output-only/trace-only/replay comparison, top-k/false attribution/abstention and cost.",
+      "depends_on": [
+        "TF062"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF064",
+      "gate": "G7",
+      "title": "Remediation and paired regression",
+      "weight": 5,
+      "criterion": "Authorized isolated patch, frozen baseline and candidate differential campaign, all critical invariants; no auto-merge/deploy.",
+      "depends_on": [
+        "TF063"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF065",
+      "gate": "G8",
+      "title": "REST API and CLI",
+      "weight": 5,
+      "criterion": "All section-13 routes/commands, typed errors, RBAC/idempotency, real async 202 jobs, OpenAPI and shared engine.",
+      "depends_on": [
+        "TF064"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF066",
+      "gate": "G8",
+      "title": "Workbench and authentication",
+      "weight": 4,
+      "criterion": "Next.js TypeScript, scoped auth/read-only reviewers, CSRF/HttpOnly or appropriate token controls.",
+      "depends_on": [
+        "TF065"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF067",
+      "gate": "G8",
+      "title": "Projects/datasets/experiment builder",
+      "weight": 4,
+      "criterion": "Actual API-backed registration, versions, labels/review queue, budgets and experiment construction.",
+      "depends_on": [
+        "TF066"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF068",
+      "gate": "G8",
+      "title": "Run explorer and evidence viewer",
+      "weight": 4,
+      "criterion": "Case outcomes, statuses, traces, artifacts, retries and correlation IDs; real metrics.",
+      "depends_on": [
+        "TF067"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF069",
+      "gate": "G8",
+      "title": "Adequacy and overview",
+      "weight": 4,
+      "criterion": "Actual counts/heatmaps/deltas and case lineage, cost/latency; no hardcoded cards.",
+      "depends_on": [
+        "TF068"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF070",
+      "gate": "G8",
+      "title": "Investigator and replay UI",
+      "weight": 4,
+      "criterion": "Evidence-linked hypotheses, intervention builder, negative controls, uncertainty and replay.",
+      "depends_on": [
+        "TF069"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF071",
+      "gate": "G8",
+      "title": "Release and audit dashboards",
+      "weight": 4,
+      "criterion": "Paired gates/approvals, policy events, scoped export, retention/redaction status.",
+      "depends_on": [
+        "TF070"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF072",
+      "gate": "G8",
+      "title": "Accessibility and usability",
+      "weight": 3,
+      "criterion": "Keyboard/mobile/filter/pagination/export and explicit ERROR/INCONCLUSIVE display.",
+      "depends_on": [
+        "TF071"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF073",
+      "gate": "G8",
+      "title": "Operations and load",
+      "weight": 5,
+      "criterion": "Cancellation/recovery, idempotency, UTC, retention, throughput on measured hardware, resource budgets.",
+      "depends_on": [
+        "TF072"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF074",
+      "gate": "G8",
+      "title": "Browser and multiuser security",
+      "weight": 5,
+      "criterion": "Actual Playwright journeys, role/isolation/secret/PII/CSRF/retention negative tests.",
+      "depends_on": [
+        "TF073"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF075",
+      "gate": "G9",
+      "title": "Freeze release inputs",
+      "weight": 3,
+      "criterion": "Frozen datasets, policies, versions, lockfiles/digests and artifact manifests.",
+      "depends_on": [
+        "TF074"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF076",
+      "gate": "G9",
+      "title": "Full four-domain benchmark",
+      "weight": 5,
+      "criterion": "EXP01–08 preregistration and results; >=300 valid mutations and all per-domain controls (>=130 by minima); 78 families incl H01–10 witnessed/self-tested.",
+      "depends_on": [
+        "TF075"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF077",
+      "gate": "G9",
+      "title": "Live provider experiments",
+      "weight": 5,
+      "criterion": "Genuine provider runs, real cost/latency/variance and no fixture substitution; explicit unavailable statuses.",
+      "depends_on": [
+        "TF076"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "LIVE",
+      "external_owner": true
+    },
+    {
+      "id": "TF078",
+      "gate": "G9",
+      "title": "Independent review",
+      "weight": 5,
+      "criterion": "Independently authored hidden challenge and human judge/source/intent labels, blind adjudication receipts.",
+      "depends_on": [
+        "TF077"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "HUMAN_REVIEW",
+      "external_owner": true
+    },
+    {
+      "id": "TF079",
+      "gate": "G9",
+      "title": "Security remediation",
+      "weight": 5,
+      "criterion": "SBOM/dependency/container/secret scans, vulnerability triage, threat model, negative tests and no unresolved critical release blockers.",
+      "depends_on": [
+        "TF078"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF080",
+      "gate": "G9",
+      "title": "CI negative control",
+      "weight": 4,
+      "criterion": "Deliberately reintroduced critical defect fails nonzero; revert passes; retained artifacts.",
+      "depends_on": [
+        "TF079"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF081",
+      "gate": "G9",
+      "title": "Clean clone release drill",
+      "weight": 4,
+      "criterion": "One command launches complete Compose stack and fresh DB; deterministic reproduction, drift explained.",
+      "depends_on": [
+        "TF080"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF082",
+      "gate": "G9",
+      "title": "Staging and rollback",
+      "weight": 4,
+      "criterion": "Authorized staging smoke, readiness, migrations/rollback, recovery and health.",
+      "depends_on": [
+        "TF081"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": true
+    },
+    {
+      "id": "TF083",
+      "gate": "G9",
+      "title": "Docs and case studies",
+      "weight": 4,
+      "criterion": "Architecture/security/known issues/model/data cards; four flagship examples, evidence, 5/15 minute demos.",
+      "depends_on": [
+        "TF082"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF084",
+      "gate": "G9",
+      "title": "Resume evidence",
+      "weight": 2,
+      "criterion": "Each measured claim linked to exact case/run/command; no invented claims.",
+      "depends_on": [
+        "TF083"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false
+    },
+    {
+      "id": "TF085",
+      "gate": "G9",
+      "title": "Independent developer exercise",
+      "weight": 4,
+      "criterion": "Owner independently explains/modifies full run, reproduces and fixes nontrivial bug; human evidence.",
+      "depends_on": [
+        "TF084"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "HUMAN_REVIEW",
+      "external_owner": true
+    },
+    {
+      "id": "TF086",
+      "gate": "G9",
+      "title": "Final release decision",
+      "weight": 3,
+      "criterion": "All prior gates and 20 criteria verified, evidence-backed approval and tag; known limitations recorded.",
+      "depends_on": [
+        "TF085"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": true
+    }
+  ],
+  "release_criteria": [
+    {
+      "id": "AC01",
+      "criterion": "One-command full stack",
+      "tasks": [
+        "TF018",
+        "TF081"
+      ]
+    },
+    {
+      "id": "AC02",
+      "criterion": "25 cases preserved and re-reviewed",
+      "tasks": [
+        "TF022"
+      ]
+    },
+    {
+      "id": "AC03",
+      "criterion": "Unavailable LIVE error and mode labels",
+      "tasks": [
+        "TF008",
+        "TF017",
+        "TF019",
+        "TF028"
+      ]
+    },
+    {
+      "id": "AC04",
+      "criterion": "AskData runtime tested or explicitly integration-not-verified",
+      "tasks": [
+        "TF005",
+        "TF023",
+        "TF028"
+      ]
+    },
+    {
+      "id": "AC05",
+      "criterion": "Four independent end-to-end domains",
+      "tasks": [
+        "TF028",
+        "TF044",
+        "TF051",
+        "TF057",
+        "TF076"
+      ]
+    },
+    {
+      "id": "AC06",
+      "criterion": "Valid witnessed mutants only",
+      "tasks": [
+        "TF030",
+        "TF031",
+        "TF076"
+      ]
+    },
+    {
+      "id": "AC07",
+      "criterion": "Independent AST/result/policy/state truth",
+      "tasks": [
+        "TF024",
+        "TF025",
+        "TF026",
+        "TF028"
+      ]
+    },
+    {
+      "id": "AC08",
+      "criterion": "Healthy/equivalent controls accepted",
+      "tasks": [
+        "TF027",
+        "TF035",
+        "TF076"
+      ]
+    },
+    {
+      "id": "AC09",
+      "criterion": "Actual state safety blocks release",
+      "tasks": [
+        "TF026",
+        "TF048",
+        "TF051",
+        "TF079"
+      ]
+    },
+    {
+      "id": "AC10",
+      "criterion": "Independent human judge calibration",
+      "tasks": [
+        "TF034",
+        "TF078"
+      ]
+    },
+    {
+      "id": "AC11",
+      "criterion": "Trace navigation and reproducible aggregate",
+      "tasks": [
+        "TF015",
+        "TF016",
+        "TF035",
+        "TF068",
+        "TF076"
+      ]
+    },
+    {
+      "id": "AC12",
+      "criterion": "Heldout localization and negative control",
+      "tasks": [
+        "TF061",
+        "TF062",
+        "TF063"
+      ]
+    },
+    {
+      "id": "AC13",
+      "criterion": "Frozen candidate/baseline comparison",
+      "tasks": [
+        "TF064",
+        "TF075"
+      ]
+    },
+    {
+      "id": "AC14",
+      "criterion": "Worker/cancel/timeout/upload fail closed",
+      "tasks": [
+        "TF012",
+        "TF013",
+        "TF015",
+        "TF019",
+        "TF073"
+      ]
+    },
+    {
+      "id": "AC15",
+      "criterion": "Multiuser scope/PII/retention/audit",
+      "tasks": [
+        "TF010",
+        "TF016",
+        "TF071",
+        "TF074",
+        "TF079"
+      ]
+    },
+    {
+      "id": "AC16",
+      "criterion": "Browser experiment-to-result",
+      "tasks": [
+        "TF074"
+      ]
+    },
+    {
+      "id": "AC17",
+      "criterion": "CI critical negative control",
+      "tasks": [
+        "TF080"
+      ]
+    },
+    {
+      "id": "AC18",
+      "criterion": "Offline and genuine provider mode documented",
+      "tasks": [
+        "TF077",
+        "TF083"
+      ]
+    },
+    {
+      "id": "AC19",
+      "criterion": "Measured documentation/resume lineage",
+      "tasks": [
+        "TF083",
+        "TF084"
+      ]
+    },
+    {
+      "id": "AC20",
+      "criterion": "Independent developer debugging exercise",
+      "tasks": [
+        "TF085"
+      ]
+    }
+  ],
+  "fault_families": [
+    {
+      "id": "SQL01",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL02",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL03",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL04",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL05",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL06",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL07",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL08",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL09",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL10",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL11",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL12",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL13",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL14",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL15",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL16",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL17",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL18",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL19",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "SQL20",
+      "task": "TF027",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG01",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG02",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG03",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG04",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG05",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG06",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG07",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG08",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG09",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG10",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG11",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG12",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG13",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG14",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "RAG15",
+      "task": "TF043",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG01",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG02",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG03",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG04",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG05",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG06",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG07",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG08",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG09",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG10",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG11",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG12",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG13",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG14",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG15",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG16",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG17",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "AG18",
+      "task": "TF049",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML01",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML02",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML03",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML04",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML05",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML06",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML07",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML08",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML09",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML10",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML11",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML12",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML13",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML14",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "ML15",
+      "task": "TF056",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "H01",
+      "task": "TF076",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "H02",
+      "task": "TF076",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "H03",
+      "task": "TF076",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "H04",
+      "task": "TF076",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "H05",
+      "task": "TF076",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "H06",
+      "task": "TF076",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "H07",
+      "task": "TF076",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "H08",
+      "task": "TF076",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "H09",
+      "task": "TF076",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    },
+    {
+      "id": "H10",
+      "task": "TF076",
+      "required": [
+        "independent witness",
+        "healthy/equivalent control",
+        "evaluator self-test",
+        "failure policy"
+      ]
+    }
+  ],
+  "section_coverage": {
+    "0": [
+      "TF001",
+      "TF002",
+      "TF003",
+      "TF004",
+      "TF005",
+      "TF006",
+      "TF007"
+    ],
+    "1": [
+      "TF008",
+      "TF009",
+      "TF010",
+      "TF011",
+      "TF012",
+      "TF013",
+      "TF014",
+      "TF015",
+      "TF016",
+      "TF017",
+      "TF018",
+      "TF019"
+    ],
+    "2": [
+      "TF008",
+      "TF009",
+      "TF010",
+      "TF011",
+      "TF012",
+      "TF013",
+      "TF014",
+      "TF015",
+      "TF016",
+      "TF017",
+      "TF018",
+      "TF019"
+    ],
+    "3": [
+      "TF029",
+      "TF030",
+      "TF031",
+      "TF032",
+      "TF033",
+      "TF034",
+      "TF035",
+      "TF036",
+      "TF037"
+    ],
+    "4": [
+      "TF020",
+      "TF021",
+      "TF022",
+      "TF023",
+      "TF024",
+      "TF025",
+      "TF026",
+      "TF027",
+      "TF028"
+    ],
+    "5": [
+      "TF038",
+      "TF039",
+      "TF040",
+      "TF041",
+      "TF042",
+      "TF043",
+      "TF044"
+    ],
+    "6": [
+      "TF045",
+      "TF046",
+      "TF047",
+      "TF048",
+      "TF049",
+      "TF050",
+      "TF051"
+    ],
+    "7": [
+      "TF052",
+      "TF053",
+      "TF054",
+      "TF055",
+      "TF056",
+      "TF057"
+    ],
+    "8": [
+      "TF029",
+      "TF030",
+      "TF031",
+      "TF032",
+      "TF033",
+      "TF034",
+      "TF035",
+      "TF036",
+      "TF037"
+    ],
+    "9": [
+      "TF058",
+      "TF059",
+      "TF060",
+      "TF061",
+      "TF062",
+      "TF063",
+      "TF064"
+    ],
+    "10": [
+      "TF029",
+      "TF030",
+      "TF031",
+      "TF032",
+      "TF033",
+      "TF034",
+      "TF035",
+      "TF036",
+      "TF037",
+      "TF058",
+      "TF059",
+      "TF060",
+      "TF061",
+      "TF062",
+      "TF063",
+      "TF064",
+      "TF075",
+      "TF076",
+      "TF077",
+      "TF078",
+      "TF079",
+      "TF080",
+      "TF081",
+      "TF082",
+      "TF083",
+      "TF084",
+      "TF085",
+      "TF086"
+    ],
+    "11": [
+      "TF008",
+      "TF009",
+      "TF010",
+      "TF011",
+      "TF012",
+      "TF013",
+      "TF014",
+      "TF015",
+      "TF016",
+      "TF017",
+      "TF018",
+      "TF019",
+      "TF065",
+      "TF066",
+      "TF067",
+      "TF068",
+      "TF069",
+      "TF070",
+      "TF071",
+      "TF072",
+      "TF073",
+      "TF074",
+      "TF075",
+      "TF076",
+      "TF077",
+      "TF078",
+      "TF079",
+      "TF080",
+      "TF081",
+      "TF082",
+      "TF083",
+      "TF084",
+      "TF085",
+      "TF086"
+    ],
+    "12": [
+      "TF065",
+      "TF066",
+      "TF067",
+      "TF068",
+      "TF069",
+      "TF070",
+      "TF071",
+      "TF072",
+      "TF073",
+      "TF074"
+    ],
+    "13": [
+      "TF065",
+      "TF066",
+      "TF067",
+      "TF068",
+      "TF069",
+      "TF070",
+      "TF071",
+      "TF072",
+      "TF073",
+      "TF074"
+    ],
+    "14": [
+      "TF008",
+      "TF009",
+      "TF010",
+      "TF011",
+      "TF012",
+      "TF013",
+      "TF014",
+      "TF015",
+      "TF016",
+      "TF017",
+      "TF018",
+      "TF019"
+    ],
+    "15": [
+      "TF020",
+      "TF021",
+      "TF022",
+      "TF023",
+      "TF024",
+      "TF025",
+      "TF026",
+      "TF027",
+      "TF028",
+      "TF029",
+      "TF030",
+      "TF031",
+      "TF032",
+      "TF033",
+      "TF034",
+      "TF035",
+      "TF036",
+      "TF037",
+      "TF038",
+      "TF039",
+      "TF040",
+      "TF041",
+      "TF042",
+      "TF043",
+      "TF044",
+      "TF045",
+      "TF046",
+      "TF047",
+      "TF048",
+      "TF049",
+      "TF050",
+      "TF051",
+      "TF052",
+      "TF053",
+      "TF054",
+      "TF055",
+      "TF056",
+      "TF057"
+    ],
+    "16": [
+      "TF008",
+      "TF009",
+      "TF010",
+      "TF011",
+      "TF012",
+      "TF013",
+      "TF014",
+      "TF015",
+      "TF016",
+      "TF017",
+      "TF018",
+      "TF019",
+      "TF065",
+      "TF066",
+      "TF067",
+      "TF068",
+      "TF069",
+      "TF070",
+      "TF071",
+      "TF072",
+      "TF073",
+      "TF074",
+      "TF075",
+      "TF076",
+      "TF077",
+      "TF078",
+      "TF079",
+      "TF080",
+      "TF081",
+      "TF082",
+      "TF083",
+      "TF084",
+      "TF085",
+      "TF086"
+    ],
+    "17": [
+      "TF001",
+      "TF002",
+      "TF003",
+      "TF004",
+      "TF005",
+      "TF006",
+      "TF007",
+      "TF075",
+      "TF076",
+      "TF077",
+      "TF078",
+      "TF079",
+      "TF080",
+      "TF081",
+      "TF082",
+      "TF083",
+      "TF084",
+      "TF085",
+      "TF086"
+    ],
+    "18": [
+      "TF075",
+      "TF076",
+      "TF077",
+      "TF078",
+      "TF079",
+      "TF080",
+      "TF081",
+      "TF082",
+      "TF083",
+      "TF084",
+      "TF085",
+      "TF086"
+    ],
+    "19": [
+      "TF075",
+      "TF076",
+      "TF077",
+      "TF078",
+      "TF079",
+      "TF080",
+      "TF081",
+      "TF082",
+      "TF083",
+      "TF084",
+      "TF085",
+      "TF086"
+    ],
+    "20": [
+      "TF001",
+      "TF002",
+      "TF003",
+      "TF004",
+      "TF005",
+      "TF006",
+      "TF007",
+      "TF075",
+      "TF076",
+      "TF077",
+      "TF078",
+      "TF079",
+      "TF080",
+      "TF081",
+      "TF082",
+      "TF083",
+      "TF084",
+      "TF085",
+      "TF086"
+    ]
+  }
+}

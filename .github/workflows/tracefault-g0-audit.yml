@@ -14,6 +14,10 @@ on:
       - 'scripts/generate_baseline_reports.py'
       - 'reports/**'
       - 'README.md'
+      - 'docs/TASK_LEDGER.json'
+      - 'docs/receipts/INDEX.json'
+      - 'scripts/verify_blueprint_ledger.py'
+      - 'tests/audit/test_blueprint_ledger.py'
       - '.github/workflows/tracefault-g0-audit.yml'
   workflow_dispatch:
 
@@ -85,6 +89,12 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/verify_legacy_provenance.py audit-evidence/legacy-provenance.json | tee audit-evidence/legacy-provenance-summary.txt
+      - name: Verify frozen blueprint ledger and negative controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests/audit -p test_blueprint_ledger.py -v 2>&1 | tee audit-evidence/ledger-tests.txt
+          python scripts/verify_blueprint_ledger.py --output audit-evidence/blueprint-progress.json | tee audit-evidence/blueprint-progress-summary.txt
       - name: Preserve reproduction output
         if: always()
         uses: actions/upload-artifact@v4

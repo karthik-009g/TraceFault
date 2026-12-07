@@ -1,0 +1,72 @@
+{
+  "version": "TF-V3-LEDGER-1",
+  "reviewed_receipts": [
+    {
+      "path": "docs/receipts/TF001-TF002/legacy-baseline-inventory.json",
+      "blob": "b299e44a9429be4272d37bcf62e2e38d8d00350c",
+      "tasks": [
+        "TF001",
+        "TF002"
+      ],
+      "sha": "aaf66d9e5a4f9baaa0c76bf5bbb72a46612835e9",
+      "run": 47560844164,
+      "job": 145801511101,
+      "format": "legacy_g0",
+      "decision": "VERIFIED",
+      "review_basis": "Prior GitHub job logs and artifact metadata cross-checked; exact blob pinned."
+    },
+    {
+      "path": "docs/receipts/TF003/legacy-transport-reproduction.json",
+      "blob": "47d363aed1ce561a7a3809fe653c6f6c05039be0",
+      "tasks": [
+        "TF003"
+      ],
+      "sha": "61b900e410623a4ed74680b636f55cb2b1f45a17",
+      "run": 47543770158,
+      "job": 145747675745,
+      "format": "legacy_g0",
+      "decision": "VERIFIED",
+      "review_basis": "Prior GitHub job logs and artifact metadata cross-checked; exact blob pinned."
+    },
+    {
+      "path": "docs/receipts/TF004/legacy-report-reproduction.json",
+      "blob": "bd870b3837f2c60455de6c74c568dfe9148c2a53",
+      "tasks": [
+        "TF004"
+      ],
+      "sha": "4c017b6f15ca76d46375b5d50d98f98fd9d4313b",
+      "run": 47544213888,
+      "job": 145749061266,
+      "format": "legacy_g0",
+      "decision": "VERIFIED",
+      "review_basis": "Prior GitHub job logs and artifact metadata cross-checked; exact blob pinned."
+    },
+    {
+      "path": "docs/receipts/TF005/external-contract-audit.json",
+      "blob": "ed3d4053cd69128b0ed09777b3408a97e96b59e8",
+      "tasks": [
+        "TF005"
+      ],
+      "sha": "333ef345562e21abcb3a5d043c0d3a125888b51a",
+      "run": 47700533220,
+      "job": 146243317800,
+      "format": "legacy_g0",
+      "decision": "VERIFIED",
+      "review_basis": "Prior GitHub job logs and artifact metadata cross-checked; exact blob pinned."
+    },
+    {
+      "path": "docs/receipts/TF006/legacy-provenance.json",
+      "blob": "8bb05e7dc05e373e5c93307af5303fd8134f5702",
+      "tasks": [
+        "TF006"
+      ],
+      "sha": "a496a5c84e51c2b20db55c2a7409d80de4833994",
+      "run": 47701573703,
+      "job": 146246585404,
+      "format": "legacy_g0",
+      "decision": "VERIFIED",
+      "review_basis": "Prior GitHub job logs and artifact metadata cross-checked; exact blob pinned."
+    }
+  ],
+  "note": "TF007 has no receipt until this candidate passes; verified audit tasks are not formal gate acceptance until all G0 tasks verified. Future receipts require explicit review and separate evidence, never self-approve."
+}
