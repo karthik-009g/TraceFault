@@ -68,9 +68,9 @@ class AuthIntegration(unittest.TestCase):
                 conn.execute(t["api_credentials_refs"].insert().values(
                     id=cid,project_id=project,provider="example",secret_ref="env://SYNTHETIC_"+cid.hex))
 
-    def token(self, role="ADMIN", **overrides):
+    def token(self, identity_role="ADMIN", **overrides):
         now = int(time.time())
-        claims = dict(sub=str(self.ids[role]),iss=self.config.issuer,aud=self.config.audience,
+        claims = dict(sub=str(self.ids[identity_role]),iss=self.config.issuer,aud=self.config.audience,
                       iat=now,nbf=now,exp=now+120)
         claims.update(overrides)
         return jwt.encode(claims,self.config.key,algorithm="HS256")
