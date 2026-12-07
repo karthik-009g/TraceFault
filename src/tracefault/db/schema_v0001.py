@@ -19,8 +19,8 @@ metadata = MetaData(naming_convention={
 })
 
 
-def uid(name, **kwargs):
-    return Column(name, UUID(as_uuid=True), **kwargs)
+def uid(name, *constraints, **kwargs):
+    return Column(name, UUID(as_uuid=True), *constraints, **kwargs)
 
 
 def string(name, **kwargs):
