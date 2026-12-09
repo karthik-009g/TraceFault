@@ -1,0 +1,47 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF015",
+  "criterion": "Content-addressed immutable blobs, SHA-256 indexes, signed/scoped access, interrupted upload rejection and JSONL export.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "5a7fc208a62c32b3f1de07f409a410c5c1d1450f",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48261165025,
+    "job_id": 148155140517,
+    "workflow_conclusion": "success",
+    "command": "\"$DB_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_artifact_store.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Actual filesystem and PostgreSQL 16.16; 18 artifact tests and 91 prior integration tests passed.",
+      "Atomic deduplication, concurrent publication, interruption, digest/size mismatch, corruption and symlink rejection verified.",
+      "Immutable index and attached evidence guards, project and held-out scope enforcement, signed subject-bound ticket tamper/expiry/revocation, audit rollback and deterministic JSONL export verified.",
+      "Initial run 48261019589 had 16/17 passing; signed ticket transaction binding failed. Corrected in 5a7fc20 with original test retained and held-out scope test added. Core candidate run 48261165192 succeeded."
+    ],
+    "tests_passed": 18,
+    "tests_failed": 0,
+    "prior_integration_tests_passed": 91,
+    "postgres_version": "16.16",
+    "alembic_revision": "0007",
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF015/artifact-execution.log",
+        "sha256": "1992df1e5b2729f3c58534fffba153d7ce86a68bf0ab103d155a8d3782b96711"
+      }
+    ],
+    "artifact": {
+      "id": 16263038609,
+      "name": "tracefault-g1-postgres-evidence",
+      "size_bytes": 7616,
+      "github_reported_zip_digest": "sha256:c134a7fedf1544d69b29d1ba74eb89c9443591257e6cc532e1a25ff79bd1f348",
+      "verification_scope": "Exact tested SHA, job logs and artifact metadata inspected; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "limitations": [
+    "Private Linux filesystem CAS, not deployed remote object storage or protection against privileged owner tampering.",
+    "Unreferenced complete blobs can remain after transaction rollback; crash-orphan GC and retention enforcement remain later work.",
+    "Existing lifecycle fixtures can finalize with unbacked evidence metadata; mandatory verified artifact enforcement and final release gates remain open. Export computes actual index digest and does not prove a predeclared manifest digest.",
+    "Successful access events audited; external artifact redaction and production deployment remain open. No live provider calls."
+  ]
+}

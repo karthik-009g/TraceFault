@@ -1,0 +1,36 @@
+2026-12-09T08:29:05.5790383Z candidate=5a7fc208a62c32b3f1de07f409a410c5c1d1450f
+2026-12-09T08:29:16.8004389Z Ran 17 tests in 0.798s
+2026-12-09T08:29:16.8004814Z OK
+2026-12-09T08:29:17.9957071Z Ran 18 tests in 0.439s
+2026-12-09T08:29:17.9957358Z OK
+2026-12-09T08:29:18.8722727Z Ran 11 tests in 0.272s
+2026-12-09T08:29:18.8722980Z OK
+2026-12-09T08:29:20.1786567Z Ran 15 tests in 0.676s
+2026-12-09T08:29:20.1786895Z OK
+2026-12-09T08:29:21.6056536Z Ran 16 tests in 0.829s
+2026-12-09T08:29:21.6056837Z OK
+2026-12-09T08:29:27.9017380Z Ran 14 tests in 4.186s
+2026-12-09T08:29:27.9017626Z OK
+2026-12-09T08:29:28.4667100Z test_atomic_deduplication (test_artifact_store.FilesystemTests.test_atomic_deduplication) ... ok
+2026-12-09T08:29:28.4692136Z test_concurrent_identical_uploads (test_artifact_store.FilesystemTests.test_concurrent_identical_uploads) ... ok
+2026-12-09T08:29:28.4701809Z test_corruption_detected_never_overwritten (test_artifact_store.FilesystemTests.test_corruption_detected_never_overwritten) ... ok
+2026-12-09T08:29:28.4704211Z test_interrupted_upload_no_published_blob (test_artifact_store.FilesystemTests.test_interrupted_upload_no_published_blob) ... ok
+2026-12-09T08:29:28.4709964Z test_project_namespace_isolated (test_artifact_store.FilesystemTests.test_project_namespace_isolated) ... ok
+2026-12-09T08:29:28.4713635Z test_size_hash_and_path_rejected (test_artifact_store.FilesystemTests.test_size_hash_and_path_rejected) ... ok
+2026-12-09T08:29:28.4719021Z test_symlink_not_followed (test_artifact_store.FilesystemTests.test_symlink_not_followed) ... ok
+2026-12-09T08:29:28.5172742Z artifact_postgres_server=PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-09T08:29:28.6614632Z test_actual_hidden_run_access_denied_to_viewer (test_artifact_store.IndexTests.test_actual_hidden_run_access_denied_to_viewer) ... ok
+2026-12-09T08:29:28.7183433Z test_attach_read_and_replay (test_artifact_store.IndexTests.test_attach_read_and_replay) ... ok
+2026-12-09T08:29:28.7762707Z test_cross_project_and_viewer_write_denial (test_artifact_store.IndexTests.test_cross_project_and_viewer_write_denial) ... ok
+2026-12-09T08:29:28.8448235Z test_export_jsonl_deterministic_and_corruption_fails (test_artifact_store.IndexTests.test_export_jsonl_deterministic_and_corruption_fails) ... ok
+2026-12-09T08:29:28.8887820Z test_export_missing_artifact_fails_closed (test_artifact_store.IndexTests.test_export_missing_artifact_fails_closed) ... ok
+2026-12-09T08:29:28.9340592Z test_failed_audit_rolls_back_index (test_artifact_store.IndexTests.test_failed_audit_rolls_back_index) ... ok
+2026-12-09T08:29:28.9781982Z test_incomplete_upload_never_indexed (test_artifact_store.IndexTests.test_incomplete_upload_never_indexed) ... ok
+2026-12-09T08:29:29.0184155Z test_index_cannot_reference_wrong_digest (test_artifact_store.IndexTests.test_index_cannot_reference_wrong_digest) ... ok
+2026-12-09T08:29:29.0668810Z test_index_immutability_and_evidence_guard (test_artifact_store.IndexTests.test_index_immutability_and_evidence_guard) ... ok
+2026-12-09T08:29:29.1122931Z test_sealed_split_cannot_be_reclassified (test_artifact_store.IndexTests.test_sealed_split_cannot_be_reclassified) ... ok
+2026-12-09T08:29:29.1725504Z test_signed_ticket_tamper_subject_scope_expiry_and_revocation (test_artifact_store.IndexTests.test_signed_ticket_tamper_subject_scope_expiry_and_revocation) ... ok
+2026-12-09T08:29:29.1727318Z Ran 18 tests in 0.708s
+2026-12-09T08:29:29.1727578Z OK
+2026-12-09T08:29:29.3388849Z {"accepted_gates": ["G0"], "deployment_ready": false, "gate_count": 1, "ledger_version": "TF-V3-LEDGER-1", "release_criteria_task_coverage": [], "release_criteria_total": 20, "total_gates": 10, "total_tasks": 86, "total_weight": 342, "unweighted_verification_percent": 16.27907, "verified_ids": ["TF001", "TF002", "TF003", "TF004", "TF005", "TF006", "TF007", "TF008", "TF009", "TF010", "TF011", "TF012", "TF013", "TF014"], "verified_tasks": 14, "verified_weight": 39, "weighted_verification_percent": 11.403509}
+2026-12-09T08:29:30.9472067Z Artifact tracefault-g1-postgres-evidence.zip successfully finalized. Artifact ID 16263038609

@@ -170,7 +170,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful tested SHA, actual Docker/PostgreSQL logs, all 14 sandbox/budget tests and 77 prior integration tests; initial failed run and corrected cleanup verified, artifact metadata reviewed."
+    },
+    {
+      "path": "docs/receipts/TF015/artifact-store.json",
+      "blob": "f04f159e1c5c1c0f71ae64fd72419bc43c1c3345",
+      "tasks": [
+        "TF015"
+      ],
+      "sha": "5a7fc208a62c32b3f1de07f409a410c5c1d1450f",
+      "run": 48261165025,
+      "job": 148155140517,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful tested SHA, actual filesystem/PostgreSQL 16.16 logs, 18 artifact tests and 91 prior integrations; original signed-ticket failure and corrected run reviewed, artifact metadata checked."
     }
   ],
-  "note": "TF014 sandbox and resource budget evidence reviewed; frozen ledger derives progress."
+  "note": "TF015 artifact storage evidence reviewed; frozen ledger derives progress."
 }

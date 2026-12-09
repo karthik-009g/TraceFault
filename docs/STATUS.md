@@ -35,3 +35,7 @@ PostgreSQL-authoritative durable job queue, Redis wake-up hints, fenced leases, 
 ## TF014 — Sandbox and budgets
 
 Disposable non-root containers, resource settings, bounded output/deadline, lease cancellation and cleanup; durable project/provider usage reservations with run cost limits. Run 48259823087 at 84863315437774b6969f70d696eb33853d1afa57 passed 14 sandbox/budget tests and 77 previous integration tests. Initial output-flood cleanup failure corrected without weakening test. Receipt indexed. Live provider gateway and deployment verification remain open. TF015 artifact storage next.
+
+## TF015 — Immutable artifact storage
+
+Private filesystem CAS, atomic content publication, immutable PostgreSQL index, scoped signed tickets, and canonical JSONL export implemented. Corrected run 48261165025 at 5a7fc208a62c32b3f1de07f409a410c5c1d1450f passed 18 artifact tests and 91 previous integration tests. Initial signed-ticket transaction binding failure corrected; added held-out access test. Receipt indexed. Redaction, mandatory artifact enforcement in release/runtime, retention and production deployment remain open. TF016 tracing and redaction next.
