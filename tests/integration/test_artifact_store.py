@@ -156,6 +156,40 @@ class IndexTests(unittest.TestCase):
             self.assertIsNone(ar._index(c,self.f.p,self.eid))
             # Unreferenced CAS bytes are safe but retained for later GC.
             with self.assertRaises(ArtifactError): self.read(c)
+    def test_actual_hidden_run_access_denied_to_viewer(self):
+        from tracefault.core.contracts import RunManifest,CaseRecord
+        from tracefault.datasets.contracts import DatasetDraft
+        from tracefault.datasets.registry import publish,canonical_digest
+        f=self.f
+        with self.engine.begin() as c:
+            membership=t["project_memberships"]
+            c.execute(membership.update().where(membership.c.project_id==f.p,membership.c.user_id==f.actor.user_id).values(role="ADMIN"))
+            payload=f.draft.model_dump(mode="json")
+            payload["version"]="hidden-v1"
+            for case in payload["cases"]: case["split"]="HOLDOUT"
+            draft=DatasetDraft.model_validate(payload)
+            f.dv=publish(c,f.actor,f.p,"hidden-data",draft,correlation_id="hidden")
+            policy=c.scalar(select(t["experiments"].c.policy_id).where(t["experiments"].c.id==f.exp))
+            f.exp=f.add(c,"experiments",dataset_version_id=f.dv,policy_id=policy,name="hidden",specification={})
+            payload=f.m.model_dump(mode="json")
+            payload["run_id"]=str(uuid4())
+            payload["dataset"]={"id":str(f.dv),"sha256":canonical_digest(draft),"split":"HOLDOUT"}
+            f.m=RunManifest.model_validate(payload)
+            f.schedule(c,idempotency_key="hidden")
+            for revision,state in enumerate(("VALIDATING","QUEUED","PREPARING_ENV","RUNNING","ASSESSING","PERSISTING")): f.step(c,state,revision)
+            payload=f.case("a").model_dump(mode="json");payload["split"]="HOLDOUT";payload["evidence"][0]["sha256"]=H
+            record=CaseRecord.model_validate(payload);eid=record.evidence[0].evidence_id
+            record_case(c,f.actor,f.p,record,correlation_id="record-hidden")
+            ar.attach(c,f.actor,f.p,eid,self.store,len(DATA),[DATA],correlation_id="attach-hidden")
+            self.assertEqual(ar.read(c,f.actor,f.p,eid,self.store,correlation_id="read-admin"),DATA)
+            with self.assertRaises(AuthorizationError):
+                ar.read(c,f.viewer,f.p,eid,self.store,correlation_id="hidden-denied")
+            with self.assertRaises(AuthorizationError):
+                self.signer.issue(c,f.viewer,f.p,eid,correlation_id="hidden-ticket-denied")
+            f.finish(c)
+            with self.assertRaises(AuthorizationError):
+                ar.export_index(c,f.viewer,f.p,f.m.run_id,self.store,correlation_id="hidden-export-denied")
+
     def test_sealed_split_cannot_be_reclassified(self):
         # Exercise scoped evidence policy using the existing synthetic fixture:
         # legacy direct SQL fixture changes split only before registering bytes.

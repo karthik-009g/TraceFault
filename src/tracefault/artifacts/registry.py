@@ -1,5 +1,6 @@
 """Scoped artifact attachment, verified reads, signed access and canonical JSONL indexes."""
 import hashlib,hmac,json,time
+from functools import wraps
 from uuid import UUID
 from sqlalchemy import select
 from tracefault.auth.rbac import authorize,Permission,AuthorizationError
@@ -14,7 +15,7 @@ def _canonical(value):
 def _evidence(conn,actor,project,evidence,permission):
     access=authorize(conn,actor,project,permission)
     e,c,r,d=(t[k] for k in ("evidence_objects","case_executions","runs","dataset_cases"))
-    row=conn.execute(select(e,r.c.id.label("run_id"),r.c.status.label("run_status"),d.c.split)
+    row=conn.execute(select(e,r.c.id.label("run_id"),r.c.status.label("run_status"),d.c.split).select_from(e)
         .join(c,(e.c.case_execution_id==c.c.id)&(e.c.project_id==c.c.project_id))
         .join(r,(c.c.run_id==r.c.id)&(c.c.project_id==r.c.project_id))
         .join(d,(c.c.case_id==d.c.id)&(c.c.project_id==d.c.project_id))
@@ -59,6 +60,12 @@ def read(conn,actor,project,evidence,store,*,correlation_id):
     _audit(conn,actor,project,"ARTIFACT_READ",correlation_id,{"evidence_id":str(evidence),"sha256":index["content_sha256"]})
     return data
 
+def _atomic_method(fn):
+    @wraps(fn)
+    def wrapped(self,conn,*args,**kwargs):
+        return atomic(lambda db: fn(self,db,*args,**kwargs))(conn)
+    return wrapped
+
 class SignedAccess:
     """Short-lived, subject-bound HMAC ticket, not a public bucket URL."""
     def __init__(self,key):
@@ -66,7 +73,7 @@ class SignedAccess:
         self.key=key
     def _sign(self,payload):
         return hmac.new(self.key,payload,hashlib.sha256).hexdigest()
-    @atomic
+    @_atomic_method
     def issue(self,conn,actor,project,evidence,*,ttl=60,correlation_id):
         if type(ttl) is not int or not 1<=ttl<=300: raise ValueError("invalid ticket lifetime")
         _evidence(conn,actor,project,evidence,Permission.READ)
@@ -76,7 +83,7 @@ class SignedAccess:
             "evidence":str(evidence),"sha256":index["content_sha256"],"expires":int(time.time())+ttl})
         _audit(conn,actor,project,"ARTIFACT_TICKET_ISSUED",correlation_id,{"evidence_id":str(evidence)})
         return payload.hex()+"."+self._sign(payload)
-    @atomic
+    @_atomic_method
     def redeem(self,conn,actor,project,evidence,ticket,store,*,correlation_id):
         try:
             if type(ticket) is not str or len(ticket)>4096: raise ValueError()
@@ -104,7 +111,7 @@ def export_index(conn,actor,project,run_id,store,*,correlation_id):
     if run["status"] not in {"COMPLETED","PARTIAL","FAILED_INFRA","CANCELLED"}: raise ArtifactError("run not terminal")
     if run["manifest"]["dataset"]["split"] in HIDDEN and access.role not in {"ADMIN","REVIEWER"}:
         raise AuthorizationError("hidden index requires reviewer access")
-    rows=conn.execute(select(e,a.c.content_sha256.label("indexed_sha"),a.c.size_bytes)
+    rows=conn.execute(select(e,a.c.content_sha256.label("indexed_sha"),a.c.size_bytes).select_from(e)
         .join(c,(e.c.case_execution_id==c.c.id)&(e.c.project_id==c.c.project_id))
         .outerjoin(a,(a.c.evidence_id==e.c.id)&(a.c.project_id==e.c.project_id))
         .where(c.c.run_id==run_id,c.c.project_id==project).order_by(e.c.id).limit(1001)).mappings().all()
