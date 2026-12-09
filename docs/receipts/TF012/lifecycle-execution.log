@@ -1,0 +1,27 @@
+2026-12-07T18:34:15.3711639Z candidate=a4cac402ffc5be363d1f002e7de8d4c4b0db8757
+2026-12-07T18:34:27.3042512Z Ran 17 tests in 1.179s
+2026-12-07T18:34:27.3042727Z OK
+2026-12-07T18:34:29.0873600Z Ran 18 tests in 0.713s
+2026-12-07T18:34:29.0873916Z OK
+2026-12-07T18:34:30.4124986Z Ran 11 tests in 0.501s
+2026-12-07T18:34:30.4125350Z OK
+2026-12-07T18:34:31.2964650Z lifecycle_postgres_server=PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-07T18:34:31.3767628Z test_audit_failure_rolls_back_schedule (test_run_lifecycle.LifecycleTests.test_audit_failure_rolls_back_schedule) ... ok
+2026-12-07T18:34:31.5214206Z test_audit_transitions_match_revisions (test_run_lifecycle.LifecycleTests.test_audit_transitions_match_revisions) ... ok
+2026-12-07T18:34:31.5777169Z test_cancel_and_early_failure (test_run_lifecycle.LifecycleTests.test_cancel_and_early_failure) ... ok
+2026-12-07T18:34:31.6679667Z test_case_definition_and_persistence_stage (test_run_lifecycle.LifecycleTests.test_case_definition_and_persistence_stage) ... ok
+2026-12-07T18:34:31.7532504Z test_complete_run_includes_behavioral_fail (test_run_lifecycle.LifecycleTests.test_complete_run_includes_behavioral_fail) ... ok
+2026-12-07T18:34:31.7930844Z test_concurrent_schedule_same_identity (test_run_lifecycle.LifecycleTests.test_concurrent_schedule_same_identity) ... ok
+2026-12-07T18:34:31.8703862Z test_direct_sql_cannot_mutate_managed_result (test_run_lifecycle.LifecycleTests.test_direct_sql_cannot_mutate_managed_result) ... ok
+2026-12-07T18:34:31.9344882Z test_direct_sql_false_completion_rejected (test_run_lifecycle.LifecycleTests.test_direct_sql_false_completion_rejected) ... ok
+2026-12-07T18:34:32.0053476Z test_failed_infra_if_zero_assessed (test_run_lifecycle.LifecycleTests.test_failed_infra_if_zero_assessed) ... ok
+2026-12-07T18:34:32.0414205Z test_idempotent_schedule_and_conflicting_payload (test_run_lifecycle.LifecycleTests.test_idempotent_schedule_and_conflicting_payload) ... ok
+2026-12-07T18:34:32.1249618Z test_partial_for_timeout (test_run_lifecycle.LifecycleTests.test_partial_for_timeout) ... ok
+2026-12-07T18:34:32.1918316Z test_partial_when_one_case_missing (test_run_lifecycle.LifecycleTests.test_partial_when_one_case_missing) ... ok
+2026-12-07T18:34:32.2386776Z test_stale_skip_and_terminal_override_rejected (test_run_lifecycle.LifecycleTests.test_stale_skip_and_terminal_override_rejected) ... ok
+2026-12-07T18:34:32.2560429Z test_viewer_cannot_schedule (test_run_lifecycle.LifecycleTests.test_viewer_cannot_schedule) ... ok
+2026-12-07T18:34:32.3235714Z test_rollback_reupgrade_preserves_runs (test_run_lifecycle.ZLifecycleMigration.test_rollback_reupgrade_preserves_runs) ... lifecycle_migration_rollback_reupgrade=true
+2026-12-07T18:34:32.3239401Z Ran 15 tests in 1.099s
+2026-12-07T18:34:32.3239990Z OK
+2026-12-07T18:34:32.5891132Z {"accepted_gates": ["G0"], "deployment_ready": false, "gate_count": 1, "ledger_version": "TF-V3-LEDGER-1", "release_criteria_task_coverage": [], "release_criteria_total": 20, "total_gates": 10, "total_tasks": 86, "total_weight": 342, "unweighted_verification_percent": 12.790698, "verified_ids": ["TF001", "TF002", "TF003", "TF004", "TF005", "TF006", "TF007", "TF008", "TF009", "TF010", "TF011"], "verified_tasks": 11, "verified_weight": 24, "weighted_verification_percent": 7.017544}
+2026-12-07T18:34:34.0350789Z Artifact tracefault-g1-postgres-evidence.zip successfully finalized. Artifact ID 16093420324

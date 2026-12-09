@@ -1,0 +1,48 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF012",
+  "criterion": "Atomic audited transitions, idempotent scheduling, case/run status separation and no false completion.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "a4cac402ffc5be363d1f002e7de8d4c4b0db8757",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 47892107295,
+    "job_id": 146884822050,
+    "workflow_conclusion": "success",
+    "command": "\"$DB_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_run_lifecycle.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Actual PostgreSQL 16.16; 15 lifecycle tests and 46 earlier PostgreSQL integration tests passed.",
+      "Concurrent identical schedule, conflicting requests, atomic audit rollback, revision checks, legal transitions, sealed case definition, cancellation, behavioral FAIL distinct from run COMPLETED, PARTIAL and FAILED_INFRA, and SQL guard negative controls verified.",
+      "Migration 0004 downgrade/reupgrade preserved run rows; managed request identity is removed by downgrade.",
+      "First candidate run 47891863783 failed during fixture setup due to name argument collision; corrected helper in a4cac40 without changing assertions. Core regression passed on original production code in 47891863759."
+    ],
+    "tests_passed": 15,
+    "tests_failed": 0,
+    "prior_postgres_regressions_passed": 46,
+    "postgres_version": "16.16",
+    "alembic_revision": "0004",
+    "migration_downgrade_reupgrade_verified": true,
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF012/lifecycle-execution.log",
+        "sha256": "ececbdb2efb80a118086ac43a2b00ea5b383d6d1645458b111e760f059a00d1c"
+      }
+    ],
+    "artifact": {
+      "id": 16093420324,
+      "name": "tracefault-g1-postgres-evidence",
+      "size_bytes": 5498,
+      "github_reported_zip_digest": "sha256:28086ada4c6255e26e7a71687bcc25cbe32ce4da2d3cf3a6be76925972948afc",
+      "verification_scope": "Exact run/job logs and artifact metadata inspected; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "limitations": [
+    "Synthetic case records on disposable PostgreSQL; no live SUT/provider calls.",
+    "Cancellation records terminal state; actual worker interruption, retries, queue dispatch and leases remain TF013.",
+    "Service-layer trust boundary: direct database access and writes to child evidence tables require later least-privilege and artifact controls; no claim of protection against privileged database bypass.",
+    "Migration downgrade removes request identity; test is not a lossless production rollback."
+  ]
+}

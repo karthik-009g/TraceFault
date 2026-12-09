@@ -23,3 +23,7 @@ Local JWT verification, explicit tenant/project memberships, database-derived pe
 ## TF011 — Dataset registry and versioning
 
 Sealed registry, canonical hashes, split validation, scope and hidden split restrictions, append-only independent reviewer provenance and successful access auditing implemented. Run 47889558028 verified 11 dataset tests plus 35 database/auth regressions at 74d657e6798da798f0f0892aa25700af76c0c6ec. Initial run 47889493153 failed earlier auth revision assertions; fixed by explicitly pinning prior migration tests. Receipt indexed. Full REST/UI, centralized denial audit, actual human review and live provider execution remain pending. TF012 durable lifecycle is next.
+
+## TF012 — Durable experiment lifecycle
+
+Managed run scheduling, revision-checked audited transitions and case coverage finalization verified in run 47892107295 at a4cac402ffc5be363d1f002e7de8d4c4b0db8757. All 15 lifecycle tests and 46 previous PostgreSQL tests passed. Initial run 47891863783 failed fixture setup; helper collision corrected. Reviewed receipt indexed. TF013 Redis delivery and worker recovery next; no deployment claim.

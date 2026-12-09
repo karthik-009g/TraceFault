@@ -131,7 +131,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact revision and actual PostgreSQL 16.16 logs: 11 registry tests plus 35 database/auth regressions, downgrade/reupgrade, failed attempt and artifact metadata inspected."
+    },
+    {
+      "path": "docs/receipts/TF012/run-lifecycle.json",
+      "blob": "611cc77b745d5bfa46ea85677fcddb194d293a6c",
+      "tasks": [
+        "TF012"
+      ],
+      "sha": "a4cac402ffc5be363d1f002e7de8d4c4b0db8757",
+      "run": 47892107295,
+      "job": 146884822050,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Successful exact SHA, actual PostgreSQL 16.16 logs, 15 lifecycle tests plus 46 prior regressions, migration rollback, failed fixture run and artifact metadata reviewed."
     }
   ],
-  "note": "TF011 registry evidence reviewed; verified progress derived from frozen ledger and receipts."
+  "note": "TF012 lifecycle evidence reviewed; frozen ledger derives progress."
 }
