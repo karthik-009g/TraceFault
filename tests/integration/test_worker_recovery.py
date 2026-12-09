@@ -11,6 +11,7 @@ from tracefault.db.session import make_engine
 from tracefault.db.models import tables as t
 from tracefault.execution import lifecycle as lc
 from tracefault.execution import jobs as q
+from tracefault.core.contracts import RunManifest
 
 class WorkerTests(unittest.TestCase):
     @classmethod
@@ -135,6 +136,53 @@ class WorkerTests(unittest.TestCase):
         ident=self.enqueue();self.w.publish(ident)
         self.assertTrue(q.Worker(self.engine,self.w,"worker",lambda *_:None).once())
         self.assertEqual(self.status()["status"],"READY")
+    def test_ambiguous_live_execution_never_retried(self):
+        # Synthetic LIVE-mode manifest exercises retry policy; no provider call.
+        payload=self.f.m.model_dump(mode="json")
+        payload["execution_mode"]="LIVE"
+        self.f.m=RunManifest.model_validate(payload)
+        ident=self.enqueue(attempts=3);lease=self.claim()
+        with self.engine.begin() as c:
+            q.advance(c,lease,"PREPARING_ENV");q.advance(c,lease,"RUNNING")
+        self.expire()
+        with self.engine.begin() as c: q.recover_expired(c)
+        self.assertEqual(self.status()["status"],"DEAD")
+        self.assertEqual(self.status()["attempt"],1)
+        with self.engine.connect() as c:
+            self.assertEqual(c.scalar(select(t["runs"].c.status).where(t["runs"].c.id==ident)),"FAILED_INFRA")
+
+    def test_exhausted_lease_with_all_persisted_results_recovers_completion(self):
+        ident=self.enqueue(attempts=1);lease=self.claim()
+        with self.engine.begin() as c:
+            for target in ("PREPARING_ENV","RUNNING","ASSESSING","PERSISTING"): q.advance(c,lease,target)
+            q.record(c,lease,self.f.case("a"));q.record(c,lease,self.f.case("b",verdict="FAIL"))
+        self.expire()
+        with self.engine.begin() as c: q.recover_expired(c)
+        self.assertEqual(self.status()["status"],"DONE")
+        with self.engine.connect() as c:
+            self.assertEqual(c.scalar(select(t["runs"].c.status).where(t["runs"].c.id==ident)),"COMPLETED")
+        with self.engine.begin() as c:
+            with self.assertRaises(q.LeaseLost): q.finish(c,lease)
+
+    def test_failed_terminal_run_not_mislabeled_done(self):
+        ident=self.enqueue()
+        with self.engine.begin() as c:
+            lc.finalize(c,self.f.actor,self.f.p,ident,expected_revision=2,correlation_id="failed",reason="fixture failure")
+        self.assertIsNone(self.claim())
+        self.assertEqual(self.status()["status"],"DEAD")
+
+    def test_recovery_tick_republishes_missing_delivery(self):
+        ident=self.enqueue()
+        # Use a dedicated key and reconcile only this isolated ready job for this test.
+        with self.engine.begin() as c:
+            c.execute(t["run_jobs"].update().where(t["run_jobs"].c.run_id!=ident,t["run_jobs"].c.status=="READY").values(available_at=text("clock_timestamp() + interval '1 day'")))
+        seen=[]
+        def handler(engine,lease):
+            seen.append(lease.run_id)
+            with engine.begin() as c: q.fail(c,lease)
+        self.assertTrue(q.Worker(self.engine,self.w,"tick",handler).tick())
+        self.assertEqual(seen,[ident])
+
     def test_revoked_requester_fails_closed(self):
         ident=self.enqueue()
         with self.engine.begin() as c:

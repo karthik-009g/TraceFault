@@ -112,13 +112,15 @@ def _terminate(conn,row,reason):
         c=t["case_executions"]
         assessed=conn.scalar(select(func.count()).select_from(c).where(c.c.run_id==row["run_id"],c.c.execution_status=="COMPLETED",c.c.evaluation_status=="ASSESSED"))
         target="PARTIAL" if assessed and r["status"]=="PERSISTING" else "FAILED_INFRA"
-        # If all cases were durably assessed, still require the normal fenced finalizer;
-        # a lost lease cannot certify completion. Leave job ready for recovery.
+        # Finalize from durable coverage only, never from a handler return.
+        # The database transition guard checks exact recorded/assessed coverage.
         if assessed==r["expected_cases"] and target=="PARTIAL":
-            target="CANCELLED"
+            target="COMPLETED"
         conn.execute(t["runs"].update().where(t["runs"].c.id==row["run_id"]).values(status=target,revision=r["revision"]+1))
         _system_audit(conn,row,"RUN_WORKER_TERMINATED",{"from":r["status"],"to":target,"revision":r["revision"]+1,"reason":reason})
-    _set(conn,row["run_id"],**_clear("DEAD",last_error=reason))
+    terminal=lc._managed(conn,row["project_id"],row["run_id"])["status"]
+    state="DONE" if terminal=="COMPLETED" else "CANCELLED" if terminal=="CANCELLED" else "DEAD"
+    _set(conn,row["run_id"],**_clear(state,last_error=reason))
 
 @atomic
 def claim(conn,run_id,worker_id,lease_seconds=30):
@@ -133,7 +135,7 @@ def claim(conn,run_id,worker_id,lease_seconds=30):
     if row["status"]!="READY" or row["available_at"]>now: return None
     r=lc._managed(conn,row["project_id"],run_id)
     if r["status"] in lc.TERMINAL:
-        _set(conn,run_id,**_clear("CANCELLED" if r["status"]=="CANCELLED" else "DONE"))
+        _set(conn,run_id,**_clear("CANCELLED" if r["status"]=="CANCELLED" else "DONE" if r["status"] in {"COMPLETED","PARTIAL"} else "DEAD"))
         return None
     from tracefault.auth.jwt_auth import AuthenticationError
     from tracefault.auth.rbac import AuthorizationError
@@ -227,6 +229,12 @@ class Worker:
     """
     def __init__(self,engine,wakeups,worker_id,handler,lease_seconds=30):
         self.engine,self.wakeups,self.worker_id,self.handler,self.lease_seconds=engine,wakeups,worker_id,handler,lease_seconds
+    def tick(self):
+        """Recover expired leases and reconcile delivery before a bounded work cycle."""
+        with self.engine.begin() as conn:
+            recover_expired(conn)
+        reconcile_delivery(self.engine,self.wakeups)
+        return self.once()
     def once(self):
         ident=self.wakeups.pop()
         if ident is None: return False
