@@ -25,10 +25,10 @@ class SpanRecord:
 
 class Capture:
     """One case per capture, sequential nested spans; never global instrumentation."""
-    def __init__(self,project_id,run_id,correlation_id=None):
-        if not isinstance(project_id,UUID) or not isinstance(run_id,UUID) or (correlation_id is not None and not isinstance(correlation_id,UUID)):
+    def __init__(self,project_id,run_id,dataset_case_id,correlation_id=None):
+        if not all(isinstance(x,UUID) for x in (project_id,run_id,dataset_case_id)) or (correlation_id is not None and not isinstance(correlation_id,UUID)):
             raise ValueError("UUID trace scope required")
-        self.project_id,self.run_id=project_id,run_id
+        self.project_id,self.run_id,self.dataset_case_id=project_id,run_id,dataset_case_id
         self.correlation_id=correlation_id or uuid4()
         self.exporter=InMemorySpanExporter()
         self.provider=TracerProvider(resource=Resource({"service.name":"tracefault"}),shutdown_on_exit=False)

@@ -10,7 +10,7 @@ from tracefault.traces.redaction import sanitize,Stage,Gap
 def _case(conn,actor,project,case_id,permission,lock=False):
     access=authorize(conn,actor,project,permission)
     c,r,d=(t[k] for k in ("case_executions","runs","dataset_cases"))
-    stmt=select(c.c.run_id,r.c.status,d.c.split).select_from(c).join(r,
+    stmt=select(c.c.run_id,c.c.case_id,r.c.status,d.c.split).select_from(c).join(r,
         (c.c.run_id==r.c.id)&(c.c.project_id==r.c.project_id)).join(d,
         (c.c.case_id==d.c.id)&(c.c.project_id==d.c.project_id)).where(c.c.project_id==project,c.c.id==case_id)
     if lock: stmt=stmt.with_for_update(of=r)
@@ -23,7 +23,7 @@ def _case(conn,actor,project,case_id,permission,lock=False):
 @atomic
 def persist(conn,actor,project,case_id,capture,store):
     row=_case(conn,actor,project,case_id,Permission.EXECUTE,True)
-    if row["status"]!="PERSISTING" or capture.project_id!=project or capture.run_id!=row["run_id"]:
+    if row["status"]!="PERSISTING" or capture.project_id!=project or capture.run_id!=row["run_id"] or capture.dataset_case_id!=row["case_id"]:
         raise ValueError("trace scope or stage mismatch")
     records=capture.records()
     ids={}

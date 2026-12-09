@@ -16,7 +16,7 @@ CANARIES=["person@example.invalid","Bearer fake-secret-canary","synthetic-phone-
 
 class CaptureTests(unittest.TestCase):
     def make(self):
-        c=Capture(uuid4(),uuid4())
+        c=Capture(uuid4(),uuid4(),uuid4())
         self.addCleanup(c.close)
         return c
     def test_actual_sdk_parent_context_and_timing(self):
@@ -88,8 +88,10 @@ class PersistenceTests(unittest.TestCase):
         self.f.engine=self.engine;self.f.setUp()
         self.addCleanup(self.f.doCleanups)
         self.actor=self.f.f.actor;self.viewer=self.f.f.viewer;self.p=self.f.f.p;self.run=self.f.f.m.run_id;self.ce=self.f.ce
-    def capture(self,links=(),project=None):
-        cap=Capture(project or self.p,self.run)
+    def capture(self,links=(),project=None,dataset_case_id=None):
+        with self.engine.connect() as c:
+            expected=c.scalar(select(t["case_executions"].c.case_id).where(t["case_executions"].c.id==self.ce))
+        cap=Capture(project or self.p,self.run,dataset_case_id or expected)
         self.addCleanup(cap.close)
         with cap.span("CASE",{"domain":"SQL"},payload_withheld=True):
             with cap.span("ORACLE",{"outcome":"PASS","authorization":CANARIES[1]},evidence_ids=links,
@@ -148,6 +150,17 @@ class PersistenceTests(unittest.TestCase):
                     with c.begin_nested(): c.execute(t[name].delete().where(t[name].c[col]==ids[0]))
             self.f.f.finish(c)
             with self.assertRaises(ValueError): self.persist(c,self.capture())
+    def test_wrong_case_within_same_run_rejected(self):
+        with self.engine.begin() as c:
+            other=self.f.f.case("b")
+            from tracefault.execution.lifecycle import record_case
+            other_id=record_case(c,self.actor,self.p,other,correlation_id="other-case")
+            cap=self.capture()
+            with self.assertRaises(ValueError):
+                registry.persist(c,self.actor,self.p,other_id,cap,self.f.store)
+            self.assertIsNone(c.scalar(select(t["trace_spans"].c.id).where(t["trace_spans"].c.case_execution_id==other_id)))
+            self.persist(c,cap)
+
     def test_duplicate_capture_fails_atomically(self):
         with self.engine.begin() as c:
             cap=self.capture();self.persist(c,cap)
