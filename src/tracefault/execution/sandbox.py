@@ -101,12 +101,16 @@ class Sandbox:
             if state.get("OOMKilled"): raise SandboxError("container memory budget exceeded")
             return Result(state["ExitCode"],bytes(output),name)
         finally:
-            try: _remove(name)
-            finally:
+            # Detach and close the output stream before asking the daemon to
+            # remove the container. A flooded attached pipe can otherwise
+            # block the daemon's forced-removal path.
+            try:
                 if process is not None:
                     if process.poll() is None: process.kill()
-                    process.wait(timeout=5)
                     process.stdout.close()
+                    process.wait(timeout=5)
+            finally:
+                _remove(name)
 
 def reap_stale(is_stale,minimum_age=60):
     """Reconcile only labeled containers on this dedicated daemon."""
@@ -118,3 +122,20 @@ def reap_stale(is_stale,minimum_age=60):
         if time.time()-int(labels["tracefault.created"])>=minimum_age and is_stale(labels.get("tracefault.run"),labels.get("tracefault.lease")):
             _remove(ident);removed+=1
     return removed
+
+def run_leased(engine,lease,sandbox,image,argv,limits=Limits()):
+    """Stop on cancelled/revoked/expired ownership; fail closed on DB errors.
+
+    The caller's lease must cover the execution deadline or be heartbeated
+    by a separate supervisor. No implicit extension of an expired lease.
+    """
+    from tracefault.execution import jobs
+    def cancelled():
+        try:
+            with engine.begin() as conn:
+                _,run,_=jobs._fence(conn,lease)
+                return run["status"]!="RUNNING"
+        except Exception:
+            return True
+    return sandbox.run(image,argv,limits,cancelled=cancelled,
+                       run_id=lease.run_id,lease_token=lease.token)

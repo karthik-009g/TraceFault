@@ -7,7 +7,7 @@ from tracefault.db.models import tables as t
 from tracefault.db.session import make_engine
 from tracefault.core.contracts import RunManifest
 from tracefault.execution import jobs,budgets
-from tracefault.execution.sandbox import Sandbox,Limits,SandboxError,SandboxTimeout,SandboxCancelled,SandboxOutputLimit,reap_stale
+from tracefault.execution.sandbox import Sandbox,Limits,SandboxError,SandboxTimeout,SandboxCancelled,SandboxOutputLimit,reap_stale,run_leased
 import test_run_lifecycle as fixtures
 
 class BudgetTests(unittest.TestCase):
@@ -42,6 +42,24 @@ class BudgetTests(unittest.TestCase):
             c.execute(tjob.update().where(tjob.c.run_id==self.lease.run_id).values(status="CANCELLED",lease_token=None,lease_until=None,worker_id=None))
     def reserve(self,c,cost=600,tokens=60,ident=None):
         return budgets.reserve(c,self.lease,"budget-provider",ident or uuid4(),cost,tokens)
+    def test_database_cancellation_stops_leased_container(self):
+        from concurrent.futures import ThreadPoolExecutor
+        image=os.environ["TRACEFAULT_TEST_IMAGE_ID"]
+        runner=Sandbox([image])
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pending=pool.submit(run_leased,self.engine,self.lease,runner,image,["/bin/sleep","20"],Limits(timeout_seconds=10))
+            # Wait for actual running container, not just a cancelled preflight.
+            deadline=time.monotonic()+8
+            while time.monotonic()<deadline:
+                ids=subprocess.check_output(["docker","ps","-q","--filter","label=tracefault.run="+str(self.lease.run_id)],text=True).strip()
+                if ids: break
+                if pending.done(): pending.result()
+                time.sleep(.05)
+            else: self.fail("leased container never started")
+            with self.engine.begin() as c:
+                jobs.cancel(c,self.f.actor,self.f.p,self.lease.run_id,4)
+            with self.assertRaises(SandboxCancelled): pending.result(timeout=15)
+        self.assertEqual(subprocess.check_output(["docker","ps","-aq","--filter","label=tracefault.run="+str(self.lease.run_id)],text=True).strip(),"")
     def test_run_budget_and_unknown_usage(self):
         with self.engine.begin() as c:
             self.reserve(c,600,30)
