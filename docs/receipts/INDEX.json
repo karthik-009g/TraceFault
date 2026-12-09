@@ -196,7 +196,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful tested SHA; actual OTel SDK and PostgreSQL logs; 13 trace tests and 109 prior integrations; same-run case lineage guard and artifact metadata checked."
+    },
+    {
+      "path": "docs/receipts/TF017/sut-adapters.json",
+      "blob": "42b2d4b48b5db8196e0e2fe81c691ec186303246",
+      "tasks": [
+        "TF017"
+      ],
+      "sha": "aedffac0cc6713dc645d6392cc3f1da0191d13ee",
+      "run": 48266218646,
+      "job": 148172244010,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful tested SHA; 17 adapter and 122 previous integration tests; actual loopback HTTP and PostgreSQL budget/lease evidence; cross-review and artifact metadata inspected."
     }
   ],
-  "note": "TF016 tracing and redaction evidence reviewed; frozen ledger derives progress."
+  "note": "TF017 SUT adapter evidence reviewed; frozen ledger derives progress."
 }

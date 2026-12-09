@@ -1,0 +1,38 @@
+2026-12-09T09:00:23.4416003Z candidate=aedffac0cc6713dc645d6392cc3f1da0191d13ee
+2026-12-09T09:00:35.5577872Z Ran 17 tests in 1.002s
+2026-12-09T09:00:35.5578706Z OK
+2026-12-09T09:00:37.3727724Z Ran 18 tests in 0.636s
+2026-12-09T09:00:37.3728101Z OK
+2026-12-09T09:00:38.6958481Z Ran 11 tests in 0.421s
+2026-12-09T09:00:38.6958715Z OK
+2026-12-09T09:00:40.5225613Z Ran 15 tests in 0.931s
+2026-12-09T09:00:40.5226407Z OK
+2026-12-09T09:00:42.7065306Z Ran 16 tests in 1.238s
+2026-12-09T09:00:42.7066466Z OK
+2026-12-09T09:00:49.5834749Z Ran 14 tests in 5.068s
+2026-12-09T09:00:49.5834970Z OK
+2026-12-09T09:00:51.5970378Z Ran 18 tests in 1.084s
+2026-12-09T09:00:51.5970710Z OK
+2026-12-09T09:00:53.3559050Z Ran 13 tests in 0.827s
+2026-12-09T09:00:53.3559694Z OK
+2026-12-09T09:00:54.5949593Z test_actual_http_with_committed_budget_and_measured_usage (test_sut_adapters.AdapterTests.test_actual_http_with_committed_budget_and_measured_usage) ... actual_loopback_sut_invocation_verified=true
+2026-12-09T09:00:54.7020026Z test_auth_denial_never_becomes_completed (test_sut_adapters.AdapterTests.test_auth_denial_never_becomes_completed) ... ok
+2026-12-09T09:00:54.7192905Z test_cancel_before_prepare (test_sut_adapters.AdapterTests.test_cancel_before_prepare) ... ok
+2026-12-09T09:00:54.8005653Z test_cancelled_lease_prevents_network_request (test_sut_adapters.AdapterTests.test_cancelled_lease_prevents_network_request) ... ok
+2026-12-09T09:00:54.8185659Z test_cleanup_on_prepare_invoke_observe_and_restore_failure (test_sut_adapters.AdapterTests.test_cleanup_on_prepare_invoke_observe_and_restore_failure) ... ok
+2026-12-09T09:00:54.8349791Z test_fixture_explicit_provenance_and_no_fallback (test_sut_adapters.AdapterTests.test_fixture_explicit_provenance_and_no_fallback) ... ok
+2026-12-09T09:00:54.8504501Z test_injection_restored_even_on_failure (test_sut_adapters.AdapterTests.test_injection_restored_even_on_failure) ... ok
+2026-12-09T09:00:54.9388537Z test_invalid_response (test_sut_adapters.AdapterTests.test_invalid_response) ... ok
+2026-12-09T09:00:54.9548506Z test_mode_and_identity_mismatch (test_sut_adapters.AdapterTests.test_mode_and_identity_mismatch) ... ok
+2026-12-09T09:00:55.0576169Z test_overrun_is_failure_and_is_persisted (test_sut_adapters.AdapterTests.test_overrun_is_failure_and_is_persisted) ... ok
+2026-12-09T09:00:55.1578873Z test_rate_limit_and_no_implicit_retry (test_sut_adapters.AdapterTests.test_rate_limit_and_no_implicit_retry) ... ok
+2026-12-09T09:00:55.2535038Z test_real_replay_of_valid_envelope (test_sut_adapters.AdapterTests.test_real_replay_of_valid_envelope) ... ok
+2026-12-09T09:00:55.3571907Z test_replay_uses_verified_recorded_artifact (test_sut_adapters.AdapterTests.test_replay_uses_verified_recorded_artifact) ... ok
+2026-12-09T09:00:55.4432878Z test_response_limit (test_sut_adapters.AdapterTests.test_response_limit) ... ok
+2026-12-09T09:00:55.5252365Z test_unfrozen_parameters_rejected (test_sut_adapters.AdapterTests.test_unfrozen_parameters_rejected) ... ok
+2026-12-09T09:00:55.6271476Z test_unknown_usage_stays_reserved (test_sut_adapters.AdapterTests.test_unknown_usage_stays_reserved) ... ok
+2026-12-09T09:00:55.7137639Z test_wrong_case_prompt_prevents_network_request (test_sut_adapters.AdapterTests.test_wrong_case_prompt_prevents_network_request) ... ok
+2026-12-09T09:00:56.1134007Z Ran 17 tests in 1.756s
+2026-12-09T09:00:56.1134594Z OK
+2026-12-09T09:00:56.3967181Z {"accepted_gates": ["G0"], "deployment_ready": false, "gate_count": 1, "ledger_version": "TF-V3-LEDGER-1", "release_criteria_task_coverage": [], "release_criteria_total": 20, "total_gates": 10, "total_tasks": 86, "total_weight": 342, "unweighted_verification_percent": 18.604651, "verified_ids": ["TF001", "TF002", "TF003", "TF004", "TF005", "TF006", "TF007", "TF008", "TF009", "TF010", "TF011", "TF012", "TF013", "TF014", "TF015", "TF016"], "verified_tasks": 16, "verified_weight": 47, "weighted_verification_percent": 13.74269}
+2026-12-09T09:00:57.2829476Z Artifact tracefault-g1-postgres-evidence.zip successfully finalized. Artifact ID 16264758640

@@ -1,0 +1,44 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF017",
+  "criterion": "Prepare/invoke/observe/cleanup; optional injection/restore; explicit fixture/replay/live contracts and typed failures.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "aedffac0cc6713dc645d6392cc3f1da0191d13ee",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48266218646,
+    "job_id": 148172244010,
+    "workflow_conclusion": "success",
+    "command": "\"$DB_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sut_adapters.py -v",
+    "exit_code": 0,
+    "observations": [
+      "17 SUT adapter tests plus 122 previous integration tests passed; actual HTTP invocation on loopback server and PostgreSQL lease/usage accounting verified.",
+      "Explicit fixture and recorded replay provenance, hash-verified source artifact, exact case/request matching, no fallback, typed auth/rate/invalid response failures, response size bound, cancelled lease rejection, committed provider reservation, settlement and overrun handling verified.",
+      "Prepare/invoke/observe/cleanup and opt-in injection/restore failure paths exercised. Hardened non-provider duplicate prevention via locked committed invocation marker; unknown usage remains reserved.",
+      "Initial 14 adapter tests passed in 48266015224; cross-review expanded to 17 tests at aedffac. Core workflow 48266218595 passed."
+    ],
+    "tests_passed": 17,
+    "tests_failed": 0,
+    "prior_integration_tests_passed": 122,
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF017/adapter-execution.log",
+        "sha256": "c902c2be4b14a66ca801583177d2a11f6989784e2d4e7f5b30dc71b17a3cbbed"
+      }
+    ],
+    "artifact": {
+      "id": 16264758640,
+      "name": "tracefault-g1-postgres-evidence",
+      "size_bytes": 9161,
+      "github_reported_zip_digest": "sha256:8703a87b21d7e1b94f51cfc80dad6016fcda1a570988a5fec66cef87f1f032d8",
+      "verification_scope": "Exact tested SHA, actual logs and artifact metadata inspected; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "limitations": [
+    "Actual HTTP call verified against controlled local server, not external commercial provider or real billing. Usage values are synthetic.",
+    "Trusted endpoint configuration and usage parser; no arbitrary user URL acceptance, total streaming deadline or exactly-once side-effect guarantee. HTTP per-operation timeout configured; real timeout/disconnect campaign remains TF019.",
+    "Replay verifies scoped source artifact bytes and lineage; does not independently establish truth of recorded output. Domain-specific adapters, mutation witnesses, counterfactual substitutions, full runtime integration and deployment remain later work."
+  ]
+}

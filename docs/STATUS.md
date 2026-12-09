@@ -43,3 +43,7 @@ Private filesystem CAS, atomic content publication, immutable PostgreSQL index, 
 ## TF016 — Tracing and redaction
 
 OpenTelemetry case capture, fail-closed telemetry allowlist, missing-evidence codes, correlation, immutable span lineage and reverified artifact links implemented. Run 48263521903 at 7bb5a7725c71d7f0df9d11a490ce8259b79eeff9 passed 13 trace tests and 109 previous integration tests. Initial 12 tests passed; cross-review added exact dataset-case binding and a negative control. Receipt indexed. OTLP collector deployment, SUT instrumentation and broader raw artifact/record redaction remain open. TF017 adapter contracts next.
+
+## TF017 — Application-independent SUT adapters
+
+Explicit fixture/replay/live adapter lifecycle, typed failures, optional injection/restore, scoped recorded artifact reads, fenced HTTP and committed usage reservation implemented. Final candidate aedffac0cc6713dc645d6392cc3f1da0191d13ee passed 17 adapter tests and 122 preceding integrations in run 48266218646. Initial 14 tests passed; cross-review added non-provider duplicate prevention, exact request binding and response-size control. Receipt indexed. Actual external provider/domain adapters, timeout/disconnect failure campaign and deployment remain open. TF018 environment doctor/Compose next.
