@@ -83,9 +83,9 @@ def checks(engine,redis,root,worker=False):
         except OSError: result["worker"]=False
     return {"ready":all(result.values()),"profile":"synthetic","checks":result}
 
-def add(conn,name,key,**values):
+def add(conn,table_name,key,**values):
     v=ident(key)
-    conn.execute(t[name].insert().values(id=v,project_id=PROJECT,**values))
+    conn.execute(t[table_name].insert().values(id=v,project_id=PROJECT,**values))
     return v
 
 def bootstrap(url,engine,root):
