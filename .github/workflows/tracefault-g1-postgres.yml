@@ -9,6 +9,7 @@ on:
       - 'src/tracefault/execution/**'
       - 'tests/integration/test_run_lifecycle.py'
       - 'tests/integration/test_worker_recovery.py'
+      - 'tests/integration/test_sandbox_budgets.py'
       - 'tests/integration/test_dataset_registry.py'
       - 'src/tracefault/auth/**'
       - 'src/tracefault/api/**'
@@ -93,6 +94,12 @@ jobs:
         run: |
           set -euo pipefail
           "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_worker_recovery.py -v 2>&1 | tee db-evidence/worker-tests.txt
+      - name: Verify actual sandbox isolation and budget enforcement
+        run: |
+          set -euo pipefail
+          docker pull busybox:1.37
+          export TRACEFAULT_TEST_IMAGE_ID="$(docker image inspect busybox:1.37 --format '{{.Id}}')"
+          "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_sandbox_budgets.py -v 2>&1 | tee db-evidence/sandbox-tests.txt
       - name: Verify frozen progress
         run: |
           set -euo pipefail
