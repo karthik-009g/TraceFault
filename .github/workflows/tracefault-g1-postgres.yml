@@ -21,6 +21,7 @@ on:
       - 'src/tracefault/api/**'
       - 'tests/integration/test_auth_rbac.py'
       - 'pyproject.toml'
+      - 'requirements.lock'
       - 'tests/integration/test_postgres_persistence.py'
       - '.github/workflows/tracefault-g1-postgres.yml'
       - 'docs/receipts/INDEX.json'
@@ -32,10 +33,10 @@ permissions:
 jobs:
   postgres-persistence:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     services:
       postgres:
-        image: postgres:16
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
         env:
           POSTGRES_USER: tracefault_test
           POSTGRES_PASSWORD: ephemeral_ci_only
@@ -48,7 +49,7 @@ jobs:
           --health-timeout 5s
           --health-retries 12
       redis:
-        image: redis:7
+        image: redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
         ports:
           - 6379:6379
         options: >-
@@ -76,8 +77,9 @@ jobs:
           echo "DB_PYTHON=$vpy" >> "$GITHUB_ENV"
           {
             echo "candidate=$(git rev-parse HEAD)"
-            "$vpy" -m pip wheel --no-deps . --wheel-dir "$envdir/wheels"
-            "$vpy" -m pip install "$envdir"/wheels/tracefault-*.whl
+            "$vpy" -m pip install --no-deps --only-binary=:all: -r requirements.lock
+            "$vpy" -m pip wheel --no-deps --no-build-isolation . --wheel-dir "$envdir/wheels"
+            "$vpy" -m pip install --no-deps "$envdir"/wheels/tracefault-*.whl
             "$vpy" -m pip check
           } 2>&1 | tee db-evidence/install.txt
       - name: Execute actual PostgreSQL migration and persistence tests
@@ -103,8 +105,8 @@ jobs:
       - name: Verify actual sandbox isolation and budget enforcement
         run: |
           set -euo pipefail
-          docker pull busybox:1.37
-          export TRACEFAULT_TEST_IMAGE_ID="$(docker image inspect busybox:1.37 --format '{{.Id}}')"
+          docker pull busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+          export TRACEFAULT_TEST_IMAGE_ID="$(docker image inspect busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec --format '{{.Id}}')"
           "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_sandbox_budgets.py -v 2>&1 | tee db-evidence/sandbox-tests.txt
       - name: Verify filesystem CAS and scoped artifact index
         run: |

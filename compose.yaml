@@ -1,0 +1,84 @@
+# Development foundation only. No external provider keys or production data.
+x-app: &app
+  image: tracefault-foundation:local
+  build:
+    context: .
+    dockerfile: Dockerfile
+  environment: &app-env
+    TRACEFAULT_PROFILE: synthetic
+    TRACEFAULT_DATABASE_URL: postgresql+psycopg://tracefault:${TF_DB_PASSWORD:?run scripts/bootstrap_env.py}@postgres:5432/tracefault_demo
+    TRACEFAULT_REDIS_URL: redis://redis:6379/0
+    TRACEFAULT_JWT_KEY: ${TF_JWT_KEY:?run scripts/bootstrap_env.py}
+    TRACEFAULT_ARTIFACT_ROOT: /var/lib/tracefault
+    TRACEFAULT_LOCK_FILE: /app/requirements.lock
+  volumes:
+    - artifacts:/var/lib/tracefault
+  networks: [internal]
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,nodev,size=32m
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  init: true
+services:
+  postgres:
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    environment:
+      POSTGRES_USER: tracefault
+      POSTGRES_PASSWORD: ${TF_DB_PASSWORD:?run scripts/bootstrap_env.py}
+      POSTGRES_DB: tracefault_demo
+    volumes: [database:/var/lib/postgresql/data]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U tracefault -d tracefault_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+    command: ["redis-server","--appendonly","yes","--save",""]
+    volumes: [redisdata:/data]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  bootstrap:
+    <<: *app
+    command: ["python","-m","tracefault.runtime","bootstrap"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  api:
+    <<: *app
+    command: ["python","-m","tracefault.runtime","api"]
+    ports: ["127.0.0.1:${TF_PORT:-8000}:8000"]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-m","tracefault.runtime","doctor"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  worker:
+    <<: *app
+    command: ["python","-m","tracefault.runtime","worker"]
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-m","tracefault.runtime","doctor","--worker"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+networks:
+  internal:
+    internal: true
+volumes:
+  database:
+  redisdata:
+  artifacts:

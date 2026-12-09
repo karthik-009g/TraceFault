@@ -6,6 +6,7 @@ on:
     paths:
       - 'src/tracefault/**'
       - 'pyproject.toml'
+      - 'requirements.lock'
       - 'tests/unit/test_core_contracts.py'
       - 'docs/receipts/INDEX.json'
       - '.github/workflows/tracefault-g1-core.yml'
@@ -36,8 +37,9 @@ jobs:
           echo "CORE_PYTHON=$vpy" >> "$GITHUB_ENV"
           {
             echo "candidate=$(git rev-parse HEAD)"
-            "$vpy" -m pip wheel --no-deps . --wheel-dir "$envdir/wheels"
-            "$vpy" -m pip install "$envdir"/wheels/tracefault-*.whl
+            "$vpy" -m pip install --no-deps --only-binary=:all: -r requirements.lock
+            "$vpy" -m pip wheel --no-deps --no-build-isolation . --wheel-dir "$envdir/wheels"
+            "$vpy" -m pip install --no-deps "$envdir"/wheels/tracefault-*.whl
             "$vpy" -m pip check
             cd "$envdir"
             "$vpy" -I -c 'import importlib.util, importlib.metadata as m; import tracefault; import tracefault.core.contracts; assert importlib.util.find_spec("askdata_quality") is None; assert importlib.util.find_spec("deepeval") is None; assert importlib.util.find_spec("groq") is None; print("independent_wheel_import_verified=true"); print("distribution_version="+m.version("tracefault")); print("pydantic_version="+m.version("pydantic"))'

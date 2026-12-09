@@ -1,0 +1,70 @@
+name: TraceFault G1 — clean Compose startup
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'compose.yaml'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - 'requirements.lock'
+      - 'pyproject.toml'
+      - 'src/tracefault/**'
+      - 'scripts/bootstrap_env.py'
+      - 'scripts/verify_compose_smoke.py'
+      - 'scripts/verify_runtime_lock.py'
+      - 'docs/receipts/INDEX.json'
+      - '.github/workflows/tracefault-g1-compose.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Build and start a clean synthetic stack
+        run: |
+          set -euo pipefail
+          mkdir -p compose-evidence
+          echo "candidate=$(git rev-parse HEAD)" | tee compose-evidence/startup.txt
+          python scripts/bootstrap_env.py --port 18000
+          docker compose config --images | tee compose-evidence/images.txt
+          docker compose up --build -d --wait --wait-timeout 120 2>&1 | tee -a compose-evidence/startup.txt
+      - name: Verify lock, actual API, worker and persisted artifact
+        run: |
+          set -euo pipefail
+          docker compose exec -T api python - /app/requirements.lock < scripts/verify_runtime_lock.py | tee compose-evidence/lock.txt
+          docker compose exec -T api python -m tracefault.runtime doctor | tee compose-evidence/doctor.txt
+          docker compose exec -T worker python -m tracefault.runtime doctor --worker | tee -a compose-evidence/doctor.txt
+          docker compose exec -T api python - < scripts/verify_compose_smoke.py | tee compose-evidence/smoke.txt
+      - name: Dependency failure and persistent restart negative controls
+        run: |
+          set -euo pipefail
+          docker compose stop redis
+          if docker compose exec -T api python -m tracefault.runtime doctor > compose-evidence/redis-down.txt; then
+            echo "doctor incorrectly healthy with Redis stopped"; exit 1
+          fi
+          cat compose-evidence/redis-down.txt
+          grep -q '"redis": false' compose-evidence/redis-down.txt
+          docker compose up -d --wait --wait-timeout 90
+          docker compose down
+          docker compose up -d --no-build --wait --wait-timeout 90
+          docker compose exec -T api python - < scripts/verify_compose_smoke.py | tee compose-evidence/restart.txt
+          echo "persistent_restart_verified=true"
+          cmp compose-evidence/smoke.txt compose-evidence/restart.txt
+      - name: Verify frozen ledger
+        run: python scripts/verify_blueprint_ledger.py --output compose-evidence/progress.json | tee compose-evidence/progress.txt
+      - name: Tear down disposable stack
+        if: always()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color api worker bootstrap > compose-evidence/services.txt || true
+          docker compose down -v --remove-orphans
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-g1-compose-evidence
+          path: compose-evidence/
+          if-no-files-found: error
