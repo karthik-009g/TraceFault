@@ -1,0 +1,31 @@
+2026-12-09T08:20:17.5284768Z candidate=84863315437774b6969f70d696eb33853d1afa57
+2026-12-09T08:20:30.0707323Z Ran 17 tests in 1.067s
+2026-12-09T08:20:30.0707800Z OK
+2026-12-09T08:20:31.6821565Z Ran 18 tests in 0.647s
+2026-12-09T08:20:31.6821945Z OK
+2026-12-09T08:20:32.9204506Z Ran 11 tests in 0.461s
+2026-12-09T08:20:32.9206196Z OK
+2026-12-09T08:20:34.6964924Z Ran 15 tests in 0.999s
+2026-12-09T08:20:34.6965504Z OK
+2026-12-09T08:20:36.7564392Z Ran 16 tests in 1.245s
+2026-12-09T08:20:36.7566367Z OK
+2026-12-09T08:20:39.1801262Z test_cancelled_lease_denies_reservation (test_sandbox_budgets.BudgetTests.test_cancelled_lease_denies_reservation) ... ok
+2026-12-09T08:20:39.7041584Z test_database_cancellation_stops_leased_container (test_sandbox_budgets.BudgetTests.test_database_cancellation_stops_leased_container) ... ok
+2026-12-09T08:20:39.8071430Z test_duplicate_call_and_overrun (test_sandbox_budgets.BudgetTests.test_duplicate_call_and_overrun) ... ok
+2026-12-09T08:20:39.8825346Z test_parallel_reservations_cannot_exceed_limit (test_sandbox_budgets.BudgetTests.test_parallel_reservations_cannot_exceed_limit) ... ok
+2026-12-09T08:20:39.9712368Z test_run_budget_and_unknown_usage (test_sandbox_budgets.BudgetTests.test_run_budget_and_unknown_usage) ... ok
+2026-12-09T08:20:40.0604676Z test_settlement_releases_only_known_unused_reservation (test_sandbox_budgets.BudgetTests.test_settlement_releases_only_known_unused_reservation) ... ok
+2026-12-09T08:20:40.1358357Z test_token_cap (test_sandbox_budgets.BudgetTests.test_token_cap) ... ok
+2026-12-09T08:20:40.1394509Z sandbox_image_id=sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+2026-12-09T08:20:40.1572157Z sandbox_docker_version=29.4.2
+2026-12-09T08:20:40.4064591Z test_actual_readonly_nonroot_network_none (test_sandbox_budgets.ContainerTests.test_actual_readonly_nonroot_network_none) ... ok
+2026-12-09T08:20:42.0014179Z test_cancel_kills_container (test_sandbox_budgets.ContainerTests.test_cancel_kills_container) ... ok
+2026-12-09T08:20:42.2413002Z test_nonzero_exit_preserved (test_sandbox_budgets.ContainerTests.test_nonzero_exit_preserved) ... ok
+2026-12-09T08:20:42.5336414Z test_output_limit_kills_container (test_sandbox_budgets.ContainerTests.test_output_limit_kills_container) ... ok
+2026-12-09T08:20:42.5482044Z test_reject_unapproved_image (test_sandbox_budgets.ContainerTests.test_reject_unapproved_image) ... ok
+2026-12-09T08:20:42.8865664Z test_stale_container_reaper (test_sandbox_budgets.ContainerTests.test_stale_container_reaper) ... ok
+2026-12-09T08:20:44.0408053Z test_timeout_kills_container (test_sandbox_budgets.ContainerTests.test_timeout_kills_container) ... ok
+2026-12-09T08:20:44.0410465Z Ran 14 tests in 5.062s
+2026-12-09T08:20:44.0411041Z OK
+2026-12-09T08:20:44.2903131Z {"accepted_gates": ["G0"], "deployment_ready": false, "gate_count": 1, "ledger_version": "TF-V3-LEDGER-1", "release_criteria_task_coverage": [], "release_criteria_total": 20, "total_gates": 10, "total_tasks": 86, "total_weight": 342, "unweighted_verification_percent": 15.116279, "verified_ids": ["TF001", "TF002", "TF003", "TF004", "TF005", "TF006", "TF007", "TF008", "TF009", "TF010", "TF011", "TF012", "TF013"], "verified_tasks": 13, "verified_weight": 34, "weighted_verification_percent": 9.94152}
+2026-12-09T08:20:45.6197059Z Artifact tracefault-g1-postgres-evidence.zip successfully finalized. Artifact ID 16263195690

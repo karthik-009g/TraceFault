@@ -1,0 +1,47 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF014",
+  "criterion": "Disposable containers, isolated networking, resource/time limits, per-provider budget, cancellation and cleanup.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "84863315437774b6969f70d696eb33853d1afa57",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48259823087,
+    "job_id": 148150593859,
+    "workflow_conclusion": "success",
+    "command": "\"$DB_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sandbox_budgets.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Real Docker 29.4.2 and PostgreSQL; 14 sandbox/budget tests and 77 prior database/worker integrations passed.",
+      "Container control inspection, nonroot/read-only/network isolation, output and deadline limits, explicit cancellation, stale reaping and actual DB-triggered running container cancellation verified.",
+      "Concurrent reservation, run cost ceiling, provider token cap, unknown usage, duplicate call rejection and overrun blocking verified with synthetic LIVE-mode accounting inputs.",
+      "Initial run 48259495386 failed output flooding cleanup (12/13 passed). Fixed attached-client removal ordering in 8486331 and retained original assertion; added real lease cancellation test. Core workflow 48259823123 succeeded."
+    ],
+    "tests_passed": 14,
+    "tests_failed": 0,
+    "prior_integration_tests_passed": 77,
+    "docker_version": "29.4.2",
+    "sandbox_image_id": "sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+    "alembic_revision": "0006",
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF014/sandbox-execution.log",
+        "sha256": "d98bd5ad1c2c691ec3494891d50502fa413b56b9917ea9e14b453bf397b9d798"
+      }
+    ],
+    "artifact": {
+      "id": 16263195690,
+      "name": "tracefault-g1-postgres-evidence",
+      "size_bytes": 6847,
+      "github_reported_zip_digest": "sha256:9fb22829f8b58135ddda9984627d918ca91bdfa5f6a942613d9cde5d6aea5055",
+      "verification_scope": "Exact tested SHA, logs and artifact metadata inspected; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "limitations": [
+    "Real local container execution on CI; dedicated isolated production host, full image pinning and deployment remain open. CPU/memory/PID settings inspected, no separate stress campaign for each resource.",
+    "Provider spending enforcement uses reserved upper bounds and synthetic usage; real provider gateway integration, actual prices and charges are not verified and remain later work.",
+    "Lease cancellation and cleanup tested; distributed daemon crash and full supervisor integration remain later verification. No live inference."
+  ]
+}

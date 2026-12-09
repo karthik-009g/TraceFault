@@ -31,3 +31,7 @@ Managed run scheduling, revision-checked audited transitions and case coverage f
 ## TF013 — Redis workers and recovery
 
 PostgreSQL-authoritative durable job queue, Redis wake-up hints, fenced leases, capacity pools, retry/reconciliation and terminal recovery implemented. Final run 48258398766 at c6db4e591a806fe15f825cdda453ce7bc7789ac1 passed 16 worker tests and 61 preceding integration tests. Reviewed receipt indexed. Physical sandbox cancellation and resource enforcement remain TF014. No live inference or deployment claim.
+
+## TF014 — Sandbox and budgets
+
+Disposable non-root containers, resource settings, bounded output/deadline, lease cancellation and cleanup; durable project/provider usage reservations with run cost limits. Run 48259823087 at 84863315437774b6969f70d696eb33853d1afa57 passed 14 sandbox/budget tests and 77 previous integration tests. Initial output-flood cleanup failure corrected without weakening test. Receipt indexed. Live provider gateway and deployment verification remain open. TF015 artifact storage next.
