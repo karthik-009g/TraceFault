@@ -1,0 +1,22 @@
+name: TraceFault G1 — environment lock input audit
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths: ['.github/workflows/tracefault-lock-input-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lock-inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect resolved Python base and build/runtime dependency versions
+        run: |
+          set -euo pipefail
+          echo "candidate=$(git rev-parse HEAD)"
+          docker pull python:3.11-slim
+          docker image inspect python:3.11-slim --format 'python_repo_digests={{json .RepoDigests}}'
+          docker run --rm python:3.11-slim python --version
+          docker run --rm -v "$PWD:/source:ro" python:3.11-slim sh -ec 'python -m venv /tmp/lockaudit; /tmp/lockaudit/bin/pip install hatchling==1.28.0 uvicorn==0.38.0; /tmp/lockaudit/bin/pip install --no-build-isolation /source; /tmp/lockaudit/bin/pip check; /tmp/lockaudit/bin/pip freeze --all'
