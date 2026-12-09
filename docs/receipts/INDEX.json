@@ -183,7 +183,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful tested SHA, actual filesystem/PostgreSQL 16.16 logs, 18 artifact tests and 91 prior integrations; original signed-ticket failure and corrected run reviewed, artifact metadata checked."
+    },
+    {
+      "path": "docs/receipts/TF016/tracing-redaction.json",
+      "blob": "aef62e23d48160746ee844223438b7ce42902289",
+      "tasks": [
+        "TF016"
+      ],
+      "sha": "7bb5a7725c71d7f0df9d11a490ce8259b79eeff9",
+      "run": 48263521903,
+      "job": 148163049873,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful tested SHA; actual OTel SDK and PostgreSQL logs; 13 trace tests and 109 prior integrations; same-run case lineage guard and artifact metadata checked."
     }
   ],
-  "note": "TF015 artifact storage evidence reviewed; frozen ledger derives progress."
+  "note": "TF016 tracing and redaction evidence reviewed; frozen ledger derives progress."
 }

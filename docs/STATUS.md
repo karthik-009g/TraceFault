@@ -39,3 +39,7 @@ Disposable non-root containers, resource settings, bounded output/deadline, leas
 ## TF015 — Immutable artifact storage
 
 Private filesystem CAS, atomic content publication, immutable PostgreSQL index, scoped signed tickets, and canonical JSONL export implemented. Corrected run 48261165025 at 5a7fc208a62c32b3f1de07f409a410c5c1d1450f passed 18 artifact tests and 91 previous integration tests. Initial signed-ticket transaction binding failure corrected; added held-out access test. Receipt indexed. Redaction, mandatory artifact enforcement in release/runtime, retention and production deployment remain open. TF016 tracing and redaction next.
+
+## TF016 — Tracing and redaction
+
+OpenTelemetry case capture, fail-closed telemetry allowlist, missing-evidence codes, correlation, immutable span lineage and reverified artifact links implemented. Run 48263521903 at 7bb5a7725c71d7f0df9d11a490ce8259b79eeff9 passed 13 trace tests and 109 previous integration tests. Initial 12 tests passed; cross-review added exact dataset-case binding and a negative control. Receipt indexed. OTLP collector deployment, SUT instrumentation and broader raw artifact/record redaction remain open. TF017 adapter contracts next.

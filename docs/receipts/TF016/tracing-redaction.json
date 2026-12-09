@@ -1,0 +1,46 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF016",
+  "criterion": "OTel trace spans, evidence links, correlation, secret/PII redaction and missing-evidence fields.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "7bb5a7725c71d7f0df9d11a490ce8259b79eeff9",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48263521903,
+    "job_id": 148163049873,
+    "workflow_conclusion": "success",
+    "command": "\"$DB_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_trace_capture.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Actual OpenTelemetry SDK capture and PostgreSQL 16.16; 13 tracing tests and 109 prior integration tests passed.",
+      "Actual parent context, span identities and timing, bounded capture, conservative attribute allowlist, secret/PII and exception canaries excluded from SDK output.",
+      "Scoped case/run/project trace registration, explicit missing evidence, correlation audit, artifact rehash/link validation, corruption rejection, immutable rows and duplicate rollback verified.",
+      "Initial run 48263234978 passed 12 tests; cross-review strengthened exact dataset case scope in 7bb5a77; same-run wrong-case rejection passed with all prior tests retained. Core workflow 48263521905 succeeded."
+    ],
+    "tests_passed": 13,
+    "tests_failed": 0,
+    "prior_integration_tests_passed": 109,
+    "postgres_version": "16.16",
+    "alembic_revision": "0008",
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF016/trace-execution.log",
+        "sha256": "07b5459c35cecdc719828d86db89aa8aaf66a9ee29a61f0e48f03d24dd791e87"
+      }
+    ],
+    "artifact": {
+      "id": 16264056448,
+      "name": "tracefault-g1-postgres-evidence",
+      "size_bytes": 8527,
+      "github_reported_zip_digest": "sha256:fc9ea076343b5301c445f0c447115f4ef21029ca125683ad32b61824489d28e8",
+      "verification_scope": "Exact candidate SHA, actual logs and artifact metadata inspected; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "limitations": [
+    "Private sequential per-case OpenTelemetry SDK capture, not external OTLP collector deployment or automatic instrumentation of actual SUTs.",
+    "Redaction is a conservative telemetry allowlist tested with synthetic canaries, not universal PII detection or proof of sanitization in other logs, raw case payloads or external artifacts.",
+    "Scoped read and persistence services verified; distributed tracing transport, retention, production integration and privileged-owner tamper resistance remain open. No live provider calls or deployment."
+  ]
+}

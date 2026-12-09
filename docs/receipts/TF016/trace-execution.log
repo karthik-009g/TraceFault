@@ -1,0 +1,33 @@
+2026-12-09T08:43:37.8585231Z candidate=7bb5a7725c71d7f0df9d11a490ce8259b79eeff9
+2026-12-09T08:43:48.5831403Z Ran 17 tests in 1.093s
+2026-12-09T08:43:48.5831643Z OK
+2026-12-09T08:43:50.0510116Z Ran 18 tests in 0.659s
+2026-12-09T08:43:50.0510572Z OK
+2026-12-09T08:43:51.1435924Z Ran 11 tests in 0.372s
+2026-12-09T08:43:51.1436475Z OK
+2026-12-09T08:43:52.5955079Z Ran 15 tests in 0.771s
+2026-12-09T08:43:52.5955660Z OK
+2026-12-09T08:43:54.4984501Z Ran 16 tests in 1.216s
+2026-12-09T08:43:54.4984926Z OK
+2026-12-09T08:44:02.3642602Z Ran 14 tests in 6.244s
+2026-12-09T08:44:02.3643087Z OK
+2026-12-09T08:44:03.9724759Z Ran 18 tests in 0.868s
+2026-12-09T08:44:03.9725031Z OK
+2026-12-09T08:44:04.7069162Z test_actual_sdk_parent_context_and_timing (test_trace_capture.CaptureTests.test_actual_sdk_parent_context_and_timing) ... actual_otel_parent_context_verified=true
+2026-12-09T08:44:04.7071616Z test_isolated_roots_and_no_ambient_context (test_trace_capture.CaptureTests.test_isolated_roots_and_no_ambient_context) ... ok
+2026-12-09T08:44:04.7102262Z test_one_root_and_bounded_spans (test_trace_capture.CaptureTests.test_one_root_and_bounded_spans) ... ok
+2026-12-09T08:44:04.7106770Z test_secrets_pii_and_exception_never_exported (test_trace_capture.CaptureTests.test_secrets_pii_and_exception_never_exported) ... ok
+2026-12-09T08:44:04.7107833Z test_types_and_unknowns_fail_closed (test_trace_capture.CaptureTests.test_types_and_unknowns_fail_closed) ... ok
+2026-12-09T08:44:04.7644651Z trace_postgres_server=PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-09T08:44:04.8897300Z test_corrupt_artifact_cannot_be_linked (test_trace_capture.PersistenceTests.test_corrupt_artifact_cannot_be_linked) ... ok
+2026-12-09T08:44:04.9547688Z test_duplicate_capture_fails_atomically (test_trace_capture.PersistenceTests.test_duplicate_capture_fails_atomically) ... ok
+2026-12-09T08:44:05.0212524Z test_immutable_and_terminal_guard (test_trace_capture.PersistenceTests.test_immutable_and_terminal_guard) ... ok
+2026-12-09T08:44:05.0781271Z test_missing_evidence_explicit (test_trace_capture.PersistenceTests.test_missing_evidence_explicit) ... ok
+2026-12-09T08:44:05.1487628Z test_persist_read_lineage_and_no_secrets (test_trace_capture.PersistenceTests.test_persist_read_lineage_and_no_secrets) ... ok
+2026-12-09T08:44:05.2217118Z test_scope_and_role_rejection (test_trace_capture.PersistenceTests.test_scope_and_role_rejection) ... ok
+2026-12-09T08:44:05.2808293Z test_unbacked_or_foreign_link_rolls_back_trace (test_trace_capture.PersistenceTests.test_unbacked_or_foreign_link_rolls_back_trace) ... ok
+2026-12-09T08:44:05.3403866Z test_wrong_case_within_same_run_rejected (test_trace_capture.PersistenceTests.test_wrong_case_within_same_run_rejected) ... ok
+2026-12-09T08:44:05.3407480Z Ran 13 tests in 0.634s
+2026-12-09T08:44:05.3407939Z OK
+2026-12-09T08:44:05.5621362Z {"accepted_gates": ["G0"], "deployment_ready": false, "gate_count": 1, "ledger_version": "TF-V3-LEDGER-1", "release_criteria_task_coverage": [], "release_criteria_total": 20, "total_gates": 10, "total_tasks": 86, "total_weight": 342, "unweighted_verification_percent": 17.44186, "verified_ids": ["TF001", "TF002", "TF003", "TF004", "TF005", "TF006", "TF007", "TF008", "TF009", "TF010", "TF011", "TF012", "TF013", "TF014", "TF015"], "verified_tasks": 15, "verified_weight": 43, "weighted_verification_percent": 12.573099}
+2026-12-09T08:44:06.3750604Z Artifact tracefault-g1-postgres-evidence.zip successfully finalized. Artifact ID 16264056448
