@@ -1,0 +1,1 @@
+"""Scoped, sanitized OpenTelemetry evidence."""

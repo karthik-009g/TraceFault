@@ -8,6 +8,8 @@ on:
       - 'src/tracefault/datasets/**'
       - 'src/tracefault/execution/**'
       - 'src/tracefault/artifacts/**'
+      - 'src/tracefault/traces/**'
+      - 'tests/integration/test_trace_capture.py'
       - 'tests/integration/test_artifact_store.py'
       - 'tests/integration/test_run_lifecycle.py'
       - 'tests/integration/test_worker_recovery.py'
@@ -106,6 +108,10 @@ jobs:
         run: |
           set -euo pipefail
           "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_artifact_store.py -v 2>&1 | tee db-evidence/artifact-tests.txt
+      - name: Verify actual OpenTelemetry capture and safe evidence linkage
+        run: |
+          set -euo pipefail
+          "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_trace_capture.py -v 2>&1 | tee db-evidence/trace-tests.txt
       - name: Verify frozen progress
         run: |
           set -euo pipefail
