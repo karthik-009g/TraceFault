@@ -149,12 +149,27 @@ class AdapterTests(unittest.TestCase):
         result=self.run_adapter(self.http(lease))
         self.assertEqual(result.status,"AUTH_FAILURE")
         self.assertIsNone(result.observation)
-    def test_rate_limit_and_invalid_response(self):
+    def test_rate_limit_and_no_implicit_retry(self):
         lease=self.live(False)
         self.server.response=(429,b'{}')
         self.assertEqual(self.run_adapter(self.http(lease)).status,"RATE_LIMITED")
+        self.server.response=(200,b'{"output":1}')
+        self.assertEqual(self.run_adapter(self.http(lease)).failures[0].code,"BUDGET_DENIED")
+        self.assertEqual(len(self.server.calls),1)
+    def test_invalid_response(self):
+        lease=self.live(False)
         self.server.response=(200,b'not json')
         self.assertEqual(self.run_adapter(self.http(lease)).failures[0].code,"RESPONSE_INVALID")
+    def test_response_limit(self):
+        lease=self.live(False)
+        self.server.response=(200,b'x'*1025)
+        adapter=HTTPAdapter("reference","v1",self.url,LiveGateway(self.engine,lease),allow_loopback=True,max_bytes=1024)
+        self.assertEqual(self.run_adapter(adapter).failures[0].code,"RESPONSE_TOO_LARGE")
+    def test_unfrozen_parameters_rejected(self):
+        lease=self.live(False)
+        self.req=Request(dataset_case_id=self.req.dataset_case_id,case_key="a",prompt="a",parameters={"unfrozen":True})
+        self.assertEqual(self.run_adapter(self.http(lease)).status,"CANCELLED")
+        self.assertEqual(self.server.calls,[])
     def test_cancelled_lease_prevents_network_request(self):
         lease=self.live()
         self.cancel_job(lease)
@@ -205,6 +220,9 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(result.provenance,"RECORDED_ARTIFACT")
         self.assertEqual(result.observation.output,{"observed":7})
         self.assertEqual(result.observation.source_sha256,digest)
+        self.req=Request(dataset_case_id=self.req.dataset_case_id,case_key="a",prompt="changed")
+        result=self.run_adapter(ReplayAdapter("reference","v1",RecordedSource(self.engine,f.actor,store,eid)),m)
+        self.assertEqual(result.failures[0].code,"REPLAY_UNAVAILABLE")
         self.assertEqual(self.server.calls,[])
     def test_cancel_before_prepare(self):
         cap=self.capture()

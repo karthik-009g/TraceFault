@@ -4,7 +4,7 @@ The trusted adapter supplies configured upper bounds and optional measured
 usage parser. Unknown usage remains reserved. No implicit network retry.
 """
 from decimal import Decimal,ROUND_CEILING
-from uuid import UUID,uuid5
+from uuid import uuid4,uuid5
 from sqlalchemy import select
 from tracefault.execution import jobs,budgets
 from tracefault.db.models import tables as t
@@ -17,15 +17,16 @@ class LiveGateway:
         self.cost,self.tokens,self.usage_parser=max_cost_micros,max_tokens,usage_parser
     def _guard(self,conn,manifest,request):
         try:
-            _,run,_=jobs._fence(conn,self.lease)
+            _,run,actor=jobs._fence(conn,self.lease)
             if (run["status"]!="RUNNING" or run["mode"]!="LIVE" or self.lease.run_id!=manifest.run_id
                 or str(self.lease.project_id)!=manifest.project_id or run["manifest"]!=manifest.model_dump(mode="json")):
                 raise ValueError()
             c=t["dataset_cases"]
             row=conn.execute(select(c.c.definition,c.c.case_key,c.c.split).where(c.c.project_id==self.lease.project_id,
                 c.c.dataset_version_id==run["dataset_version_id"],c.c.id==request.dataset_case_id)).mappings().one_or_none()
-            if row is None or row["case_key"]!=request.case_key or row["split"]!=manifest.dataset.split.value or row["definition"]["prompt"]!=request.prompt:
+            if row is None or row["case_key"]!=request.case_key or row["split"]!=manifest.dataset.split.value or row["definition"]["prompt"]!=request.prompt or request.parameters:
                 raise ValueError()
+            return actor
         except Exception as exc:
             raise AdapterFailure("CANCELLED","LEASE_LOST") from exc
     def invoke(self,manifest,request,call):
@@ -34,9 +35,17 @@ class LiveGateway:
         call_id=uuid5(manifest.run_id,str(request.dataset_case_id))
         try:
             with self.engine.begin() as conn:
-                self._guard(conn,manifest,request)
+                actor=self._guard(conn,manifest,request)
+                # _fence locks the job and run, serializing identical call attempts.
+                audit=t["audit_events"]
+                if conn.scalar(select(audit.c.id).where(audit.c.project_id==self.lease.project_id,
+                    audit.c.action=="SUT_INVOCATION_RESERVED",audit.c.correlation_id==str(call_id))) is not None:
+                    raise AdapterFailure("HARNESS_FAILURE","BUDGET_DENIED")
                 if provider is not None:
                     budgets.reserve(conn,self.lease,provider,call_id,self.cost,self.tokens)
+                conn.execute(audit.insert().values(id=uuid4(),project_id=self.lease.project_id,actor_id=actor.user_id,
+                    action="SUT_INVOCATION_RESERVED",correlation_id=str(call_id),
+                    details={"run_id":str(manifest.run_id),"dataset_case_id":str(request.dataset_case_id)}))
         except AdapterFailure: raise
         except Exception as exc:
             raise AdapterFailure("HARNESS_FAILURE","BUDGET_DENIED") from exc
