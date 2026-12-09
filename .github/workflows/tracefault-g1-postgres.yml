@@ -9,6 +9,8 @@ on:
       - 'src/tracefault/execution/**'
       - 'src/tracefault/artifacts/**'
       - 'src/tracefault/traces/**'
+      - 'src/tracefault/sut/**'
+      - 'tests/integration/test_sut_adapters.py'
       - 'tests/integration/test_trace_capture.py'
       - 'tests/integration/test_artifact_store.py'
       - 'tests/integration/test_run_lifecycle.py'
@@ -112,6 +114,10 @@ jobs:
         run: |
           set -euo pipefail
           "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_trace_capture.py -v 2>&1 | tee db-evidence/trace-tests.txt
+      - name: Verify SUT adapters with actual loopback HTTP and recorded artifacts
+        run: |
+          set -euo pipefail
+          "$DB_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_sut_adapters.py -v 2>&1 | tee db-evidence/sut-adapters.txt
       - name: Verify frozen progress
         run: |
           set -euo pipefail
