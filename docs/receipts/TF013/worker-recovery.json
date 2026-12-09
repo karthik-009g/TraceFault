@@ -1,0 +1,48 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF013",
+  "criterion": "Durable job records, lease expiry, retries, bounded provider pools, recovery/reconciliation and terminal failure.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "c6db4e591a806fe15f825cdda453ce7bc7789ac1",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48258398766,
+    "job_id": 148145750515,
+    "workflow_conclusion": "success",
+    "command": "\"$DB_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_worker_recovery.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Actual PostgreSQL 16.16 and Redis 7.4.12; 16 worker tests and 61 preceding database integration tests passed.",
+      "Durable enqueue atomicity, duplicate delivery, concurrent capacity claims, expired lease fencing, retry exhaustion, Redis outage and lost-hint reconciliation, revoked identity and cancellation verified.",
+      "Additional hardening verifies ambiguous LIVE-mode execution is not retried, fully persisted assessed coverage can recover completion without reinvocation, failed runs are not marked DONE, and bounded worker tick republishes lost delivery.",
+      "Earlier candidate run 48258112090 passed 12 worker tests; final production revision passed all 16 and 31 core contract tests (run 48258398955)."
+    ],
+    "tests_passed": 16,
+    "tests_failed": 0,
+    "prior_postgres_regressions_passed": 61,
+    "postgres_version": "16.16",
+    "redis_version": "7.4.12",
+    "alembic_revision": "0005",
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF013/worker-execution.log",
+        "sha256": "a24e0921f3e8a89656220d4b25419eda901b23dafc8a7f7673c497bc8633957c"
+      }
+    ],
+    "artifact": {
+      "id": 16261233785,
+      "name": "tracefault-g1-postgres-evidence",
+      "size_bytes": 6264,
+      "github_reported_zip_digest": "sha256:61f7fdec38e2cb348180dad73121cf232b3bb8cd63523aaa87fcf6cec893b0e3",
+      "verification_scope": "Exact revision, job logs and artifact metadata inspected; ZIP bytes not independently downloaded or hashed."
+    }
+  },
+  "limitations": [
+    "Real Redis/PostgreSQL with synthetic handlers; no external provider invocation, actual process kill or end-to-end distributed deployment.",
+    "Capacity bounds valid lease ownership, not physical processes that continue after lease expiration. Hard sandbox cancellation, process limits and cleanup remain TF014.",
+    "No exactly-once external side-effect claim; LIVE-mode retry policy tested with synthetic manifest only. Handler resumability and provider adapters remain later work.",
+    "Worker tick is an internal bounded cycle, not yet a deployed daemon; trusted service boundary and deployment remain open."
+  ]
+}

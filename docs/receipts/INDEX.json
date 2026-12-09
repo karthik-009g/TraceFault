@@ -144,7 +144,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Successful exact SHA, actual PostgreSQL 16.16 logs, 15 lifecycle tests plus 46 prior regressions, migration rollback, failed fixture run and artifact metadata reviewed."
+    },
+    {
+      "path": "docs/receipts/TF013/worker-recovery.json",
+      "blob": "67c4c50063a895f2ee9f258bf6cbf7fad7660708",
+      "tasks": [
+        "TF013"
+      ],
+      "sha": "c6db4e591a806fe15f825cdda453ce7bc7789ac1",
+      "run": 48258398766,
+      "job": 148145750515,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful tested SHA, actual Redis 7.4.12/PostgreSQL 16.16 logs, all 16 worker tests and 61 prior integrations; artifact metadata reviewed."
     }
   ],
-  "note": "TF012 lifecycle evidence reviewed; frozen ledger derives progress."
+  "note": "TF013 worker recovery evidence reviewed; frozen ledger derives progress."
 }

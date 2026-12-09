@@ -27,3 +27,7 @@ Sealed registry, canonical hashes, split validation, scope and hidden split rest
 ## TF012 — Durable experiment lifecycle
 
 Managed run scheduling, revision-checked audited transitions and case coverage finalization verified in run 47892107295 at a4cac402ffc5be363d1f002e7de8d4c4b0db8757. All 15 lifecycle tests and 46 previous PostgreSQL tests passed. Initial run 47891863783 failed fixture setup; helper collision corrected. Reviewed receipt indexed. TF013 Redis delivery and worker recovery next; no deployment claim.
+
+## TF013 — Redis workers and recovery
+
+PostgreSQL-authoritative durable job queue, Redis wake-up hints, fenced leases, capacity pools, retry/reconciliation and terminal recovery implemented. Final run 48258398766 at c6db4e591a806fe15f825cdda453ce7bc7789ac1 passed 16 worker tests and 61 preceding integration tests. Reviewed receipt indexed. Physical sandbox cancellation and resource enforcement remain TF014. No live inference or deployment claim.

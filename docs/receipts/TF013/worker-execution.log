@@ -1,0 +1,31 @@
+2026-12-09T08:10:59.2676387Z candidate=c6db4e591a806fe15f825cdda453ce7bc7789ac1
+2026-12-09T08:11:11.9180865Z Ran 17 tests in 1.058s
+2026-12-09T08:11:11.9181836Z OK
+2026-12-09T08:11:13.6335537Z Ran 18 tests in 0.699s
+2026-12-09T08:11:13.6336395Z OK
+2026-12-09T08:11:14.9486718Z Ran 11 tests in 0.496s
+2026-12-09T08:11:14.9487108Z OK
+2026-12-09T08:11:16.8271144Z Ran 15 tests in 1.088s
+2026-12-09T08:11:16.8271377Z OK
+2026-12-09T08:11:17.7383736Z worker_postgres_server=PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-09T08:11:17.7728211Z worker_redis_version=7.4.12
+2026-12-09T08:11:17.8948456Z test_ambiguous_live_execution_never_retried (test_worker_recovery.WorkerTests.test_ambiguous_live_execution_never_retried) ... ok
+2026-12-09T08:11:17.9765723Z test_cancel_invalidates_worker (test_worker_recovery.WorkerTests.test_cancel_invalidates_worker) ... ok
+2026-12-09T08:11:18.0345889Z test_duplicate_wakeup_single_claim (test_worker_recovery.WorkerTests.test_duplicate_wakeup_single_claim) ... ok
+2026-12-09T08:11:18.0763186Z test_enqueue_atomic_on_failure (test_worker_recovery.WorkerTests.test_enqueue_atomic_on_failure) ... ok
+2026-12-09T08:11:18.2094890Z test_exhausted_lease_with_all_persisted_results_recovers_completion (test_worker_recovery.WorkerTests.test_exhausted_lease_with_all_persisted_results_recovers_completion) ... ok
+2026-12-09T08:11:18.2850238Z test_expired_lease_fenced_and_recovered (test_worker_recovery.WorkerTests.test_expired_lease_fenced_and_recovered) ... ok
+2026-12-09T08:11:18.3366285Z test_failed_terminal_run_not_mislabeled_done (test_worker_recovery.WorkerTests.test_failed_terminal_run_not_mislabeled_done) ... ok
+2026-12-09T08:11:18.3973709Z test_handler_failure_retries_and_cannot_pass (test_worker_recovery.WorkerTests.test_handler_failure_retries_and_cannot_pass) ... ok
+2026-12-09T08:11:18.4456058Z test_lost_redis_hint_reconciled (test_worker_recovery.WorkerTests.test_lost_redis_hint_reconciled) ... ok
+2026-12-09T08:11:18.5541121Z test_pool_capacity_concurrent_claim (test_worker_recovery.WorkerTests.test_pool_capacity_concurrent_claim) ... ok
+2026-12-09T08:11:18.6296442Z test_recovery_tick_republishes_missing_delivery (test_worker_recovery.WorkerTests.test_recovery_tick_republishes_missing_delivery) ... ok
+2026-12-09T08:11:18.6876515Z test_redis_failure_does_not_erase_job (test_worker_recovery.WorkerTests.test_redis_failure_does_not_erase_job) ... ok
+2026-12-09T08:11:18.7531540Z test_retry_exhaustion_is_terminal_failure (test_worker_recovery.WorkerTests.test_retry_exhaustion_is_terminal_failure) ... ok
+2026-12-09T08:11:18.8186067Z test_return_without_finish_not_success (test_worker_recovery.WorkerTests.test_return_without_finish_not_success) ... ok
+2026-12-09T08:11:18.8738337Z test_revoked_requester_fails_closed (test_worker_recovery.WorkerTests.test_revoked_requester_fails_closed) ... ok
+2026-12-09T08:11:19.0019081Z test_worker_handler_finishes_real_persisted_fixture (test_worker_recovery.WorkerTests.test_worker_handler_finishes_real_persisted_fixture) ... ok
+2026-12-09T08:11:19.0026913Z Ran 16 tests in 1.375s
+2026-12-09T08:11:19.0028154Z OK
+2026-12-09T08:11:19.2557790Z {"accepted_gates": ["G0"], "deployment_ready": false, "gate_count": 1, "ledger_version": "TF-V3-LEDGER-1", "release_criteria_task_coverage": [], "release_criteria_total": 20, "total_gates": 10, "total_tasks": 86, "total_weight": 342, "unweighted_verification_percent": 13.953488, "verified_ids": ["TF001", "TF002", "TF003", "TF004", "TF005", "TF006", "TF007", "TF008", "TF009", "TF010", "TF011", "TF012"], "verified_tasks": 12, "verified_weight": 29, "weighted_verification_percent": 8.479532}
+2026-12-09T08:11:20.6693256Z Artifact tracefault-g1-postgres-evidence.zip successfully finalized. Artifact ID 16261233785
