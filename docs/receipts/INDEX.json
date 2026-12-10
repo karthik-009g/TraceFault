@@ -287,7 +287,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful tested SHA; 9 new and 28 prior SQL tests, actual PostgreSQL reference and fenced confirmation, 528 result comparisons, 51 clarification responses, controlled HTTP external contract; actual AskData explicitly INTEGRATION_NOT_VERIFIED as permitted by frozen criterion. Downloaded artifact and member independently hashed."
+    },
+    {
+      "path": "docs/receipts/TF024/sql-policy.json",
+      "blob": "0ac038d032317aafed4ffa390990990461be8dd6",
+      "tasks": [
+        "TF024"
+      ],
+      "sha": "5df3ef157e536e8a4661d7ef7ac5d28de3f8639f",
+      "run": 48569872893,
+      "job": 149234645998,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful final tested SHA; six new and 37 prior SQL tests, 13 actual read controls, 43 rejected negative controls, independently hashed downloaded ZIP and log; failed positive-control attempts documented and fixed. Static policy scope retained."
     }
   ],
-  "note": "TF023 reference and optional external adapter evidence reviewed; frozen ledger derives progress."
+  "note": "TF024 PostgreSQL AST policy evidence reviewed; frozen ledger derives progress."
 }

@@ -71,3 +71,7 @@ All 25 source records preserved against baseline, individually machine-reviewed,
 ## TF023 — SQL reference and optional external adapter
 
 Independent fixed-catalog reference executes actual PostgreSQL with snapshot/role/question checks and durable fenced observation. Run 48567949321 at b6ab1e073c352fa11a66920b0a5001f5a939d307 passed 9 new and 28 previous SQL tests, 528 reference result comparisons and 51 clarifications. Controlled loopback AskData contract passed; external integration remains INTEGRATION_NOT_VERIFIED, no real external calls or AskData changes. Downloaded ZIP and extracted log independently hashed. Receipt indexed. TF024 PostgreSQL AST and policy validation next.
+
+## TF024 — SQL AST and policy
+
+Pinned SQLGlot 28.9.0, conservative PostgreSQL AST allowlists, snapshot qualification, canonical reparse and explicit fail-closed rejection. Final run 48569872893 at 5df3ef157e536e8a4661d7ef7ac5d28de3f8639f passed 6 new and 37 earlier SQL tests, 13 actual approved reads and 43 negative controls. First two runs exposed legitimate logical/CASE/EXISTS node false denials and were corrected without removing controls. ZIP and extracted log independently SHA-256 verified. Receipt indexed. TF025 independent execution and result oracle next; TF026 restricted database roles and state protection mandatory.

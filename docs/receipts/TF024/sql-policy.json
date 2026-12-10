@@ -1,0 +1,49 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF024",
+  "criterion": "PostgreSQL SQLGlot, relation/function allowlists, unsupported/multi-statement/write denial.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "5df3ef157e536e8a4661d7ef7ac5d28de3f8639f",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48569872893,
+    "job_id": 149234645998,
+    "workflow_conclusion": "success",
+    "command": "\"$SQL_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sql_policy.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Six new policy tests and 37 preceding SQL tests passed at exact SHA; all five TF023 receipt workflows succeeded.",
+      "Pinned PostgreSQL SQLGlot 28.9.0, explicit positive AST grammar, function/type/relation allowlists, lexical CTE source resolution, fixed snapshot binding, canonical generation and reparse; parser and complexity limits tested.",
+      "13 allowed canonical queries actually executed in a read-only PostgreSQL transaction with fixed search path and timeout. All 43 negative controls rejected with no canonical executable SQL; narrowing relation allowlist, invalid snapshot, input/depth/node limits and unchanged seed hash verified separately.",
+      "Initial run 48569261280 failed two positive subtests because logical AND and CASE are Func subclasses; second run 48569588903 failed one correlated EXISTS positive subtest. Both rejected 43 negative controls. Exact positive node allowlist corrected, all original tests retained, actual counter corrected; third run passed all tests.",
+      "Core, persistence and Compose workflows on initial dependency change passed. Downloaded final 6848-byte artifact independently SHA-256 verified and exact sql-policy-tests.txt extracted and hashed."
+    ],
+    "tests_passed": 6,
+    "tests_failed": 0,
+    "prior_sql_tests_passed": 37,
+    "approved_reads_executed": 13,
+    "negative_controls_rejected": 43,
+    "parser_version": "28.9.0",
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF024/sql-policy-tests.txt",
+        "sha256": "e1bd43048516d7140ef5d2a3542cfed37016263b762065f86ac110acc60a4e9d"
+      }
+    ],
+    "artifact": {
+      "id": 16417361237,
+      "name": "tracefault-g2-sql-evidence",
+      "size_bytes": 6848,
+      "github_reported_zip_digest": "sha256:c5bbe63e4c54d6ddaa9bd0cb7a07d69c2da898a7693750335a1802c7192b3b77",
+      "verification_scope": "Exact successful SHA and job log; downloaded ZIP independently hashed and member extracted.",
+      "independently_verified_zip_sha256": "c5bbe63e4c54d6ddaa9bd0cb7a07d69c2da898a7693750335a1802c7192b3b77"
+    }
+  },
+  "limitations": [
+    "Conservative SQL subset, not complete PostgreSQL grammar; accepted AST is not proof of semantic equivalence, safe execution under arbitrary DB configuration, or tenant authorization. Only trusted positive controls executed on disposable database; no untrusted rejected SQL executed.",
+    "Future executor must revalidate and use only canonical SQL under restricted roles, fixed search_path, read-only transaction and resource bounds. TF025 independent comparison and TF026 DB permission/RLS/protected-state enforcement remain mandatory.",
+    "Control counts are not validated mutation benchmark counts or AI model accuracy. Original V3 source unavailable for fresh wording comparison; frozen criterion applied. No actual AskData integration or deployment."
+  ]
+}
