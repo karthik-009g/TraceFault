@@ -261,7 +261,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful tested SHA; 168 unique typed synthetic questions, 480 Python-vs-PostgreSQL result cross-checks, 7 contract and 14 previous fixture tests; independently hashed artifact and log. Frozen criterion retained; human/hidden review not claimed."
+    },
+    {
+      "path": "docs/receipts/TF022/legacy-review.json",
+      "blob": "db38dd5305702b7d2afb6c1bb5eec3cb1cb6841f",
+      "tasks": [
+        "TF022"
+      ],
+      "sha": "d6993d6e6e1acb9b6bd28ff0a1217eccf4f24b34",
+      "run": 48566057102,
+      "job": 149221000587,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful tested SHA, 25 individual source-pinned reviews, 48 actual PostgreSQL comparisons, seven new and 21 previous SQL tests; independently hashed downloaded ZIP and test member. Frozen criterion used, human review not claimed."
     }
   ],
-  "note": "TF021 SQL intent and label evidence reviewed; frozen ledger derives progress."
+  "note": "TF022 legacy golden review evidence reviewed; frozen ledger derives progress."
 }

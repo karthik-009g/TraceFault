@@ -1,0 +1,54 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF022",
+  "criterion": "All 25 seeds preserved and individually re-reviewed; separate benchmark version.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "d6993d6e6e1acb9b6bd28ff0a1217eccf4f24b34",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48566057102,
+    "job_id": 149221000587,
+    "workflow_conclusion": "success",
+    "command": "\"$SQL_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_legacy_sql_review.py -v",
+    "exit_code": 0,
+    "observations": [
+      "All 25 legacy cases and five original source files preserved byte-for-byte against baseline 11ab67fefc43df537fd43de9f78e8fd97a5fed74; original records and Git blob identities verified individually.",
+      "Separate sql-legacy-reviewed-v2 benchmark with 25 distinct case rationales: 16 revised answerable questions, nine clarification-required cases. No historical expected SQL executed.",
+      "48 independent Python-versus-PostgreSQL label comparisons across three verified snapshots passed; seven new tests and 21 preceding SQL tests passed. Original TF021 480 result comparisons retained.",
+      "NULL ranking, duplicate customer names, no-order customers, distinct order threshold and rank semantics tested; original ambiguity is not represented as empty result.",
+      "Downloaded ZIP independently SHA-256 verified; extracted exact legacy-review-tests.txt hashed. All five TF021 receipt workflows succeeded."
+    ],
+    "tests_passed": 7,
+    "tests_failed": 0,
+    "prior_sql_tests_passed": 21,
+    "postgres_label_checks": 48,
+    "dataset": {
+      "version": "sql-legacy-reviewed-v2",
+      "preserved": 25,
+      "answer": 16,
+      "clarify": 9,
+      "sha256": "b2552664f398532ffc690f88ee2fcc9f1dbbe3f1056e93e287af020fd447e303"
+    },
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF022/legacy-review-tests.txt",
+        "sha256": "29bb335b0ab883fdebe743e3754c3aa8455db65a09fdfe05605fc7a49ca2d50b"
+      }
+    ],
+    "artifact": {
+      "id": 16414584020,
+      "name": "tracefault-g2-sql-evidence",
+      "size_bytes": 5743,
+      "github_reported_zip_digest": "sha256:98d7275580f650855c4330605c9a40559a1a337ea3689bf3186c8de24ee677d9",
+      "verification_scope": "Exact successful SHA and job log; downloaded ZIP independently hashed, extracted exact legacy-review-tests.txt and computed member SHA-256.",
+      "independently_verified_zip_sha256": "98d7275580f650855c4330605c9a40559a1a337ea3689bf3186c8de24ee677d9"
+    }
+  },
+  "limitations": [
+    "Machine-authored review and synthetic expected results, not independent human adjudication. All revised cases public DEVELOPMENT and tenant 1; no hidden or multi-role evaluation claim.",
+    "Clarification decisions and revised prompts specify assumptions, not proof of original user intent. Separate benchmark overlaps TF021 semantics and is not counted as additional unique questions without deduplication.",
+    "Original V3 blueprint unavailable for fresh wording comparison; frozen TF022 criterion applied. Candidate execution, policy, external adapter and actual model evaluation remain later checkpoints. AskData untouched."
+  ]
+}

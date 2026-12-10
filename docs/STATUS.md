@@ -63,3 +63,7 @@ Eight-table synthetic schema in dedicated reference database, transactional crea
 ## TF021 — SQL intent contracts
 
 Version sql-intents-v1 contains 168 template-derived questions (160 answerable, 8 clarification), 20 answer families and public family-grouped splits. All 480 expected snapshot results independently cross-checked with actual PostgreSQL; 7 contract tests and 14 earlier fixture tests passed at 1cccc900e317f1046b29368d7d2d48c1228186e7 in run 48563984521. Canonical dataset hash cd01e5adbad9283fe111849481f2ca9d0c6fba57248adac81b3b013eb10dc504. Artifact and test log independently hashed. Receipt indexed. Human adjudication, hidden challenge, role enforcement, reference adapter and oracle later. TF022 legacy 25 review next.
+
+## TF022 — Legacy golden case review
+
+All 25 source records preserved against baseline, individually machine-reviewed, and migrated into separate sql-legacy-reviewed-v2 (16 revised answerable, 9 clarification). Run 48566057102 at d6993d6e6e1acb9b6bd28ff0a1217eccf4f24b34 passed 7 new tests, 21 previous SQL tests and all 48 new snapshot comparisons. Downloaded artifact and extracted log independently SHA-256 verified. Receipt indexed. Human review and semantic deduplication remain separate; TF023 independent reference and external SQL adapters next.

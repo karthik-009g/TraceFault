@@ -1,0 +1,14 @@
+test_all_original_records_and_blobs_preserved (test_legacy_sql_review.LegacyReviewTests.test_all_original_records_and_blobs_preserved) ... ok
+test_all_revised_answers_against_postgres (test_legacy_sql_review.LegacyReviewTests.test_all_revised_answers_against_postgres) ... legacy_review_postgres_checks=48
+ok
+test_ambiguity_not_an_empty_result (test_legacy_sql_review.LegacyReviewTests.test_ambiguity_not_an_empty_result) ... ok
+test_canonical_version_roundtrip (test_legacy_sql_review.LegacyReviewTests.test_canonical_version_roundtrip) ... legacy_review_manifest={"answer": 16, "clarify": 9, "preserved": 25, "sha256": "b2552664f398532ffc690f88ee2fcc9f1dbbe3f1056e93e287af020fd447e303", "version": "sql-legacy-reviewed-v2"}
+ok
+test_individual_decisions_and_no_hidden_or_human_claim (test_legacy_sql_review.LegacyReviewTests.test_individual_decisions_and_no_hidden_or_human_claim) ... ok
+test_null_top_and_duplicate_customer_controls (test_legacy_sql_review.LegacyReviewTests.test_null_top_and_duplicate_customer_controls) ... ok
+test_threshold_and_rank_are_explicit (test_legacy_sql_review.LegacyReviewTests.test_threshold_and_rank_are_explicit) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.419s
+
+OK
