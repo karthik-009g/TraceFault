@@ -28,7 +28,7 @@ Rank DenseRank RowNumber Lag Lead Window WindowSpec Filter
 Cast DataType DataTypeParam AtTimeZone Extract ToChar TimeToStr
 Union Intersect Except Collate""".split())
 FUNCTIONS=frozenset("""Count Sum Avg Min Max Coalesce Nullif Rank DenseRank RowNumber
-Lag Lead If Case And Or Not Cast Extract ToChar TimeToStr""".split())
+Lag Lead If Case And Or Not Exists Cast Extract ToChar TimeToStr""".split())
 TYPES=frozenset({"INT","BIGINT","SMALLINT","DECIMAL","TEXT","VARCHAR","DATE","TIMESTAMP","TIMESTAMPTZ","BOOLEAN"})
 IDENT=re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,62}$")
 SELECT_ARGS=frozenset({"expressions","from_","where","joins","group","having","order","limit","offset","distinct","with_"})
