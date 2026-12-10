@@ -1,0 +1,82 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF021",
+  "criterion": "Typed semantics, roles, time, grouping, ordering, ambiguity and expected results; 150+ labeled questions.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "1cccc900e317f1046b29368d7d2d48c1228186e7",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48563984521,
+    "job_id": 149213589547,
+    "workflow_conclusion": "success",
+    "command": "\"$SQL_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sql_intents.py -v",
+    "exit_code": 0,
+    "observations": [
+      "7 SQL intent tests and 14 prior SQL fixture tests passed on exact SHA; 168 unique synthetic template-based questions, 160 answerable and 8 clarification-required.",
+      "All 480 expected result labels (160 answerable questions x 3 verified snapshots) computed from Python seed rows and independently cross-checked against static SQL witnesses executing on actual PostgreSQL.",
+      "21 semantic groups, 20 answerable families plus clarification; 96 development, 48 validation, 24 calibration, family-disjoint split; no hidden holdout claim.",
+      "Typed role, timezone and fixed clock, grouping, ordering, tie semantics, result column types, exact decimals and NULL, clarification without fabricated results; invalid contract negative controls passed.",
+      "Canonical JSONL roundtrip and deterministic version hash verified; all five TF020 receipt revision workflows succeeded. Downloaded ZIP and extracted intent test log independently SHA-256 verified."
+    ],
+    "tests_passed": 7,
+    "tests_failed": 0,
+    "prior_sql_fixture_tests_passed": 14,
+    "postgres_label_checks": 480,
+    "dataset": {
+      "answerable": 160,
+      "clarify": 8,
+      "families": {
+        "category": 8,
+        "category_quantity": 8,
+        "category_revenue": 8,
+        "clarify": 8,
+        "commission": 8,
+        "customer_count": 8,
+        "customer_having": 8,
+        "customer_rank": 8,
+        "fulfilled_window": 8,
+        "inactive": 8,
+        "item_counts": 8,
+        "monthly": 8,
+        "net_payment": 8,
+        "order_window": 8,
+        "payment_total": 8,
+        "price_ge": 8,
+        "price_gt": 8,
+        "price_lt": 8,
+        "salary": 8,
+        "status_total": 8,
+        "top_price": 8
+      },
+      "questions": 168,
+      "sha256": "cd01e5adbad9283fe111849481f2ca9d0c6fba57248adac81b3b013eb10dc504",
+      "splits": {
+        "CALIBRATION": 24,
+        "DEVELOPMENT": 96,
+        "VALIDATION": 48
+      },
+      "version": "sql-intents-v1"
+    },
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF021/intent-tests.txt",
+        "sha256": "9ab04677d3fc41f41514759ca949cd81bfd1f4745ed369ab033e2397541c133c"
+      }
+    ],
+    "artifact": {
+      "id": 16414581434,
+      "name": "tracefault-g2-sql-evidence",
+      "size_bytes": 5183,
+      "github_reported_zip_digest": "sha256:ad2c6e589c8b0b44db97e821f365bd71d462d7404d862d6d9bde48715dedd6ca",
+      "verification_scope": "Exact successful SHA and job logs; independently downloaded ZIP and computed SHA-256; extracted intent-tests.txt matched reconstructed log hash.",
+      "independently_verified_zip_sha256": "ad2c6e589c8b0b44db97e821f365bd71d462d7404d862d6d9bde48715dedd6ca"
+    }
+  },
+  "limitations": [
+    "168 template-derived synthetic questions, not 168 independently authored human questions; machine agreement is not human semantic adjudication. Public validation/calibration splits are not secret holdout.",
+    "Role labels do not enforce authorization; TF026 supplies permission controls. Static SQL witnesses are not a general reference adapter or candidate oracle (TF023–TF025). No model accuracy or validated mutation count claimed.",
+    "Original V3 blueprint unavailable for fresh wording comparison; frozen TF021 criterion applied. Original 25 legacy cases unchanged; TF022 individually re-reviews them. No external provider or deployment."
+  ]
+}

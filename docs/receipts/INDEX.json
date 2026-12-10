@@ -248,7 +248,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful tested SHA; 14 PostgreSQL tests, three seed manifests, actual boundary/fanout/tenant witnesses, independently verified downloaded artifact and member hash. Frozen criterion used; original source wording unavailable."
+    },
+    {
+      "path": "docs/receipts/TF021/sql-intents.json",
+      "blob": "84ef421bafbbd69935723e5d55d0656f56891817",
+      "tasks": [
+        "TF021"
+      ],
+      "sha": "1cccc900e317f1046b29368d7d2d48c1228186e7",
+      "run": 48563984521,
+      "job": 149213589547,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful tested SHA; 168 unique typed synthetic questions, 480 Python-vs-PostgreSQL result cross-checks, 7 contract and 14 previous fixture tests; independently hashed artifact and log. Frozen criterion retained; human/hidden review not claimed."
     }
   ],
-  "note": "TF020 SQL fixture evidence reviewed; frozen ledger derives progress."
+  "note": "TF021 SQL intent and label evidence reviewed; frozen ledger derives progress."
 }

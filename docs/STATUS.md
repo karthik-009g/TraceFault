@@ -59,3 +59,7 @@ Real connection refusal, timeout, disconnect, 401/403, controlled 503 and killed
 ## TF020 — SQL reference fixtures
 
 Eight-table synthetic schema in dedicated reference database, transactional create-only migration, three distinct snapshots, actual seed digest checks and boundary/NULL/tie/timezone/fanout/tenant witnesses. Run 48562480826 at 58512af9c4ab577c1486acb4cc407540ae4d5f52 passed all 14 tests. Downloaded artifact SHA-256 and fixture log verified independently. Receipt indexed. Original V3 source not accessible for fresh wording check; frozen criterion retained. TF021 SQL intent contracts and 150+ labeled questions next; no live provider or release claim.
+
+## TF021 — SQL intent contracts
+
+Version sql-intents-v1 contains 168 template-derived questions (160 answerable, 8 clarification), 20 answer families and public family-grouped splits. All 480 expected snapshot results independently cross-checked with actual PostgreSQL; 7 contract tests and 14 earlier fixture tests passed at 1cccc900e317f1046b29368d7d2d48c1228186e7 in run 48563984521. Canonical dataset hash cd01e5adbad9283fe111849481f2ca9d0c6fba57248adac81b3b013eb10dc504. Artifact and test log independently hashed. Receipt indexed. Human adjudication, hidden challenge, role enforcement, reference adapter and oracle later. TF022 legacy 25 review next.
