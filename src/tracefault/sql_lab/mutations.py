@@ -61,7 +61,7 @@ def render_case(case):
     statement = statement.replace(SNAPSHOT_FOR_RENDERING + ".", "")
     for name, value in sorted(binds.items(), key=lambda item: -len(item[0])):
         statement = re.sub(rf":{re.escape(name)}\b", _literal(value), statement)
-    if re.search(r":[A-Za-z_]", statement):
+    if re.search(r"(?<!:):[A-Za-z_]", statement):
         raise ValueError("unrendered label witness bind")
     return statement
 
