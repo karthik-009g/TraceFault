@@ -1,0 +1,67 @@
+name: TraceFault G2 — isolated SQL reference fixtures
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'src/tracefault/sql_lab/**'
+      - 'tests/integration/test_sql_lab_fixtures.py'
+      - 'requirements.lock'
+      - 'pyproject.toml'
+      - '.github/workflows/tracefault-g2-sql.yml'
+      - 'docs/receipts/INDEX.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+        env:
+          POSTGRES_USER: tracefault_lab
+          POSTGRES_PASSWORD: ephemeral_ci_only
+          POSTGRES_DB: tracefault_sql_lab
+        ports: [5432:5432]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      TRACEFAULT_SQL_LAB_DATABASE_URL: postgresql+psycopg://tracefault_lab:ephemeral_ci_only@127.0.0.1:5432/tracefault_sql_lab
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Build and install locked wheel
+        run: |
+          set -euo pipefail
+          mkdir -p sql-evidence
+          envdir="$(mktemp -d)"
+          python -m venv "$envdir/venv"
+          vpy="$envdir/venv/bin/python"
+          echo "SQL_PYTHON=$vpy" >> "$GITHUB_ENV"
+          {
+            echo "candidate=$(git rev-parse HEAD)"
+            "$vpy" -m pip install --no-deps --only-binary=:all: -r requirements.lock
+            "$vpy" -m pip wheel --no-deps --no-build-isolation . --wheel-dir "$envdir/wheels"
+            "$vpy" -m pip install --no-deps "$envdir"/wheels/tracefault-*.whl
+            "$vpy" -m pip check
+          } 2>&1 | tee sql-evidence/install.txt
+      - name: Execute actual SQL fixture migration and data witnesses
+        run: |
+          set -euo pipefail
+          "$SQL_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_sql_lab_fixtures.py -v 2>&1 | tee sql-evidence/fixture-tests.txt
+      - name: Verify frozen ledger
+        run: |
+          set -euo pipefail
+          "$SQL_PYTHON" scripts/verify_blueprint_ledger.py --output sql-evidence/progress.json | tee sql-evidence/progress.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-g2-sql-evidence
+          path: sql-evidence/
+          if-no-files-found: error
