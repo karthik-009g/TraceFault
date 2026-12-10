@@ -18,6 +18,10 @@ class Adapter(ABC):
     def observe(self,state,response,manifest,request): ...
     @abstractmethod
     def cleanup(self,state,manifest,request): ...
+    def confirm(self,manifest,request,observation):
+        # LIVE adapters must implement durable observation confirmation.
+        if manifest.execution_mode==ExperimentMode.LIVE:
+            raise AdapterFailure("HARNESS_FAILURE","RESPONSE_INVALID")
     def inject(self,state,manifest,request):
         raise AdapterFailure("HARNESS_FAILURE","MODE_UNSUPPORTED")
     def restore(self,state,manifest,request):
@@ -95,4 +99,8 @@ def execute(adapter,manifest,request,capture,*,cancelled=lambda:False):
                 try:
                     with capture.span("CLEANUP"): adapter.cleanup(state,manifest,request)
                 except Exception as exc: failures.append(_failure(Phase.CLEANUP,exc))
+        if not failures and mode==ExperimentMode.LIVE:
+            try:
+                with capture.span("OBSERVE"): adapter.confirm(manifest,request,observation)
+            except Exception as exc: failures.append(_failure(Phase.OBSERVE,exc))
     return result()

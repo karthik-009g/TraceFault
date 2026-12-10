@@ -49,5 +49,7 @@ class HTTPAdapter(Adapter):
             return Observation(output=value["output"],http_status=status,provider_usage=usage)
         except (ValueError,TypeError) as exc:
             raise AdapterFailure("HARNESS_FAILURE","RESPONSE_INVALID") from exc
+    def confirm(self,manifest,request,observation):
+        self.gateway.confirm(manifest,request,observation)
     def cleanup(self,state,manifest,request):
         if state is not None: state.close()

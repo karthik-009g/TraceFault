@@ -115,6 +115,12 @@ def record_case(conn,actor,project_id,record:CaseRecord,*,correlation_id:str):
     if definition is None: raise LifecycleConflict("case outside frozen plan")
     for field,actual in (("prompt",record.original_prompt),("expected_semantics",record.expected_semantics),("accepted_outputs",list(record.accepted_outputs)),("refusal_conditions",list(record.refusal_conditions)),("slice_tags",list(record.slice_tags))):
         if definition[field]!=actual: raise LifecycleConflict("case differs from frozen definition: "+field)
+    if record.execution_mode.value=="LIVE" and record.execution_status.value=="COMPLETED":
+        from tracefault.execution.integrity import live_receipt
+        case_id=conn.scalar(select(c.c.id).where(c.c.project_id==project_id,
+            c.c.dataset_version_id==row["dataset_version_id"],c.c.case_key==record.case_id))
+        if not live_receipt(conn,project_id,record.run_id,case_id,record.raw_output,record.http_status):
+            raise LifecycleConflict("LIVE observation lacks matching durable confirmation")
     ident=persist_case(conn,project_id,record)
     _audit(conn,actor,project_id,"RUN_CASE_RECORDED",correlation_id,{"run_id":str(record.run_id),"case_execution_id":str(ident)})
     return ident
