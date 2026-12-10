@@ -235,7 +235,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful SHA, all 15 integrity and 139 prior integration tests, actual process kill/network failures/PostgreSQL, independent artifact hash and extracted log. Compose at production SHA passed. Frozen criterion accepted; original blueprint wording recheck unavailable, full fault family campaign remains TF076."
+    },
+    {
+      "path": "docs/receipts/TF020/sql-fixtures.json",
+      "blob": "8db2640881528e23689f31031c65ffb9b7ea2e89",
+      "tasks": [
+        "TF020"
+      ],
+      "sha": "58512af9c4ab577c1486acb4cc407540ae4d5f52",
+      "run": 48562480826,
+      "job": 149208288484,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful tested SHA; 14 PostgreSQL tests, three seed manifests, actual boundary/fanout/tenant witnesses, independently verified downloaded artifact and member hash. Frozen criterion used; original source wording unavailable."
     }
   ],
-  "note": "TF019 foundation integrity evidence reviewed; frozen ledger derives gate acceptance and progress."
+  "note": "TF020 SQL fixture evidence reviewed; frozen ledger derives progress."
 }

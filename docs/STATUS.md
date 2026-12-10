@@ -55,3 +55,7 @@ Digest-pinned images and 37 locked distributions verified. Actual clean Compose 
 ## TF019 — Execution integrity
 
 Real connection refusal, timeout, disconnect, 401/403, controlled 503 and killed child worker/lease recovery; durable LIVE observation confirmation, false result and cleanup rejection, persisted oracle error, empty denominator and SQL predicate witness. Final run 48560966153 at 5bc3c248a94388a004eb25f2810084020a637bec passed 15 integrity and 139 previous integration tests. Both candidate artifacts independently downloaded and SHA-256 verified; Compose passed at production SHA. Receipt indexed against frozen TF019 criterion; original V3 source not accessible this session, full harness family benchmark remains TF076. G1 ledger acceptance subject to validator; TF020 synthetic SQL reference schema next. No release claim.
+
+## TF020 — SQL reference fixtures
+
+Eight-table synthetic schema in dedicated reference database, transactional create-only migration, three distinct snapshots, actual seed digest checks and boundary/NULL/tie/timezone/fanout/tenant witnesses. Run 48562480826 at 58512af9c4ab577c1486acb4cc407540ae4d5f52 passed all 14 tests. Downloaded artifact SHA-256 and fixture log verified independently. Receipt indexed. Original V3 source not accessible for fresh wording check; frozen criterion retained. TF021 SQL intent contracts and 150+ labeled questions next; no live provider or release claim.
