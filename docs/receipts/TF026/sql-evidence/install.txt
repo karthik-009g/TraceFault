@@ -1,0 +1,162 @@
+candidate=78efb5ddf22b4de7ee21219bd6243af2faa7eb54
+Collecting alembic==1.17.2 (from -r requirements.lock (line 3))
+  Downloading alembic-1.17.2-py3-none-any.whl.metadata (7.2 kB)
+Collecting annotated-doc==0.0.7 (from -r requirements.lock (line 4))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types==0.8.0 (from -r requirements.lock (line 5))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.16.0 (from -r requirements.lock (line 6))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi==2026.11.20 (from -r requirements.lock (line 7))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting click==8.5.1 (from -r requirements.lock (line 8))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting fastapi==0.121.3 (from -r requirements.lock (line 9))
+  Downloading fastapi-0.121.3-py3-none-any.whl.metadata (30 kB)
+Collecting greenlet==3.5.6 (from -r requirements.lock (line 10))
+  Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting h11==0.16.0 (from -r requirements.lock (line 11))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting hatchling==1.28.0 (from -r requirements.lock (line 12))
+  Downloading hatchling-1.28.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting httpcore==1.0.9 (from -r requirements.lock (line 13))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting httpx==0.28.1 (from -r requirements.lock (line 14))
+  Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting idna==3.21 (from -r requirements.lock (line 15))
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting importlib-metadata==8.7.1 (from -r requirements.lock (line 16))
+  Downloading importlib_metadata-8.7.1-py3-none-any.whl.metadata (4.7 kB)
+Collecting Mako==1.4.3 (from -r requirements.lock (line 17))
+  Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+Collecting MarkupSafe==3.0.4 (from -r requirements.lock (line 18))
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting opentelemetry-api==1.38.0 (from -r requirements.lock (line 19))
+  Downloading opentelemetry_api-1.38.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting opentelemetry-sdk==1.38.0 (from -r requirements.lock (line 20))
+  Downloading opentelemetry_sdk-1.38.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting opentelemetry-semantic-conventions==0.59b0 (from -r requirements.lock (line 21))
+  Downloading opentelemetry_semantic_conventions-0.59b0-py3-none-any.whl.metadata (2.4 kB)
+Collecting packaging==26.4 (from -r requirements.lock (line 22))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pathspec==1.1.1 (from -r requirements.lock (line 23))
+  Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Requirement already satisfied: pip==24.0 in /tmp/tmp.AZFJMV8Ndh/venv/lib/python3.11/site-packages (from -r requirements.lock (line 24)) (24.0)
+Collecting pluggy==1.7.0 (from -r requirements.lock (line 25))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting psycopg==3.2.13 (from -r requirements.lock (line 26))
+  Downloading psycopg-3.2.13-py3-none-any.whl.metadata (4.5 kB)
+Collecting psycopg-binary==3.2.13 (from -r requirements.lock (line 27))
+  Downloading psycopg_binary-3.2.13-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)
+Collecting pydantic==2.11.10 (from -r requirements.lock (line 28))
+  Downloading pydantic-2.11.10-py3-none-any.whl.metadata (68 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.6/68.6 kB 7.1 MB/s eta 0:00:00
+Collecting pydantic-core==2.33.2 (from -r requirements.lock (line 29))
+  Downloading pydantic_core-2.33.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Collecting PyJWT==2.10.1 (from -r requirements.lock (line 30))
+  Downloading PyJWT-2.10.1-py3-none-any.whl.metadata (4.0 kB)
+Collecting redis==5.2.1 (from -r requirements.lock (line 31))
+  Downloading redis-5.2.1-py3-none-any.whl.metadata (9.1 kB)
+Requirement already satisfied: setuptools==79.0.1 in /tmp/tmp.AZFJMV8Ndh/venv/lib/python3.11/site-packages (from -r requirements.lock (line 32)) (79.0.1)
+Collecting SQLAlchemy==2.0.44 (from -r requirements.lock (line 33))
+  Downloading sqlalchemy-2.0.44-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.5 kB)
+Collecting sqlglot==28.9.0 (from -r requirements.lock (line 34))
+  Downloading sqlglot-28.9.0-py3-none-any.whl.metadata (22 kB)
+Collecting starlette==0.50.0 (from -r requirements.lock (line 35))
+  Downloading starlette-0.50.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting trove-classifiers==2026.9.21.13 (from -r requirements.lock (line 36))
+  Downloading trove_classifiers-2026.9.21.13-py3-none-any.whl.metadata (2.4 kB)
+Collecting typing-inspection==0.4.5 (from -r requirements.lock (line 37))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing-extensions==4.16.0 (from -r requirements.lock (line 38))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting uvicorn==0.38.0 (from -r requirements.lock (line 39))
+  Downloading uvicorn-0.38.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting zipp==4.1.2 (from -r requirements.lock (line 40))
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Downloading alembic-1.17.2-py3-none-any.whl (248 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 248.6/248.6 kB 21.7 MB/s eta 0:00:00
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 52.8 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 50.2 MB/s eta 0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 46.1 MB/s eta 0:00:00
+Downloading fastapi-0.121.3-py3-none-any.whl (109 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 109.8/109.8 kB 42.3 MB/s eta 0:00:00
+Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (624 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 624.4/624.4 kB 50.5 MB/s eta 0:00:00
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading hatchling-1.28.0-py3-none-any.whl (76 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 76.1/76.1 kB 30.0 MB/s eta 0:00:00
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 30.3 MB/s eta 0:00:00
+Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 30.9 MB/s eta 0:00:00
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 27.2 MB/s eta 0:00:00
+Downloading importlib_metadata-8.7.1-py3-none-any.whl (27 kB)
+Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 34.0 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading opentelemetry_api-1.38.0-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.9/65.9 kB 25.7 MB/s eta 0:00:00
+Downloading opentelemetry_sdk-1.38.0-py3-none-any.whl (132 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 132.3/132.3 kB 50.5 MB/s eta 0:00:00
+Downloading opentelemetry_semantic_conventions-0.59b0-py3-none-any.whl (207 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 208.0/208.0 kB 69.0 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 54.5 MB/s eta 0:00:00
+Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.3/57.3 kB 24.0 MB/s eta 0:00:00
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading psycopg-3.2.13-py3-none-any.whl (206 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 206.8/206.8 kB 73.2 MB/s eta 0:00:00
+Downloading psycopg_binary-3.2.13-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 149.4 MB/s eta 0:00:00
+Downloading pydantic-2.11.10-py3-none-any.whl (444 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 444.8/444.8 kB 112.7 MB/s eta 0:00:00
+Downloading pydantic_core-2.33.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 179.9 MB/s eta 0:00:00
+Downloading PyJWT-2.10.1-py3-none-any.whl (22 kB)
+Downloading redis-5.2.1-py3-none-any.whl (261 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 261.5/261.5 kB 86.6 MB/s eta 0:00:00
+Downloading sqlalchemy-2.0.44-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 195.1 MB/s eta 0:00:00
+Downloading sqlglot-28.9.0-py3-none-any.whl (595 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 595.7/595.7 kB 125.2 MB/s eta 0:00:00
+Downloading starlette-0.50.0-py3-none-any.whl (74 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 74.0/74.0 kB 29.4 MB/s eta 0:00:00
+Downloading trove_classifiers-2026.9.21.13-py3-none-any.whl (14 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 17.8 MB/s eta 0:00:00
+Downloading uvicorn-0.38.0-py3-none-any.whl (68 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.1/68.1 kB 25.8 MB/s eta 0:00:00
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Installing collected packages: trove-classifiers, zipp, uvicorn, typing-inspection, typing-extensions, starlette, sqlglot, SQLAlchemy, redis, PyJWT, pydantic-core, pydantic, psycopg-binary, psycopg, pluggy, pathspec, packaging, opentelemetry-semantic-conventions, opentelemetry-sdk, opentelemetry-api, MarkupSafe, Mako, importlib-metadata, idna, httpx, httpcore, hatchling, h11, greenlet, fastapi, click, certifi, anyio, annotated-types, annotated-doc, alembic
+Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 PyJWT-2.10.1 SQLAlchemy-2.0.44 alembic-1.17.2 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.121.3 greenlet-3.5.6 h11-0.16.0 hatchling-1.28.0 httpcore-1.0.9 httpx-0.28.1 idna-3.21 importlib-metadata-8.7.1 opentelemetry-api-1.38.0 opentelemetry-sdk-1.38.0 opentelemetry-semantic-conventions-0.59b0 packaging-26.4 pathspec-1.1.1 pluggy-1.7.0 psycopg-3.2.13 psycopg-binary-3.2.13 pydantic-2.11.10 pydantic-core-2.33.2 redis-5.2.1 sqlglot-28.9.0 starlette-0.50.0 trove-classifiers-2026.9.21.13 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.38.0 zipp-4.1.2
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+Processing /home/runner/work/TraceFault/TraceFault
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: tracefault
+  Building wheel for tracefault (pyproject.toml): started
+  Building wheel for tracefault (pyproject.toml): finished with status 'done'
+  Created wheel for tracefault: filename=tracefault-3.0.0.dev0-py3-none-any.whl size=109857 sha256=11ac58fb8331f72b90430d045125b1a66b475b0dbdc69c8fa45383543fbed26f
+  Stored in directory: /tmp/pip-ephem-wheel-cache-w63twk84/wheels/64/98/ea/140baffb9011cb03e3f78b42adde7adf3e85381bccf71f1525
+Successfully built tracefault
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+Processing /tmp/tmp.AZFJMV8Ndh/wheels/tracefault-3.0.0.dev0-py3-none-any.whl
+Installing collected packages: tracefault
+Successfully installed tracefault-3.0.0.dev0
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+No broken requirements found.

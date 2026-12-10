@@ -1,0 +1,16 @@
+test_actual_reference_gateway_confirmation (test_sql_adapters.SQLAdapterTests.test_actual_reference_gateway_confirmation) ... ok
+test_all_reference_results_against_frozen_labels (test_sql_adapters.SQLAdapterTests.test_all_reference_results_against_frozen_labels) ... reference_sql_actual_queries=528 clarification_responses=51
+ok
+test_askdata_contract_and_durable_response (test_sql_adapters.SQLAdapterTests.test_askdata_contract_and_durable_response) ... askdata_controlled_contract_verified=true external_integration=INTEGRATION_NOT_VERIFIED
+ok
+test_direct_answer_not_claimed_sql (test_sql_adapters.SQLAdapterTests.test_direct_answer_not_claimed_sql) ... ok
+test_external_status_classifications_no_fallback (test_sql_adapters.SQLAdapterTests.test_external_status_classifications_no_fallback) ... ok
+test_malformed_response_and_bounds (test_sql_adapters.SQLAdapterTests.test_malformed_response_and_bounds) ... ok
+test_nonfinite_duplicate_columns_and_untrusted_origins (test_sql_adapters.SQLAdapterTests.test_nonfinite_duplicate_columns_and_untrusted_origins) ... ok
+test_reference_binding_and_no_candidate_sql (test_sql_adapters.SQLAdapterTests.test_reference_binding_and_no_candidate_sql) ... ok
+test_unconfigured_external_never_invokes (test_sql_adapters.SQLAdapterTests.test_unconfigured_external_never_invokes) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 12.496s
+
+OK

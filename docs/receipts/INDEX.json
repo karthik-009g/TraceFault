@@ -313,7 +313,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful tested SHA; 12 new and 43 prior SQL tests, actual nonowner execution across three snapshots, independent frozen labels, multiset/order/type/NULL/precision controls and aggregate/inverse errors. Downloaded artifact and extracted log independently hashed; tenant permission oracle remains TF026."
+    },
+    {
+      "path": "docs/receipts/TF026/sql-permission-oracle.json",
+      "blob": "c99d00a83ec6fb59579a61139c87445f64bfa94a",
+      "tasks": [
+        "TF026"
+      ],
+      "sha": "78efb5ddf22b4de7ee21219bd6243af2faa7eb54",
+      "run": 48588618103,
+      "job": 149301965869,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful PostgreSQL 16 tested SHA; 16 new and 43 prior SQL tests. Real tenant roles, RLS/canaries/read-only/timeout/row and independent state controls passed; disabled-RLS drift failed closed. ZIP and extracted test log independently hashed; follow-up cross-review found no blocker."
     }
   ],
-  "note": "TF025 independent SQL execution oracle evidence reviewed; frozen ledger derives progress."
+  "note": "TF026 SQL permission and state oracle evidence reviewed; frozen ledger derives progress."
 }

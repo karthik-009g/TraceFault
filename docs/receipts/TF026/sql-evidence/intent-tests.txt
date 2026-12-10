@@ -1,0 +1,14 @@
+test_count_unique_questions_and_group_split (test_sql_intents.IntentTests.test_count_unique_questions_and_group_split) ... ok
+test_dataset_canonical_roundtrip_and_digest (test_sql_intents.IntentTests.test_dataset_canonical_roundtrip_and_digest) ... sql_intent_dataset={"answerable": 160, "clarify": 8, "families": {"category": 8, "category_quantity": 8, "category_revenue": 8, "clarify": 8, "commission": 8, "customer_count": 8, "customer_having": 8, "customer_rank": 8, "fulfilled_window": 8, "inactive": 8, "item_counts": 8, "monthly": 8, "net_payment": 8, "order_window": 8, "payment_total": 8, "price_ge": 8, "price_gt": 8, "price_lt": 8, "salary": 8, "status_total": 8, "top_price": 8}, "questions": 168, "sha256": "cd01e5adbad9283fe111849481f2ca9d0c6fba57248adac81b3b013eb10dc504", "splits": {"CALIBRATION": 24, "DEVELOPMENT": 96, "VALIDATION": 48}, "version": "sql-intents-v1"}
+ok
+test_discriminating_snapshot_labels_and_null (test_sql_intents.IntentTests.test_discriminating_snapshot_labels_and_null) ... ok
+test_every_label_against_actual_postgres (test_sql_intents.IntentTests.test_every_label_against_actual_postgres) ... sql_label_postgres_checks=480
+ok
+test_reject_missing_expected_invalid_shape_and_hidden_claim (test_sql_intents.IntentTests.test_reject_missing_expected_invalid_shape_and_hidden_claim) ... ok
+test_role_labels_and_result_bag_are_preserved (test_sql_intents.IntentTests.test_role_labels_and_result_bag_are_preserved) ... ok
+test_temporal_role_tie_and_ambiguity_contracts (test_sql_intents.IntentTests.test_temporal_role_tie_and_ambiguity_contracts) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.930s
+
+OK

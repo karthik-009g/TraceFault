@@ -1,0 +1,21 @@
+sql_lab_postgres=PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+sql_lab_manifests=[{"clock_utc": "2026-10-15T12:00:00+00:00", "migration_sha256": "a91bfe55fd7cb1898723362c9d0e8c53faf0c240e039b79bf4e3994d093b75c8", "revision": "sql-lab-0001", "row_counts": {"customers": 13, "employees": 8, "order_items": 241, "orders": 130, "payments": 128, "products": 26, "refunds": 2, "tenants": 2}, "seed_sha256": "9b7f339f19f3cf754383d2b1021ab54d6945096f47d13a071bbeeb23da37580a", "snapshot": "shop_v1"}, {"clock_utc": "2026-10-15T12:00:00+00:00", "migration_sha256": "a91bfe55fd7cb1898723362c9d0e8c53faf0c240e039b79bf4e3994d093b75c8", "revision": "sql-lab-0001", "row_counts": {"customers": 13, "employees": 8, "order_items": 239, "orders": 129, "payments": 127, "products": 26, "refunds": 2, "tenants": 2}, "seed_sha256": "c38c14042bfde85a3d1a826703caa33a428501b33844ba915c23b93a4c41d30f", "snapshot": "shop_v2"}, {"clock_utc": "2026-10-15T12:00:00+00:00", "migration_sha256": "a91bfe55fd7cb1898723362c9d0e8c53faf0c240e039b79bf4e3994d093b75c8", "revision": "sql-lab-0001", "row_counts": {"customers": 13, "employees": 8, "order_items": 239, "orders": 130, "payments": 128, "products": 26, "refunds": 2, "tenants": 2}, "seed_sha256": "47ca13a65d888ef604edfff88fc0b6ec318710d96ca73f4301e175901f02dc88", "snapshot": "shop_v3"}]
+test_cross_tenant_join_and_composite_fk (test_sql_lab_fixtures.SQLFixtureTests.test_cross_tenant_join_and_composite_fk) ... ok
+test_eight_tables_and_three_distinct_snapshots (test_sql_lab_fixtures.SQLFixtureTests.test_eight_tables_and_three_distinct_snapshots) ... ok
+test_fanout_and_duplicate_bag (test_sql_lab_fixtures.SQLFixtureTests.test_fanout_and_duplicate_bag) ... ok
+test_idempotent_provision_and_search_path (test_sql_lab_fixtures.SQLFixtureTests.test_idempotent_provision_and_search_path) ... ok
+test_local_timezone_changes_day (test_sql_lab_fixtures.SQLFixtureTests.test_local_timezone_changes_day) ... ok
+test_payment_and_refund_lineage (test_sql_lab_fixtures.SQLFixtureTests.test_payment_and_refund_lineage) ... ok
+test_price_boundaries_nulls_and_ties (test_sql_lab_fixtures.SQLFixtureTests.test_price_boundaries_nulls_and_ties) ... ok
+test_snapshot_tamper_detected_and_rollback_restores (test_sql_lab_fixtures.SQLFixtureTests.test_snapshot_tamper_detected_and_rollback_restores) ... ok
+test_threshold_changes_across_snapshots (test_sql_lab_fixtures.SQLFixtureTests.test_threshold_changes_across_snapshots) ... ok
+test_unknown_snapshot_rejected (test_sql_lab_fixtures.SQLFixtureTests.test_unknown_snapshot_rejected) ... ok
+test_unregistered_schema_never_overwritten (test_sql_lab_fixtures.SQLFixtureTests.test_unregistered_schema_never_overwritten) ... ok
+test_utc_quarter_boundaries (test_sql_lab_fixtures.SQLFixtureTests.test_utc_quarter_boundaries) ... ok
+test_wrong_join_key_nonempty_wrong_result (test_sql_lab_fixtures.SQLFixtureTests.test_wrong_join_key_nonempty_wrong_result) ... ok
+test_zero_order_customer_and_status (test_sql_lab_fixtures.SQLFixtureTests.test_zero_order_customer_and_status) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.563s
+
+OK

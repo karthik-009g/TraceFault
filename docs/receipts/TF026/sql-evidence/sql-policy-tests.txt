@@ -1,0 +1,16 @@
+test_allowed_controls (test_sql_policy.PolicyTests.test_allowed_controls) ... policy_approved_reads_executed=13
+ok
+test_complexity_and_input_bounds (test_sql_policy.PolicyTests.test_complexity_and_input_bounds) ... ok
+test_denied_controls_never_return_sql (test_sql_policy.PolicyTests.test_denied_controls_never_return_sql) ... 'CALL some_proc()' contains unsupported syntax. Falling back to parsing as a 'Command'.
+'DO $$ BEGIN NULL; END $$' contains unsupported syntax. Falling back to parsing as a 'Command'.
+policy_denied_controls=43
+ok
+test_narrow_relation_allowlist (test_sql_policy.PolicyTests.test_narrow_relation_allowlist) ... ok
+test_policy_identity_and_no_database_change (test_sql_policy.PolicyTests.test_policy_identity_and_no_database_change) ... policy_parser_version=28.9.0
+ok
+test_relation_binding_and_cte_scope (test_sql_policy.PolicyTests.test_relation_binding_and_cte_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.214s
+
+OK

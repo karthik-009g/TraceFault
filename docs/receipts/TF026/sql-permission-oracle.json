@@ -1,0 +1,63 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF026",
+  "criterion": "Nonowner read-only role, statement/lock/row limits, canaries, tenant and before/after independent state tests.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "78efb5ddf22b4de7ee21219bd6243af2faa7eb54",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48588618103,
+    "job_id": 149301965869,
+    "workflow_conclusion": "success",
+    "command": "\"$SQL_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sql_oracle.py -v",
+    "exit_code": 0,
+    "observations": [
+      "The exact tested commit ran against the workflow's digest-pinned PostgreSQL 16 service. The tenant-specific nonowner roles were restricted by real PostgreSQL privileges, role membership checks and forced row-level security.",
+      "Sixteen independent SQL oracle integration tests and 43 preceding SQL-lab regression tests passed. The workflow's frozen-ledger validator also passed before this receipt was added and reported the prior 25 verified checkpoints and 83/342 effort points.",
+      "Nine result-equivalent outcomes passed across three synthetic snapshots. Inverse and inclusive-boundary controls produced six mismatches. A missing tenant predicate remained safe under authenticated-tenant RLS across the snapshots; no universal SQL-equivalence claim is made.",
+      "A tenant-1 reader saw only tenant-1 rows, ignored a caller-settable tenant GUC, and could not read tenant-2 rows, role-map metadata or protected canaries. Role switching was denied with SQLSTATE 42501; unauthorized updates were rejected in a read-only transaction with SQLSTATE 25006, and UPDATE privilege was absent.",
+      "The live PostgreSQL drift control disabled RLS on one fixture table, confirmed that the real reader then saw both tenants, and verified that the oracle returned NOT_EVALUATED with RLS_ENFORCEMENT_MISMATCH and no candidate rows before assessing that snapshot. RLS was restored in finally and fixture hashes were reverified.",
+      "Statement timeout, lock timeout and bounded-row controls failed closed. Healthy queries carried matching independent before/after protected-state digests; tampered fixture state could not pass and was restored.",
+      "The downloaded evidence ZIP was independently SHA-256 hashed and matched GitHub's reported digest. Its SQL-oracle test log and frozen-ledger progress outputs were extracted and independently hashed. A separate cross-review found no remaining blocker after the RLS drift fix."
+    ],
+    "tests_passed": 16,
+    "tests_failed": 0,
+    "prior_sql_tests_passed": 43,
+    "equivalent_snapshot_passes": 9,
+    "inverse_boundary_snapshot_mismatches": 6,
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF026/sql-evidence/sql-oracle-tests.txt",
+        "sha256": "803be8e313e4bb1f36aedbb2b871cef8fe642f9b316dc53ca9d4299b2c86d1b2"
+      },
+      {
+        "path": "docs/receipts/TF026/sql-evidence/progress.json",
+        "sha256": "e09900b93ae9b62cfb5733a0fe1937ee07739556902f579774cf3b30b81a8979"
+      },
+      {
+        "path": "docs/receipts/TF026/sql-evidence/progress.txt",
+        "sha256": "4fd5bbd301e643828a840911af36be90a57e177e5e947a7b5cf66fb0c62cbdae"
+      },
+      {
+        "path": "docs/receipts/TF026/tracefault-g2-sql-evidence.zip",
+        "sha256": "27dcd31b500974484aaf4a1c8a1b4135c41260020226bbb940e78e1479a1ca82"
+      }
+    ],
+    "artifact": {
+      "id": 16426507367,
+      "name": "tracefault-g2-sql-evidence",
+      "size_bytes": 7489,
+      "github_reported_zip_digest": "sha256:27dcd31b500974484aaf4a1c8a1b4135c41260020226bbb940e78e1479a1ca82",
+      "verification_scope": "Exact successful run/job and tested SHA checked; downloaded ZIP bytes independently hashed against GitHub metadata; SQL-oracle log and pre-receipt progress outputs extracted and independently hashed.",
+      "independently_verified_zip_sha256": "27dcd31b500974484aaf4a1c8a1b4135c41260020226bbb940e78e1479a1ca82"
+    }
+  },
+  "limitations": [
+    "Verification used only the disposable synthetic snapshots on the pinned PostgreSQL 16 CI service. The local Docker daemon was unavailable; no production database, deployment or external AskData integration was used or claimed.",
+    "The RLS configuration-drift test directly disables RLS on one relation; separate live mutations for FORCE, missing, extra, or widened policy variants were not individually executed, although the guard checks those catalog properties and rejects mismatches.",
+    "The reader cannot alter the owner-installed SECURITY DEFINER tenant-mapping function. Its body is trusted owner-managed configuration rather than independently fingerprinted code; authenticated role binding and caller-controlled GUC spoofing were tested.",
+    "Agreement on synthetic snapshots is not universal SQL equivalence. Human semantic adjudication and the later SQL mutation campaign remain open checkpoints."
+  ]
+}
