@@ -11,6 +11,7 @@ from datetime import datetime,timezone
 from decimal import Decimal
 from hashlib import sha256
 import json
+import re
 from uuid import uuid4
 import psycopg
 import sqlglot
@@ -19,9 +20,9 @@ from sqlalchemy.exc import DBAPIError
 from tracefault.sql_lab import labels,legacy_review
 from tracefault.sql_lab.registry import state_signature
 from tracefault.sql_lab.seeds import CLOCK,SNAPSHOTS
-from tracefault.sql_lab.schema import MIGRATION_SHA256,REVISION
+from tracefault.sql_lab.schema import MIGRATION_SHA256,REVISION,TABLES
 from tracefault.sql_lab.policy import validate
-from tracefault.sql_lab.permissions import ROLE_PREFIX,role_for_tenant
+from tracefault.sql_lab.permissions import POLICY_NAME,RESTRICTIVE_POLICY_NAME,ROLE_PREFIX,role_for_tenant
 
 VERSION="sql-result-oracle-v2"
 READER=role_for_tenant(1)
@@ -64,6 +65,53 @@ class Report:
 
 class ShapeError(ValueError): pass
 class ReaderError(ValueError): pass
+
+def _policy_expression(value):
+    if not isinstance(value,str): return None
+    expression=re.sub(r"\s+","",value.casefold()).replace('"',"")
+    while expression.startswith("(") and expression.endswith(")"):
+        depth=0
+        wraps=True
+        for index,char in enumerate(expression):
+            if char=="(": depth+=1
+            elif char==")":
+                depth-=1
+                if depth==0 and index<len(expression)-1:
+                    wraps=False
+                    break
+        if not wraps or depth!=0: break
+        expression=expression[1:-1]
+    return expression
+
+def verify_snapshot_rls(conn,snapshot):
+    """Fail closed unless every fixture table retains the exact tenant boundary."""
+    relations=conn.execute(text("""select c.relname,c.relrowsecurity,c.relforcerowsecurity
+        from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace
+        where n.nspname=:snapshot and c.relkind='r'"""),{"snapshot":snapshot}).mappings().all()
+    if ({row["relname"] for row in relations}!=set(TABLES) or
+        any(not row["relrowsecurity"] or not row["relforcerowsecurity"] for row in relations)):
+        raise ReaderError("RLS_ENFORCEMENT_MISMATCH")
+
+    policies=conn.execute(text("""select tablename,policyname,permissive,roles,cmd,qual,with_check
+        from pg_catalog.pg_policies where schemaname=:snapshot"""),{"snapshot":snapshot}).mappings().all()
+    expected={(table,name):(table,mode) for table in TABLES for name,mode in
+        ((POLICY_NAME,"PERMISSIVE"),(RESTRICTIVE_POLICY_NAME,"RESTRICTIVE"))}
+    if len(policies)!=len(expected): raise ReaderError("RLS_POLICY_MISMATCH")
+    seen=set()
+    for policy in policies:
+        table=policy["tablename"]
+        name=policy["policyname"]
+        key=(table,name)
+        if key not in expected or key in seen: raise ReaderError("RLS_POLICY_MISMATCH")
+        seen.add(key)
+        mode=expected[key][1]
+        tenant_column="id" if table=="tenants" else "tenant_id"
+        tenant_expr=f"{tenant_column}=tf_sql_lab_meta.authenticated_tenant_id()"
+        if (policy["permissive"]!=mode or tuple(policy["roles"])!=("public",) or policy["cmd"]!="ALL" or
+            _policy_expression(policy["qual"])!=tenant_expr or
+            _policy_expression(policy["with_check"])!=tenant_expr):
+            raise ReaderError("RLS_POLICY_MISMATCH")
+    if seen!=set(expected): raise ReaderError("RLS_POLICY_MISMATCH")
 
 def type_ok(oid,column):
     if column.kind=="INTEGER": return oid in INT_OIDS
@@ -148,6 +196,7 @@ def guard(conn,snapshot,tenant_id):
         raise ReaderError("TENANT_BINDING_MISMATCH")
     if conn.scalar(text("select current_setting('transaction_read_only')"))!="on":
         raise ReaderError("READ_ONLY_TRANSACTION_REQUIRED")
+    verify_snapshot_rls(conn,snapshot)
 
 class SQLOracle:
     def __init__(self,engine,*,observer_engine=None,tenant_id=1,max_rows=1000,statement_timeout_ms=3000,lock_timeout_ms=1000):

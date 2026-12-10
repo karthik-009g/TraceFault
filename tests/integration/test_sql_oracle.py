@@ -141,6 +141,27 @@ class OracleTests(unittest.TestCase):
         with self.owner.begin() as c:
             self.assertEqual({s:verify(c,s) for s in SNAPSHOTS},self.proofs)
 
+    def test_rls_configuration_drift_fails_closed_before_candidate_sql(self):
+        with self.owner.begin() as c:
+            c.execute(text('ALTER TABLE "shop_v1"."products" DISABLE ROW LEVEL SECURITY'))
+        try:
+            # Prove the real reader would see the other tenant if the database boundary drifted.
+            with self.reader.begin() as c:
+                c.execute(text("set transaction read only"))
+                visible={row.tenant_id for row in c.execute(text('SELECT tenant_id FROM "shop_v1"."products"')).all()}
+                self.assertEqual(visible,{1,2})
+            r=self.oracle.assess(GT,GOOD)
+            self.assertEqual(r.verdict,"NOT_EVALUATED",r)
+            self.assertEqual(r.status,"INCOMPLETE",r)
+            self.assertEqual(r.results[0].reason,"RLS_ENFORCEMENT_MISMATCH",r)
+            self.assertIsNone(r.results[0].observed_rows)
+            self.assertEqual([x.verdict for x in r.results[1:]], ["PASS","PASS"])
+        finally:
+            with self.owner.begin() as c:
+                c.execute(text('ALTER TABLE "shop_v1"."products" ENABLE ROW LEVEL SECURITY'))
+        with self.owner.begin() as c:
+            self.assertEqual({s:verify(c,s) for s in SNAPSHOTS},self.proofs)
+
     def test_statement_timeout_fails_closed_on_real_postgres(self):
         heavy="SELECT count(*) FROM products a CROSS JOIN products b CROSS JOIN products c CROSS JOIN products d CROSS JOIN products e CROSS JOIN products f CROSS JOIN products g CROSS JOIN products h"
         oracle=SQLOracle(self.reader,observer_engine=self.owner,tenant_id=1,statement_timeout_ms=50)
