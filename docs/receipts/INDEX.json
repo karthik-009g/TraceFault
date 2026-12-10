@@ -209,7 +209,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful tested SHA; 17 adapter and 122 previous integration tests; actual loopback HTTP and PostgreSQL budget/lease evidence; cross-review and artifact metadata inspected."
+    },
+    {
+      "path": "docs/receipts/TF018/environment-compose.json",
+      "blob": "c7282c585d20b1ca3a7fc0ec8a62f54fda20c69d",
+      "tasks": [
+        "TF018"
+      ],
+      "sha": "ac4d6ddf1ec4239dbe0b934a2e94825229dad5a5",
+      "run": 48369477469,
+      "job": 148537440098,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful Compose run and job; independently downloaded and SHA-256 verified artifact, 37 distributions, actual worker/API/CAS startup, Redis outage negative control and byte-identical persistent restart. Corrected bootstrap and core run reviewed."
     }
   ],
-  "note": "TF017 SUT adapter evidence reviewed; frozen ledger derives progress."
+  "note": "TF018 environment and Compose evidence reviewed; frozen ledger derives progress."
 }

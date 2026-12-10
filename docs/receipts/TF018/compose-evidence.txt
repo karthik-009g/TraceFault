@@ -1,0 +1,19 @@
+=== images.txt ===
+tracefault-foundation:local
+tracefault-foundation:local
+postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+tracefault-foundation:local
+=== lock.txt ===
+locked_distributions_verified=37
+=== doctor.txt ===
+{"checks": {"artifacts": true, "postgresql": true, "redis": true, "synthetic_seed": true}, "profile": "synthetic", "ready": true}
+{"checks": {"artifacts": true, "postgresql": true, "redis": true, "synthetic_seed": true, "worker": true}, "profile": "synthetic", "ready": true}
+=== smoke.txt ===
+synthetic_startup_result={"actual_index_sha256": "063ab519b6b818de77f786c1c6cfa882e2dc4e038daee7484c36a93048123d71", "attempts": 1, "cases": 1, "job_status": "DONE", "mode": "FIXTURE", "provenance": "SYNTHETIC_FIXTURE", "run_status": "COMPLETED", "verdict": "PASS", "verified_artifacts": 1}
+actual_authenticated_api_verified=true
+=== redis-down.txt ===
+{"checks": {"artifacts": true, "postgresql": true, "redis": false, "synthetic_seed": true}, "profile": "synthetic", "ready": false}
+=== restart.txt ===
+synthetic_startup_result={"actual_index_sha256": "063ab519b6b818de77f786c1c6cfa882e2dc4e038daee7484c36a93048123d71", "attempts": 1, "cases": 1, "job_status": "DONE", "mode": "FIXTURE", "provenance": "SYNTHETIC_FIXTURE", "run_status": "COMPLETED", "verdict": "PASS", "verified_artifacts": 1}
+actual_authenticated_api_verified=true

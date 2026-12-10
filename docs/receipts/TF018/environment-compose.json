@@ -1,0 +1,48 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF018",
+  "criterion": "Pinned lockfiles/images, bootstrap and environment doctor; stack starts with synthetic defaults.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "ac4d6ddf1ec4239dbe0b934a2e94825229dad5a5",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48369477469,
+    "job_id": 148537440098,
+    "workflow_conclusion": "success",
+    "command": "python scripts/bootstrap_env.py --port 18000; docker compose up --build -d --wait --wait-timeout 120; docker compose exec -T api python - /app/requirements.lock < scripts/verify_runtime_lock.py; docker compose exec -T api python -m tracefault.runtime doctor; docker compose exec -T worker python -m tracefault.runtime doctor --worker; docker compose exec -T api python - < scripts/verify_compose_smoke.py; Redis-stop negative control; persistent down/up and smoke result byte comparison",
+    "exit_code": 0,
+    "observations": [
+      "Real Docker Compose build and startup with synthetic-only configuration; all workflow steps succeeded.",
+      "37 exact installed distributions matched version lock (excluding application package). Python, PostgreSQL, Redis and integration sandbox images digest-pinned.",
+      "API and worker doctor passed PostgreSQL revision/seed, Redis, artifact probe and worker heartbeat checks; Redis-stop control returned not ready.",
+      "One synthetic FIXTURE case completed with actual worker, job DONE, one attempt, one verified artifact and exact-output PASS. API denied anonymous access and accepted signed demo identity. Restart smoke files byte-identical, including evidence index digest.",
+      "Downloaded ZIP (8294 bytes) independently SHA-256 verified against GitHub metadata; selected files extracted verbatim into evidence text. Initial Compose run 48369164102 failed seed helper keyword collision; corrected in ac4d6dd without weakening checks. Core 48369477223 succeeded at corrected SHA; 202 regression tests passed across earlier candidate workflows before helper-only correction."
+    ],
+    "locked_distributions": 37,
+    "synthetic_cases": 1,
+    "verified_artifacts": 1,
+    "persistent_restart_verified": true,
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF018/compose-evidence.txt",
+        "sha256": "2967687a6330290f05b2cfde935c3b18464903c1796429ff4bb39358cdf3c2ba"
+      }
+    ],
+    "artifact": {
+      "id": 16316816734,
+      "name": "tracefault-g1-compose-evidence",
+      "size_bytes": 8294,
+      "github_reported_zip_digest": "sha256:700bc255b141617227384e791ed5e0d89fd78da231d39ba2280afbb5f418d323",
+      "verification_scope": "Exact successful SHA/job logs, downloaded ZIP bytes independently hashed, six files extracted and inspected; restart and initial smoke outputs byte-identical.",
+      "independently_verified_zip_sha256": "700bc255b141617227384e791ed5e0d89fd78da231d39ba2280afbb5f418d323"
+    }
+  },
+  "limitations": [
+    "Linux CPython 3.11 version lock, not wheel hash lock or universal multi-platform lock; application built locally rather than signed release image.",
+    "Development-only synthetic worker executes one bootstrap case; no general orchestration, full domain lab, real provider or production deployment claim.",
+    "Database owner shared, Redis private unauthenticated network, local filesystem CAS, no production hardening. Pre-execution manifest index placeholder is disclosed; actual index verified after persistence.",
+    "TF019 execution failure campaign and subsequent delivery gates remain open."
+  ]
+}

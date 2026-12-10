@@ -47,3 +47,7 @@ OpenTelemetry case capture, fail-closed telemetry allowlist, missing-evidence co
 ## TF017 — Application-independent SUT adapters
 
 Explicit fixture/replay/live adapter lifecycle, typed failures, optional injection/restore, scoped recorded artifact reads, fenced HTTP and committed usage reservation implemented. Final candidate aedffac0cc6713dc645d6392cc3f1da0191d13ee passed 17 adapter tests and 122 preceding integrations in run 48266218646. Initial 14 tests passed; cross-review added non-provider duplicate prevention, exact request binding and response-size control. Receipt indexed. Actual external provider/domain adapters, timeout/disconnect failure campaign and deployment remain open. TF018 environment doctor/Compose next.
+
+## TF018 — Environment and Compose
+
+Digest-pinned images and 37 locked distributions verified. Actual clean Compose run 48369477469 at ac4d6ddf1ec4239dbe0b934a2e94825229dad5a5 passed synthetic bootstrap, API/worker health, artifact integrity, signed API access, Redis outage negative control and persistent restart. Downloaded artifact independently hashed and inspected. Initial helper collision fixed. Receipt indexed; production deployment not claimed. TF019 execution integrity next.
