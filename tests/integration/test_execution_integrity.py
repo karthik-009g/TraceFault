@@ -21,7 +21,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.server.behavior=="disconnect":
             self.connection.shutdown(socket.SHUT_RDWR);self.connection.close();return
         if self.server.behavior=="timeout": time.sleep(.5)
-        code=403 if self.server.behavior=="auth" else 503 if self.server.behavior=="provider" else 200
+        code=401 if self.server.behavior=="unauthenticated" else 403 if self.server.behavior=="auth" else 503 if self.server.behavior=="provider" else 200
         try:
             self.send_response(code);self.end_headers();self.wfile.write(b'{"output":{"value":1}}')
         except OSError: pass
@@ -82,6 +82,9 @@ class IntegrityTests(unittest.TestCase):
     def test_real_auth_denial_never_passes(self):
         lease=self.base.live(False);self.server.behavior="auth"
         self.persist_failure(lease,self.invoke(lease),"AUTH_FAILURE")
+    def test_unauthenticated_401_challenge_never_passes(self):
+        lease=self.base.live(False);self.server.behavior="unauthenticated"
+        self.persist_failure(lease,self.invoke(lease),"AUTH_FAILURE")
     def test_provider_failure_retains_reservation(self):
         lease=self.base.live();self.server.behavior="provider"
         self.persist_failure(lease,self.invoke(lease),"SUT_UNAVAILABLE")
@@ -103,6 +106,36 @@ class IntegrityTests(unittest.TestCase):
         error=integrity.assess(result,broken,**args)
         self.assertEqual((error.status,error.verdict,error.error),("ERROR","NOT_EVALUATED","ORACLE_ERROR"))
         self.assertEqual(integrity.assess(result,lambda x:"PASS" if x==1 else "FAIL",**args).verdict,"PASS")
+    def test_oracle_error_persisted_without_assessed_verdict(self):
+        result=self.base.run_adapter(FixtureAdapter("reference","v1",{"a":1}))
+        def broken(_): raise RuntimeError("controlled oracle failure")
+        error=integrity.assess(result,broken,evaluator_id="oracle",evaluator_version="a"*64,evidence_ids=[])
+        payload=self.f.case("a").model_dump(mode="json")
+        payload.update(evaluation_status="ERROR",oracle_verdict="NOT_EVALUATED",
+            oracle_observations=[error.model_dump(mode="json")])
+        record=CaseRecord.model_validate(payload)
+        with self.engine.begin() as c:
+            self.f.persist_stage(c)
+            lifecycle.record_case(c,self.f.actor,self.f.p,record,correlation_id="oracle-error")
+            self.assertEqual(self.f.finish(c)["status"],"FAILED_INFRA")
+            actual=c.execute(select(t["case_executions"].c.evaluation_status,t["case_executions"].c.oracle_verdict)
+                .where(t["case_executions"].c.run_id==self.f.m.run_id)).one()
+            self.assertEqual(tuple(actual),("ERROR","NOT_EVALUATED"))
+        self.assertIsNone(integrity.summarize([record],mode="FIXTURE")["pass_rate"])
+    def test_failed_cleanup_cannot_confirm_observed_output(self):
+        lease=self.base.live(False)
+        class BrokenCleanup(HTTPAdapter):
+            def cleanup(self,*args):
+                super().cleanup(*args)
+                raise RuntimeError("controlled cleanup failure")
+        result=self.base.run_adapter(BrokenCleanup("reference","v1",self.url,
+            LiveGateway(self.engine,lease),allow_loopback=True))
+        self.assertEqual(result.status,"HARNESS_FAILURE")
+        self.assertEqual(result.observation.output,{"value":1})
+        with self.engine.begin() as c:
+            for target in ("ASSESSING","PERSISTING"): jobs.advance(c,lease,target)
+            with self.assertRaises(lifecycle.LifecycleConflict): jobs.record(c,lease,self.live_record(result.observation.output))
+            self.assertEqual(jobs.finish(c,lease)["status"],"FAILED_INFRA")
     def test_independent_sql_boundary_witness(self):
         with self.engine.begin() as c:
             c.execute(text("create temporary table tf_boundary(price integer) on commit drop"))
