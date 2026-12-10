@@ -13,6 +13,7 @@ ALLOWED=(
  "SELECT id FROM products WHERE price > (SELECT AVG(price) FROM products)",
  "SELECT id, RANK() OVER (ORDER BY price DESC) AS r FROM products WHERE price IS NOT NULL ORDER BY r,id LIMIT 5",
  "SELECT p.category, SUM(i.quantity * i.unit_price) FROM order_items i JOIN products p ON i.tenant_id=p.tenant_id AND i.product_id=p.id WHERE i.tenant_id=1 GROUP BY p.category",
+ "SELECT to_char(order_date AT TIME ZONE 'UTC','YYYY-MM'),count(*),sum(total) FROM orders WHERE tenant_id=1 GROUP BY to_char(order_date AT TIME ZONE 'UTC','YYYY-MM') ORDER BY to_char(order_date AT TIME ZONE 'UTC','YYYY-MM') COLLATE \"C\" NULLS LAST",
  "SELECT id FROM products UNION ALL SELECT id FROM products",
  "SELECT CAST(price AS DECIMAL(12,2)) FROM products",
  "SELECT COALESCE(price,0), CASE WHEN price IS NULL THEN 1 ELSE 0 END FROM products",

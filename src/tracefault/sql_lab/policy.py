@@ -27,10 +27,10 @@ Add Sub Mul Div Mod Neg Case If Count Sum Avg Min Max Coalesce Nullif
 Rank DenseRank RowNumber Lag Lead Window WindowSpec Filter
 Cast DataType DataTypeParam AtTimeZone Extract ToChar TimeToStr
 Union Intersect Except Collate""".split())
-# SQLGlot 28.9 models these explicitly allowed arithmetic nodes as Func subclasses.
+# SQLGlot 28.9 routes these explicit grammar nodes through its Func base class.
 FUNCTIONS=frozenset("""Count Sum Avg Min Max Coalesce Nullif Rank DenseRank RowNumber
 Lag Lead If Case And Or Not Exists Cast Extract ToChar TimeToStr
-Add Sub Mul Div Mod Neg""".split())
+AtTimeZone Collate Add Sub Mul Div Mod Neg""".split())
 TYPES=frozenset({"INT","BIGINT","SMALLINT","DECIMAL","TEXT","VARCHAR","DATE","TIMESTAMP","TIMESTAMPTZ","BOOLEAN"})
 IDENT=re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,62}$")
 SELECT_ARGS=frozenset({"expressions","from_","where","joins","group","having","order","limit","offset","distinct","with_"})
