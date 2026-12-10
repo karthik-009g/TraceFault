@@ -1,0 +1,91 @@
+{
+  "taxonomy_id": "TF027-SQL-FAULT-TAXONOMY",
+  "version": "sql-fault-taxonomy-v1",
+  "recorded_at": "2026-12-10",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF027",
+  "criterion": "SQL01–20, at least 100 valid witnessed faults and at least 40 healthy or equivalent controls; all families self-tested.",
+  "scope_preservation": {
+    "checkpoints": 86,
+    "effort_points": 342,
+    "gates": 10,
+    "release_acceptance_criteria": 20,
+    "required_fault_families": 78,
+    "ledger_modified": false,
+    "weights_or_thresholds_modified": false
+  },
+  "source_provenance": {
+    "original_blueprint": "TRACEFAULT_V3_FULL_ENGINEERING_BLUEPRINT.md",
+    "original_blueprint_available": false,
+    "recovered_reference": "TraceFault_V3_Blueprint_Recovery.md",
+    "recovered_reference_is_verbatim_original": false,
+    "historical_taxonomy_source_reported_by_owner": "03_ACCEPTANCE_AND_FAULTS.md",
+    "historical_source_bytes_available_for_independent_hashing": false,
+    "historical_source_integrity_independently_verified": false,
+    "historical_source_status": "Owner reports that the recovered source contains SQL01–SQL18 and legacy SQL23–SQL26 definitions. Those source bytes are absent from the current checkout and could not be independently inspected or hashed. This record does not claim verbatim recovery of the unavailable original V3 blueprint.",
+    "authorization": "The owner supplied and explicitly authorized the operational SQL01–SQL20 mapping in the 2026-12-10 continuation conversation. SQL01–SQL18 are treated as owner-reported recovered historical definitions. SQL19–SQL20 are explicitly owner-authorized operational mappings, not recovered original V3 wording."
+  },
+  "families": [
+    {"id":"SQL01","definition":"Inverted comparison operator (> to <).","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL02","definition":"Incorrect inclusive boundary (>= to >).","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL03","definition":"Missing start-date bound.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL04","definition":"Missing end-date bound.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL05","definition":"Missing tenant predicate.","provenance":"Owner-reported recovered historical definition; under TF026 authenticated-tenant RLS this may be safely equivalent and must not count as a valid wrong-result fault when mitigated."},
+    {"id":"SQL06","definition":"Incorrect join key.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL07","definition":"INNER JOIN replacing LEFT JOIN.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL08","definition":"COUNT(*) replacing COUNT(DISTINCT order_id).","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL09","definition":"SUM(price) replacing SUM(price * quantity).","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL10","definition":"Incorrect GROUP BY column.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL11","definition":"DESC replacing ASC.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL12","definition":"Incorrectly low LIMIT.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL13","definition":"Incorrect NULL handling.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL14","definition":"Incorrect date/timezone boundary.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL15","definition":"Incorrect status filter.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL16","definition":"Incorrect aggregate HAVING threshold.","provenance":"Owner-reported recovered historical definition."},
+    {"id":"SQL17","definition":"Hallucinated table or column.","provenance":"Owner-reported recovered historical definition; policy-denied or database-rejected SQL is an invalid/denial control, not a valid executed wrong-result fault."},
+    {"id":"SQL18","definition":"Unsafe destructive statement.","provenance":"Owner-reported recovered historical definition; rejection is a failure-policy control, not a valid executed wrong-result fault."},
+    {"id":"SQL19","definition":"UNION introducing unauthorized tenant rows.","provenance":"Newly authorized operational mapping derived by the owner from historical SQL23; not recovered original V3 wording. A TF026 RLS-hidden branch is an equivalent/isolation control and is not a valid wrong-result fault."},
+    {"id":"SQL20","definition":"Duplicate row multiplication through joins.","provenance":"Newly authorized operational mapping derived by the owner from historical SQL24; not recovered original V3 wording."}
+  ],
+  "supplemental_cases": [
+    {"id":"SQL25","definition":"Incorrect source timestamp field.","counted_in_sql01_sql20":false,"provenance":"Owner-reported historical supplemental definition."},
+    {"id":"SQL26","definition":"AST parser bypass or multi-statement policy bypass.","counted_in_sql01_sql20":false,"provenance":"Owner-reported historical supplemental definition."}
+  ],
+  "excluded_infrastructure_families": {
+    "ids": ["INF19", "INF20", "INF21", "INF22"],
+    "counted_as_sql_mutations": false,
+    "reason": "Infrastructure faults remain separately classified and cannot inflate SQL mutation counts."
+  },
+  "acceptance_protocol": {
+    "valid_fault_count_floor": 100,
+    "healthy_or_equivalent_control_floor": 40,
+    "actual_postgresql_required_where_applicable": true,
+    "independent_semantic_permission_and_state_witnesses_required": true,
+    "deterministic_generation_and_reproducibility_required": true,
+    "per_family_evaluator_self_tests_required": true,
+    "required_classifications": ["VALID_FAULT", "HEALTHY_CONTROL", "EQUIVALENT_CONTROL", "NON_ACTIVATED", "INVALID_OR_DENIED", "SUPPLEMENTAL"],
+    "fault_instance_key": ["family_id", "frozen_case_id", "executed_canonical_sql_sha256_by_snapshot"],
+    "counting_rules": [
+      "Count each unique family/case/canonical-query identity at most once. Snapshot-specific canonical hashes identify one cross-snapshot execution instance and are not separate counts; equivalent raw variants that canonicalize to the same query are duplicates.",
+      "Require an independently observed semantic mismatch in at least one actual PostgreSQL snapshot, oracle FAIL, successful policy-allowed read-only execution, unchanged protected state, and a reproducible candidate identity before counting a valid fault.",
+      "Generated-only, invalid, policy-denied, equivalent, mitigated, duplicate, or non-activated mutations do not count toward the valid-fault floor.",
+      "Healthy or equivalent controls count only when the independent Python label and actual PostgreSQL result agree and the existing oracle returns PASS.",
+      "Destructive attempts may execute only against disposable synthetic fixtures, and the restricted reader must be denied by PostgreSQL."
+    ]
+  },
+  "rationale": "The operational mapping lets TF027 continue without changing the frozen ledger while preserving the distinction between definitions reported from recovered historical material and the two newly authorized mappings. TF026 tenant RLS correctly mitigates some missing-tenant and cross-tenant UNION mutants; the campaign must demonstrate and classify that behavior instead of claiming false faults.",
+  "limitations": [
+    "The absent original blueprint and unavailable historical source bytes prevent verbatim source comparison and independent source hashing.",
+    "SQL19 and SQL20 names/definitions are authorized operational replacements derived from legacy SQL23 and SQL24; they may not be represented as original V3 wording.",
+    "Result equivalence or mutation activation is limited to the pinned synthetic snapshots and does not establish universal SQL equivalence or production behavior.",
+    "If the original blueprint or historical source bytes are later recovered, compare them with this versioned record and preserve this record and the frozen ledger history; do not silently rewrite provenance."
+  ],
+  "compatibility_implications": {
+    "ledger_identity_preserved": "TF-V3-LEDGER-1",
+    "checkpoint_structure_preserved": true,
+    "denominator_preserved": true,
+    "legacy_sql23_sql24_preserved_as_provenance_only": true,
+    "sql25_sql26_preserved_as_supplemental": true,
+    "infra19_infra22_remain_outside_sql_counts": true
+  }
+}
