@@ -51,3 +51,7 @@ Explicit fixture/replay/live adapter lifecycle, typed failures, optional injecti
 ## TF018 — Environment and Compose
 
 Digest-pinned images and 37 locked distributions verified. Actual clean Compose run 48369477469 at ac4d6ddf1ec4239dbe0b934a2e94825229dad5a5 passed synthetic bootstrap, API/worker health, artifact integrity, signed API access, Redis outage negative control and persistent restart. Downloaded artifact independently hashed and inspected. Initial helper collision fixed. Receipt indexed; production deployment not claimed. TF019 execution integrity next.
+
+## TF019 — Execution integrity
+
+Real connection refusal, timeout, disconnect, 401/403, controlled 503 and killed child worker/lease recovery; durable LIVE observation confirmation, false result and cleanup rejection, persisted oracle error, empty denominator and SQL predicate witness. Final run 48560966153 at 5bc3c248a94388a004eb25f2810084020a637bec passed 15 integrity and 139 previous integration tests. Both candidate artifacts independently downloaded and SHA-256 verified; Compose passed at production SHA. Receipt indexed against frozen TF019 criterion; original V3 source not accessible this session, full harness family benchmark remains TF076. G1 ledger acceptance subject to validator; TF020 synthetic SQL reference schema next. No release claim.

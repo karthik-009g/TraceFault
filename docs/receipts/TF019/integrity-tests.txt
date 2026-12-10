@@ -1,0 +1,21 @@
+test_actual_disconnect_never_passes (test_execution_integrity.IntegrityTests.test_actual_disconnect_never_passes) ... ok
+test_actual_worker_process_death_recovers_without_live_retry (test_execution_integrity.IntegrityTests.test_actual_worker_process_death_recovers_without_live_retry) ... actual_worker_process_kill_verified=true
+ok
+test_connection_refused_never_passes (test_execution_integrity.IntegrityTests.test_connection_refused_never_passes) ... ok
+test_empty_denominator_is_not_green (test_execution_integrity.IntegrityTests.test_empty_denominator_is_not_green) ... ok
+test_fabricated_live_output_rejected (test_execution_integrity.IntegrityTests.test_fabricated_live_output_rejected) ... ok
+test_failed_cleanup_cannot_confirm_observed_output (test_execution_integrity.IntegrityTests.test_failed_cleanup_cannot_confirm_observed_output) ... ok
+test_fixture_and_legacy_not_live_metrics (test_execution_integrity.IntegrityTests.test_fixture_and_legacy_not_live_metrics) ... ok
+test_independent_sql_boundary_witness (test_execution_integrity.IntegrityTests.test_independent_sql_boundary_witness) ... ok
+test_oracle_error_persisted_without_assessed_verdict (test_execution_integrity.IntegrityTests.test_oracle_error_persisted_without_assessed_verdict) ... ok
+test_oracle_exception_and_healthy_control (test_execution_integrity.IntegrityTests.test_oracle_exception_and_healthy_control) ... ok
+test_provider_failure_retains_reservation (test_execution_integrity.IntegrityTests.test_provider_failure_retains_reservation) ... ok
+test_real_auth_denial_never_passes (test_execution_integrity.IntegrityTests.test_real_auth_denial_never_passes) ... ok
+test_real_observation_receipt_and_tampering (test_execution_integrity.IntegrityTests.test_real_observation_receipt_and_tampering) ... ok
+test_real_read_timeout_never_passes (test_execution_integrity.IntegrityTests.test_real_read_timeout_never_passes) ... ok
+test_unauthenticated_401_challenge_never_passes (test_execution_integrity.IntegrityTests.test_unauthenticated_401_challenge_never_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 5.808s
+
+OK

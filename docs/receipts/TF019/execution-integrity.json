@@ -1,0 +1,48 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF019",
+  "criterion": "Faults H01–H09 addressed where applicable, crashes/disconnect/auth/lease/provider failures never PASS; status transitions covered.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "5bc3c248a94388a004eb25f2810084020a637bec",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48560966153,
+    "job_id": 149202878009,
+    "workflow_conclusion": "success",
+    "command": "\"$DB_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_execution_integrity.py -v",
+    "exit_code": 0,
+    "observations": [
+      "15 execution integrity tests and 139 previous integration tests passed at exact SHA; original 12 passed at 45f7b15 in run 48560468655; three additional controls retained and passed.",
+      "Actual loopback refused connection, read timeout, TCP disconnect, 401/403 auth and 503 provider-like failure; failure records never received assessed PASS, and 503 retained conservative reservation.",
+      "Actual child process kill after durable LIVE claim and RUNNING state, expired lease recovery to FAILED_INFRA/DEAD, one attempt and no case result.",
+      "Managed LIVE persistence rejects fabricated and modified outputs; HTTP response followed by failed cleanup cannot produce confirmation. Genuine received and confirmed HTTP observation permits persistence.",
+      "Actual PostgreSQL > versus < boundary result witness and equivalent predicate control; fixture and legacy provenance rejection from typed LIVE summary; persisted oracle ERROR/NOT_EVALUATED; empty denominator null. Existing 139 integrations retain prior transition, lease, cancellation, Redis, upload, artifact and trace controls.",
+      "Compose run 48560468815 passed at production implementation SHA 45f7b15; subsequent 5bc3c24 changes tests/docs only. TF018 receipt revision all four workflows passed. Both candidate integration ZIPs independently downloaded and hashed."
+    ],
+    "tests_passed": 15,
+    "tests_failed": 0,
+    "prior_integration_tests_passed": 139,
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF019/integrity-tests.txt",
+        "sha256": "4e4bbb0c765bef4e39ce99a5c80128bd1115f2fbfe2dad6fa01bea55a8beb840"
+      }
+    ],
+    "artifact": {
+      "id": 16411932681,
+      "name": "tracefault-g1-postgres-evidence",
+      "size_bytes": 10127,
+      "github_reported_zip_digest": "sha256:108adb22dae43c9c23fcc2ad082c8aac256ae168169e31279006771b23548a80",
+      "verification_scope": "Exact run/job logs and ZIP independently downloaded, SHA-256 verified and integrity-tests.txt extracted verbatim.",
+      "independently_verified_zip_sha256": "108adb22dae43c9c23fcc2ad082c8aac256ae168169e31279006771b23548a80"
+    }
+  },
+  "limitations": [
+    "Acceptance against frozen repository TF019 criterion; original 24 Nov V3 source file not accessible for independent H01–H09 wording recheck this session. Earlier 22 Nov harness catalogue used as working crosswalk; not a replacement for V3 final fault campaign. H01–H10 full witness/control/evaluator self-test/failure policy requirements remain TF076.",
+    "Actual local HTTP and PostgreSQL, synthetic endpoint/provider responses and fixture oracle only; no external AI service or actual billed usage.",
+    "LIVE confirmation is trusted service-layer evidence; no privileged SQL or trusted adapter forgery defense. Future domain adapters must integrate equivalent verified observation confirmation.",
+    "Foundation summary is mode-scoped, not evaluator adequacy or release metric; no general domain orchestration or deployment claim."
+  ]
+}

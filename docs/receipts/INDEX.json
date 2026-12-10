@@ -222,7 +222,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful Compose run and job; independently downloaded and SHA-256 verified artifact, 37 distributions, actual worker/API/CAS startup, Redis outage negative control and byte-identical persistent restart. Corrected bootstrap and core run reviewed."
+    },
+    {
+      "path": "docs/receipts/TF019/execution-integrity.json",
+      "blob": "b2c94fa2dfb4099c3159b0aeb23a8b5556f1a633",
+      "tasks": [
+        "TF019"
+      ],
+      "sha": "5bc3c248a94388a004eb25f2810084020a637bec",
+      "run": 48560966153,
+      "job": 149202878009,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful SHA, all 15 integrity and 139 prior integration tests, actual process kill/network failures/PostgreSQL, independent artifact hash and extracted log. Compose at production SHA passed. Frozen criterion accepted; original blueprint wording recheck unavailable, full fault family campaign remains TF076."
     }
   ],
-  "note": "TF018 environment and Compose evidence reviewed; frozen ledger derives progress."
+  "note": "TF019 foundation integrity evidence reviewed; frozen ledger derives gate acceptance and progress."
 }
