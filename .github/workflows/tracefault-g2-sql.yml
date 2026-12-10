@@ -39,6 +39,7 @@ jobs:
           --health-retries 12
     env:
       TRACEFAULT_SQL_LAB_DATABASE_URL: postgresql+psycopg://tracefault_lab:ephemeral_ci_only@127.0.0.1:5432/tracefault_sql_lab
+      TRACEFAULT_SQL_LAB_DISPOSABLE: "1"
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}

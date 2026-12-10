@@ -7,6 +7,7 @@ Only a trusted owner connection may install or remove this lab policy.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from os import environ
 
 from psycopg import sql
 from sqlalchemy import text
@@ -21,6 +22,14 @@ TENANT_FUNCTION = "authenticated_tenant_id"
 POLICY_NAME = "tracefault_tenant_isolation"
 RESTRICTIVE_POLICY_NAME = "tracefault_tenant_boundary"
 ROLE_PREFIX = "tracefault_sql_tenant_"
+DISPOSABLE_ENV = "TRACEFAULT_SQL_LAB_DISPOSABLE"
+
+
+def _require_disposable_lab(connection) -> None:
+    if environ.get(DISPOSABLE_ENV) != "1":
+        raise ValueError(f"{DISPOSABLE_ENV}=1 is required before changing SQL lab roles or RLS")
+    if connection.scalar(text("select current_database()")) != "tracefault_sql_lab":
+        raise ValueError("dedicated disposable SQL reference database required")
 
 
 def role_for_tenant(tenant_id: int) -> str:
@@ -44,8 +53,7 @@ def provision_tenant_readers(
         raise ValueError("explicit transaction required")
     if connection.dialect.name != "postgresql":
         raise ValueError("PostgreSQL required")
-    if connection.scalar(text("select current_database()")) != "tracefault_sql_lab":
-        raise ValueError("dedicated SQL reference database required")
+    _require_disposable_lab(connection)
     if not passwords or any(type(t) is not int or t < 1 for t in passwords):
         raise ValueError("invalid tenant roles")
     if any(type(p) is not str or len(p) < 32 for p in passwords.values()):
@@ -141,8 +149,7 @@ def remove_tenant_readers(connection, *, tenant_ids: Sequence[int], snapshots: S
         raise ValueError("explicit transaction required")
     if connection.dialect.name != "postgresql":
         raise ValueError("PostgreSQL required")
-    if connection.scalar(text("select current_database()")) != "tracefault_sql_lab":
-        raise ValueError("dedicated SQL reference database required")
+    _require_disposable_lab(connection)
     if not tenant_ids or any(type(t) is not int or t < 1 for t in tenant_ids):
         raise ValueError("invalid tenant role list")
     if not snapshots or not set(snapshots) <= set(SNAPSHOTS):

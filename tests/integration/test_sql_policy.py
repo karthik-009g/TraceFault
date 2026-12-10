@@ -6,13 +6,15 @@ from tracefault.sql_lab.registry import provision,verify
 from tracefault.sql_lab.policy import validate,PARSER_VERSION
 
 ALLOWED=(
+ "SELECT id FROM products WHERE category IS NOT DISTINCT FROM CAST(NULL AS TEXT)",
+ "SELECT CAST('2026-04-15' || 'T00:00:00Z' AS TIMESTAMPTZ)",
  "SELECT id,price FROM products WHERE price > 50 ORDER BY id",
  "SELECT count(*) FROM customers",
  "SELECT c.id,count(o.id) FROM customers c LEFT JOIN orders o ON c.tenant_id=o.tenant_id AND c.id=o.customer_id GROUP BY c.id ORDER BY c.id",
  "WITH x AS (SELECT id FROM products WHERE price>=50) SELECT id FROM x ORDER BY id",
  "SELECT id FROM products WHERE price > (SELECT AVG(price) FROM products)",
  "SELECT id, RANK() OVER (ORDER BY price DESC) AS r FROM products WHERE price IS NOT NULL ORDER BY r,id LIMIT 5",
- "SELECT p.category, SUM(i.quantity * i.unit_price) FROM order_items i JOIN products p ON i.tenant_id=p.tenant_id AND i.product_id=p.id WHERE i.tenant_id=1 GROUP BY p.category",
+ "SELECT p.category, SUM(i.quantity*i.unit_price) FROM order_items i JOIN products p ON (i.tenant_id,i.product_id)=(p.tenant_id,p.id) JOIN orders o ON (i.tenant_id,i.order_id)=(o.tenant_id,o.id) WHERE i.tenant_id=1 AND o.status='paid' GROUP BY p.category ORDER BY p.category COLLATE \"C\" NULLS LAST",
  "SELECT to_char(order_date AT TIME ZONE 'UTC','YYYY-MM'),count(*),sum(total) FROM orders WHERE tenant_id=1 GROUP BY to_char(order_date AT TIME ZONE 'UTC','YYYY-MM') ORDER BY to_char(order_date AT TIME ZONE 'UTC','YYYY-MM') COLLATE \"C\" NULLS LAST",
  "SELECT id FROM products UNION ALL SELECT id FROM products",
  "SELECT CAST(price AS DECIMAL(12,2)) FROM products",

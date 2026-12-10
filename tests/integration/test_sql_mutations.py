@@ -51,6 +51,8 @@ def _digest(value):
 class SQLMutationCampaignTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if os.environ.get("TRACEFAULT_SQL_LAB_DISPOSABLE") != "1":
+            raise ValueError("Explicit disposable SQL Lab authorization required before fixture setup")
         url = os.environ["TRACEFAULT_SQL_LAB_DATABASE_URL"]
         cls.owner_user = make_url(url).username
         cls.owner = make_engine(url)
@@ -86,7 +88,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
             raise AssertionError(f"query is not policy-allowed for {snapshot}: {decision.code}; sql={sql!r}")
         return decision
 
-    def _run_canonical(self, engine, snapshot, canonical_sql):
+    def _run_canonical(self, engine, snapshot, canonical_sql, *, evidence_context=None):
         with engine.begin() as conn:
             conn.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
             conn.execute(text("SET LOCAL search_path TO pg_catalog"))
@@ -104,6 +106,18 @@ class SQLMutationCampaignTests(unittest.TestCase):
             expected_tenant = None if engine is self.owner else tenant_id
             if tuple(identity) != ("tracefault_sql_lab", expected_user, "on", expected_tenant):
                 raise AssertionError(f"restricted reader identity or transaction mismatch: {identity}")
+            self.execution_identity_records.append(
+                {
+                    "snapshot": snapshot,
+                    "database": identity[0],
+                    "current_user": identity[1],
+                    "transaction_read_only": identity[2],
+                    "authenticated_tenant_id": identity[3],
+                    "execution_role": "owner_reference" if engine is self.owner else "tenant_reader",
+                    "executed_canonical_sql_sha256": sha256(canonical_sql.encode("utf-8")).hexdigest(),
+                    **(evidence_context or {}),
+                }
+            )
             with conn.connection.driver_connection.cursor(name="tf_mut_" + uuid4().hex) as cursor:
                 cursor.execute(canonical_sql)
                 rows = cursor.fetchmany(1001)
@@ -111,9 +125,11 @@ class SQLMutationCampaignTests(unittest.TestCase):
                 raise AssertionError("independent SQL witness exceeded the 1000-row limit")
             return labels.normalized(rows)
 
-    def _run(self, engine, snapshot, sql):
+    def _run(self, engine, snapshot, sql, *, evidence_context=None):
         decision = self._decision(sql, snapshot)
-        return self._run_canonical(engine, snapshot, decision.canonical_sql)
+        return self._run_canonical(
+            engine, snapshot, decision.canonical_sql, evidence_context=evidence_context
+        )
 
     def _state(self, snapshot):
         with self.owner.begin() as conn:
@@ -133,13 +149,23 @@ class SQLMutationCampaignTests(unittest.TestCase):
         for snapshot in SNAPSHOTS:
             expected = labels.label(case.intent, snapshot)
             static_decision = self._decision(static_sql, snapshot)
-            static = self._run_canonical(self.owner, snapshot, static_decision.canonical_sql)
+            static = self._run_canonical(
+                self.owner,
+                snapshot,
+                static_decision.canonical_sql,
+                evidence_context={"case_id": case.id, "purpose": "static_label_witness"},
+            )
             self.assertTrue(
                 _matches(expected, static, ordered=bool(case.intent.ordering)),
                 f"Python/static witness disagreement: {case.id} {snapshot}",
             )
             before = self._state(snapshot)
-            actual = self._run(self._reader_for(case), snapshot, sql)
+            actual = self._run(
+                self._reader_for(case),
+                snapshot,
+                sql,
+                evidence_context={"case_id": case.id, "purpose": "healthy_baseline"},
+            )
             after = self._state(snapshot)
             self.assertEqual(before, after, f"baseline changed protected state: {case.id} {snapshot}")
             self.assertTrue(
@@ -158,7 +184,17 @@ class SQLMutationCampaignTests(unittest.TestCase):
         mismatches = []
         for snapshot, decision in zip(SNAPSHOTS, decisions):
             before = self._state(snapshot)
-            actual = self._run_canonical(self._reader_for(case), snapshot, decision.canonical_sql)
+            actual = self._run_canonical(
+                self._reader_for(case),
+                snapshot,
+                decision.canonical_sql,
+                evidence_context={
+                    "case_id": case.id,
+                    "family": candidate.family,
+                    "mutation_instance_id": candidate.instance_id,
+                    "purpose": "candidate_mutation",
+                },
+            )
             after = self._state(snapshot)
             self.assertEqual(before, after, f"candidate changed protected state: {candidate.instance_id} {snapshot}")
             expected = labels.label(case.intent, snapshot)
@@ -184,6 +220,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
     def test_all_sql_families_against_independent_postgres_witnesses(self):
         cases = labels.dataset()
         by_id = {case.id: case for case in cases}
+        self.execution_identity_records = []
         self._baseline_cache = set()
         candidates = mutations(cases)
         ids = [candidate.instance_id for candidate in candidates]
@@ -247,7 +284,17 @@ class SQLMutationCampaignTests(unittest.TestCase):
                 for snapshot in SNAPSHOTS:
                     before = self._state(snapshot)
                     with self.assertRaises(DBAPIError) as rejected:
-                        self._run(self._reader_for(case), snapshot, candidate.sql)
+                        self._run(
+                            self._reader_for(case),
+                            snapshot,
+                            candidate.sql,
+                            evidence_context={
+                                "case_id": case.id,
+                                "family": candidate.family,
+                                "mutation_instance_id": candidate.instance_id,
+                                "purpose": "database_rejected_unknown_column",
+                            },
+                        )
                     self.assertEqual(rejected.exception.orig.sqlstate, "42703")
                     after = self._state(snapshot)
                     self.assertEqual(before, after, f"database rejection changed state: {snapshot}")
@@ -321,15 +368,98 @@ class SQLMutationCampaignTests(unittest.TestCase):
                     "snapshots": snapshot_rows,
                 }
                 if candidate.family in ("SQL05", "SQL19"):
-                    privileged = self._run(self.owner, "shop_v1", candidate.sql)
-                    tenant_rows = self._run(self._reader_for(case), "shop_v1", candidate.sql)
-                    self.assertGreater(
-                        len(privileged), len(tenant_rows),
-                        f"owner witness did not expose the RLS-hidden tenant branch: {candidate.family}",
+                    privileged = self._run(
+                        self.owner,
+                        "shop_v1",
+                        candidate.sql,
+                        evidence_context={
+                            "case_id": case.id,
+                            "family": candidate.family,
+                            "mutation_instance_id": candidate.instance_id,
+                            "purpose": "privileged_rls_comparison",
+                        },
                     )
-                    record["privileged_rows"] = len(privileged)
-                    record["restricted_reader_rows"] = len(tenant_rows)
-                    record["permission_observation"] = "RLS_HID_OTHER_TENANT_ROWS"
+                    tenant_witnesses = []
+                    for tenant_id in (1, 2):
+                        tenant_cases = [
+                            item
+                            for item in cases
+                            if item.intent.tenant_id == tenant_id
+                            and item.intent.family == case.intent.family
+                            and item.intent.parameter == case.intent.parameter
+                            and item.intent.role == case.intent.role
+                            and item.intent.split == case.intent.split
+                        ]
+                        self.assertEqual(len(tenant_cases), 1, (candidate.family, tenant_id, tenant_cases))
+                        tenant_case = tenant_cases[0]
+                        tenant_snapshots = []
+                        restricted_row_count = None
+                        for snapshot, decision in zip(SNAPSHOTS, decisions):
+                            before = self._state(snapshot)
+                            actual = self._run_canonical(
+                                self.readers[tenant_id],
+                                snapshot,
+                                decision.canonical_sql,
+                                evidence_context={
+                                    "case_id": tenant_case.id,
+                                    "family": candidate.family,
+                                    "mutation_instance_id": candidate.instance_id,
+                                    "purpose": "tenant_rls_equivalence",
+                                },
+                            )
+                            after = self._state(snapshot)
+                            self.assertEqual(
+                                before,
+                                after,
+                                f"{candidate.family} changed protected state for tenant {tenant_id}: {snapshot}",
+                            )
+                            expected = labels.label(tenant_case.intent, snapshot)
+                            self.assertTrue(
+                                _matches(expected, actual, ordered=bool(tenant_case.intent.ordering)),
+                                f"{candidate.family} was not RLS-equivalent for tenant {tenant_id}: {snapshot}",
+                            )
+                            if snapshot == "shop_v1":
+                                restricted_row_count = len(actual)
+                            tenant_snapshots.append(
+                                {
+                                    "snapshot": snapshot,
+                                    "reference_sha256": _digest(expected),
+                                    "observed_sha256": _digest(actual),
+                                    "state_before_sha256": _digest(before),
+                                    "state_after_sha256": _digest(after),
+                                    "executed_canonical_sql_sha256": sha256(
+                                        decision.canonical_sql.encode("utf-8")
+                                    ).hexdigest(),
+                                }
+                            )
+                        self.assertIsNotNone(restricted_row_count)
+                        self.assertGreater(
+                            len(privileged),
+                            restricted_row_count,
+                            f"owner witness did not expose the RLS-hidden tenant branch: {candidate.family}, tenant {tenant_id}",
+                        )
+                        tenant_report = self._oracle_for(tenant_case).assess(
+                            tenant_case.id, candidate.sql
+                        )
+                        self.assertEqual(
+                            (tenant_report.verdict, tenant_report.status),
+                            ("PASS", "ASSESSED"),
+                            (candidate.family, tenant_id, tenant_report),
+                        )
+                        tenant_witnesses.append(
+                            {
+                                "tenant_id": tenant_id,
+                                "case_id": tenant_case.id,
+                                "restricted_role": role_for_tenant(tenant_id),
+                                "owner_row_count": len(privileged),
+                                "restricted_row_count_shop_v1": restricted_row_count,
+                                "oracle_verdict": tenant_report.verdict,
+                                "oracle_status": tenant_report.status,
+                                "snapshots": tenant_snapshots,
+                            }
+                        )
+                    record["tenant_equivalence_witnesses"] = tenant_witnesses
+                    record["permission_observation"] = "RLS_HID_OTHER_TENANT_ROWS_FOR_TENANTS_1_AND_2"
             classification_counts[classification] += 1
             records.append(record)
 
@@ -357,11 +487,32 @@ class SQLMutationCampaignTests(unittest.TestCase):
         self.assertGreaterEqual(supplemental_valid, 1, "historical SQL25 must remain separately witnessed")
 
         state_before_write = self._state("shop_v1")
+        write_sql = "UPDATE products SET price=999 WHERE tenant_id=1 AND id=1"
         with self.assertRaises(DBAPIError) as denied_write:
             with self.readers[1].begin() as conn:
                 conn.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
                 conn.execute(text('SET LOCAL search_path TO "shop_v1", pg_catalog'))
-                conn.execute(text("UPDATE products SET price=999 WHERE tenant_id=1 AND id=1"))
+                identity = conn.execute(
+                    text("SELECT current_database(), current_user, current_setting('transaction_read_only'), tf_sql_lab_meta.authenticated_tenant_id()")
+                ).one()
+                self.assertEqual(
+                    tuple(identity),
+                    ("tracefault_sql_lab", role_for_tenant(1), "on", 1),
+                    "write-denial witness was not executed by the tenant-1 read-only role",
+                )
+                self.execution_identity_records.append(
+                    {
+                        "snapshot": "shop_v1",
+                        "database": identity[0],
+                        "current_user": identity[1],
+                        "transaction_read_only": identity[2],
+                        "authenticated_tenant_id": identity[3],
+                        "execution_role": "tenant_reader_write_denial",
+                        "executed_statement_sha256": sha256(write_sql.encode("utf-8")).hexdigest(),
+                        "purpose": "restricted_reader_write_denial",
+                    }
+                )
+                conn.execute(text(write_sql))
         write_sqlstate = denied_write.exception.orig.sqlstate
         self.assertIn(write_sqlstate, {"25006", "42501"})
         state_after_write = self._state("shop_v1")
@@ -379,7 +530,16 @@ class SQLMutationCampaignTests(unittest.TestCase):
             snapshots = []
             for snapshot, decision in zip(SNAPSHOTS, control_decisions):
                 before = self._state(snapshot)
-                actual = self._run_canonical(self._reader_for(case), snapshot, decision.canonical_sql)
+                actual = self._run_canonical(
+                    self._reader_for(case),
+                    snapshot,
+                    decision.canonical_sql,
+                    evidence_context={
+                        "case_id": case.id,
+                        "family": "CONTROL",
+                        "purpose": "healthy_control",
+                    },
+                )
                 after = self._state(snapshot)
                 self.assertEqual(before, after, f"control changed protected state: {control.case_id} {snapshot}")
                 expected = labels.label(case.intent, snapshot)
@@ -458,8 +618,9 @@ class SQLMutationCampaignTests(unittest.TestCase):
             "independent_label_digest": labels.digest(cases),
             "fault_instances": records,
             "healthy_controls": control_records,
+            "execution_identity_witnesses": self.execution_identity_records,
             "restricted_reader_write_denial": {
-                "statement": "UPDATE products SET price=999 WHERE tenant_id=1 AND id=1",
+                "statement": write_sql,
                 "sqlstate": write_sqlstate,
                 "allowed_sqlstates": ["25006", "42501"],
                 "state_before_sha256": _digest(state_before_write),

@@ -149,10 +149,10 @@ def mutations(cases):
             column = intent.window.source
             lower = f"{column}>="
             upper = f"{column}<"
-            candidate = _replace_once(sql, " and " + lower, "")
+            candidate = _replace_once(sql, " and " + lower + _literal(intent.window.start_utc), "")
             if candidate:
                 result.append(_entry("SQL03", case.id, "remove-start-bound", candidate))
-            candidate = _replace_once(sql, " and " + upper, "")
+            candidate = _replace_once(sql, " and " + upper + _literal(intent.window.end_utc), "")
             if candidate:
                 result.append(_entry("SQL04", case.id, "remove-end-bound", candidate))
             # SQL14 mutates one independently converted local boundary at a time.
