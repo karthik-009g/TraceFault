@@ -6,6 +6,8 @@ on:
       - 'src/tracefault/sql_lab/**'
       - 'tests/integration/test_sql_lab_fixtures.py'
       - 'tests/integration/test_sql_intents.py'
+      - 'tests/integration/test_legacy_sql_review.py'
+      - 'golden_datasets/v1/**'
       - 'requirements.lock'
       - 'pyproject.toml'
       - '.github/workflows/tracefault-g2-sql.yml'
@@ -60,6 +62,10 @@ jobs:
         run: |
           set -euo pipefail
           "$SQL_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_sql_intents.py -v 2>&1 | tee sql-evidence/intent-tests.txt
+      - name: Verify all 25 legacy reviews and revised labels
+        run: |
+          set -euo pipefail
+          "$SQL_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_legacy_sql_review.py -v 2>&1 | tee sql-evidence/legacy-review-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail
