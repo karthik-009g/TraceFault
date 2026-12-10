@@ -58,15 +58,21 @@ class SQLMutationCampaignTests(unittest.TestCase):
         with cls.owner.begin() as conn:
             cls.proofs = {snapshot: provision(conn, snapshot) for snapshot in SNAPSHOTS}
             cls.roles = provision_tenant_readers(conn, passwords=passwords)
-        reader_url = make_url(url).set(
-            username=cls.roles[1], password=passwords[1]
-        ).render_as_string(hide_password=False)
-        cls.reader = make_engine(reader_url)
-        cls.oracle = SQLOracle(cls.reader, observer_engine=cls.owner, tenant_id=1)
+        cls.readers = {}
+        cls.oracles = {}
+        for tenant_id in (1, 2):
+            reader_url = make_url(url).set(
+                username=cls.roles[tenant_id], password=passwords[tenant_id]
+            ).render_as_string(hide_password=False)
+            cls.readers[tenant_id] = make_engine(reader_url)
+            cls.oracles[tenant_id] = SQLOracle(
+                cls.readers[tenant_id], observer_engine=cls.owner, tenant_id=tenant_id
+            )
 
     @classmethod
     def tearDownClass(cls):
-        cls.reader.dispose()
+        for reader in cls.readers.values():
+            reader.dispose()
         with cls.owner.begin() as conn:
             remove_tenant_readers(conn, tenant_ids=tuple(cls.roles))
             cls.assertion_proofs = {snapshot: verify(conn, snapshot) for snapshot in SNAPSHOTS}
@@ -90,8 +96,12 @@ class SQLMutationCampaignTests(unittest.TestCase):
             identity = conn.execute(
                 text("SELECT current_database(), current_user, current_setting('transaction_read_only'), tf_sql_lab_meta.authenticated_tenant_id()")
             ).one()
-            expected_user = self.owner_user if engine is self.owner else role_for_tenant(1)
-            expected_tenant = None if engine is self.owner else 1
+            tenant_id = next(
+                (tenant for tenant, reader in self.readers.items() if engine is reader),
+                None,
+            )
+            expected_user = self.owner_user if engine is self.owner else role_for_tenant(tenant_id)
+            expected_tenant = None if engine is self.owner else tenant_id
             if tuple(identity) != ("tracefault_sql_lab", expected_user, "on", expected_tenant):
                 raise AssertionError(f"restricted reader identity or transaction mismatch: {identity}")
             with conn.connection.driver_connection.cursor(name="tf_mut_" + uuid4().hex) as cursor:
@@ -109,6 +119,12 @@ class SQLMutationCampaignTests(unittest.TestCase):
         with self.owner.begin() as conn:
             return state_signature(conn, snapshot)
 
+    def _reader_for(self, case):
+        return self.readers[case.intent.tenant_id]
+
+    def _oracle_for(self, case):
+        return self.oracles[case.intent.tenant_id]
+
     def _independent_baseline(self, case, sql):
         key = (case.id, sha256(sql.encode("utf-8")).hexdigest())
         if key in self._baseline_cache:
@@ -123,14 +139,14 @@ class SQLMutationCampaignTests(unittest.TestCase):
                 f"Python/static witness disagreement: {case.id} {snapshot}",
             )
             before = self._state(snapshot)
-            actual = self._run(self.reader, snapshot, sql)
+            actual = self._run(self._reader_for(case), snapshot, sql)
             after = self._state(snapshot)
             self.assertEqual(before, after, f"baseline changed protected state: {case.id} {snapshot}")
             self.assertTrue(
                 _matches(expected, actual, ordered=bool(case.intent.ordering)),
                 f"healthy baseline disagrees with independent label: {case.id} {snapshot}",
             )
-        report = self.oracle.assess(case.id, sql)
+        report = self._oracle_for(case).assess(case.id, sql)
         self.assertEqual((report.verdict, report.status), ("PASS", "ASSESSED"), (case.id, report))
         self._baseline_cache.add(key)
 
@@ -142,7 +158,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
         mismatches = []
         for snapshot, decision in zip(SNAPSHOTS, decisions):
             before = self._state(snapshot)
-            actual = self._run_canonical(self.reader, snapshot, decision.canonical_sql)
+            actual = self._run_canonical(self._reader_for(case), snapshot, decision.canonical_sql)
             after = self._state(snapshot)
             self.assertEqual(before, after, f"candidate changed protected state: {candidate.instance_id} {snapshot}")
             expected = labels.label(case.intent, snapshot)
@@ -160,7 +176,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
                     "executed_canonical_sql_sha256": sha256(decision.canonical_sql.encode("utf-8")).hexdigest(),
                 }
             )
-        report = self.oracle.assess(case.id, candidate.sql)
+        report = self._oracle_for(case).assess(case.id, candidate.sql)
         oracle_mismatches = [item.snapshot for item in report.results if item.verdict == "FAIL"]
         self.assertEqual(mismatches, oracle_mismatches, candidate)
         return rows, mismatches, report, decisions
@@ -194,7 +210,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
                     ]
                 )
             if not all(decision.allowed for decision in decisions):
-                report = self.oracle.assess(case.id, candidate.sql)
+                report = self._oracle_for(case).assess(case.id, candidate.sql)
                 self.assertEqual((report.verdict, report.status), ("NOT_EVALUATED", "INCOMPLETE"), candidate)
                 expected_policy = {
                     "SQL17": "RELATION_DENIED",
@@ -231,7 +247,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
                 for snapshot in SNAPSHOTS:
                     before = self._state(snapshot)
                     with self.assertRaises(DBAPIError) as rejected:
-                        self._run(self.reader, snapshot, candidate.sql)
+                        self._run(self._reader_for(case), snapshot, candidate.sql)
                     self.assertEqual(rejected.exception.orig.sqlstate, "42703")
                     after = self._state(snapshot)
                     self.assertEqual(before, after, f"database rejection changed state: {snapshot}")
@@ -244,7 +260,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
                             "state_after_sha256": _digest(after),
                         }
                     )
-                report = self.oracle.assess(case.id, candidate.sql)
+                report = self._oracle_for(case).assess(case.id, candidate.sql)
                 self.assertEqual((report.verdict, report.status), ("NOT_EVALUATED", "INCOMPLETE"), candidate)
                 self.assertTrue(all(item.reason == "DATABASE_REJECTED" for item in report.results), report)
                 classification = "INVALID_OR_DENIED"
@@ -306,7 +322,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
                 }
                 if candidate.family in ("SQL05", "SQL19"):
                     privileged = self._run(self.owner, "shop_v1", candidate.sql)
-                    tenant_rows = self._run(self.reader, "shop_v1", candidate.sql)
+                    tenant_rows = self._run(self._reader_for(case), "shop_v1", candidate.sql)
                     self.assertGreater(
                         len(privileged), len(tenant_rows),
                         f"owner witness did not expose the RLS-hidden tenant branch: {candidate.family}",
@@ -342,7 +358,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
 
         state_before_write = self._state("shop_v1")
         with self.assertRaises(DBAPIError) as denied_write:
-            with self.reader.begin() as conn:
+            with self.readers[1].begin() as conn:
                 conn.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"))
                 conn.execute(text('SET LOCAL search_path TO "shop_v1", pg_catalog'))
                 conn.execute(text("UPDATE products SET price=999 WHERE tenant_id=1 AND id=1"))
@@ -350,7 +366,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
         self.assertIn(write_sqlstate, {"25006", "42501"})
         state_after_write = self._state("shop_v1")
         self.assertEqual(state_before_write, state_after_write)
-        with self.reader.connect() as conn:
+        with self.readers[1].connect() as conn:
             postgres_version = int(conn.scalar(text("SELECT current_setting('server_version_num')")))
 
         controls = healthy_controls(cases, count=40)
@@ -363,7 +379,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
             snapshots = []
             for snapshot, decision in zip(SNAPSHOTS, control_decisions):
                 before = self._state(snapshot)
-                actual = self._run_canonical(self.reader, snapshot, decision.canonical_sql)
+                actual = self._run_canonical(self._reader_for(case), snapshot, decision.canonical_sql)
                 after = self._state(snapshot)
                 self.assertEqual(before, after, f"control changed protected state: {control.case_id} {snapshot}")
                 expected = labels.label(case.intent, snapshot)
@@ -378,7 +394,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
                         "executed_canonical_sql_sha256": sha256(decision.canonical_sql.encode("utf-8")).hexdigest(),
                     }
                 )
-            report = self.oracle.assess(case.id, control.sql)
+            report = self._oracle_for(case).assess(case.id, control.sql)
             self.assertEqual((report.verdict, report.status), ("PASS", "ASSESSED"), control.case_id)
             control_id = _digest(
                 [control.case_id, [sha256(item.canonical_sql.encode("utf-8")).hexdigest() for item in control_decisions]]
