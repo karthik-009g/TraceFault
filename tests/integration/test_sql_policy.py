@@ -17,6 +17,8 @@ ALLOWED=(
  "SELECT COALESCE(price,0), CASE WHEN price IS NULL THEN 1 ELSE 0 END FROM products",
  "SELECT id FROM shop_v1.products WHERE name = 'a;b'",
  "SELECT id FROM products;",
+ "SELECT id FROM products WHERE price > 50 OR NOT (category IS NULL)",
+ "SELECT id FROM products WHERE EXISTS (SELECT 1 FROM orders WHERE orders.id=products.id)",
 )
 DENIED=(
  "DELETE FROM products", "UPDATE products SET price=0", "INSERT INTO products VALUES (1)",
@@ -51,6 +53,7 @@ class PolicyTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls): cls.engine.dispose()
     def test_allowed_controls(self):
+        executed=0
         with self.engine.begin() as c:
             c.execute(text("set transaction read only"))
             c.execute(text("set local search_path=pg_catalog"))
@@ -62,14 +65,19 @@ class PolicyTests(unittest.TestCase):
                     self.assertIsNotNone(d.canonical_sql)
                     self.assertEqual(validate(d.canonical_sql,snapshot="shop_v1").canonical_sql,d.canonical_sql)
                     c.execute(text(d.canonical_sql)).fetchall()
-        print("policy_approved_reads_executed="+str(len(ALLOWED)),flush=True)
+                    executed+=1
+        self.assertEqual(executed,len(ALLOWED))
+        print("policy_approved_reads_executed="+str(executed),flush=True)
     def test_denied_controls_never_return_sql(self):
+        rejected=0
         for q in DENIED:
             with self.subTest(query=q):
                 d=validate(q,snapshot="shop_v1")
                 self.assertFalse(d.allowed,d.canonical_sql)
                 self.assertIsNone(d.canonical_sql)
-        print("policy_denied_controls="+str(len(DENIED)),flush=True)
+                rejected+=1
+        self.assertEqual(rejected,len(DENIED))
+        print("policy_denied_controls="+str(rejected),flush=True)
     def test_relation_binding_and_cte_scope(self):
         d=validate("WITH products AS (SELECT id FROM orders) SELECT id FROM products",snapshot="shop_v1")
         self.assertTrue(d.allowed,d.code);self.assertEqual(d.relations,("shop_v1.orders",))
