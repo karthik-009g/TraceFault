@@ -52,6 +52,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         url = os.environ["TRACEFAULT_SQL_LAB_DATABASE_URL"]
+        cls.owner_user = make_url(url).username
         cls.owner = make_engine(url)
         passwords = {1: secrets.token_hex(24), 2: secrets.token_hex(24)}
         with cls.owner.begin() as conn:
@@ -89,7 +90,9 @@ class SQLMutationCampaignTests(unittest.TestCase):
             identity = conn.execute(
                 text("SELECT current_database(), current_user, current_setting('transaction_read_only'), tf_sql_lab_meta.authenticated_tenant_id()")
             ).one()
-            if tuple(identity) != ("tracefault_sql_lab", role_for_tenant(1), "on", 1):
+            expected_user = self.owner_user if engine is self.owner else role_for_tenant(1)
+            expected_tenant = None if engine is self.owner else 1
+            if tuple(identity) != ("tracefault_sql_lab", expected_user, "on", expected_tenant):
                 raise AssertionError(f"restricted reader identity or transaction mismatch: {identity}")
             with conn.connection.driver_connection.cursor(name="tf_mut_" + uuid4().hex) as cursor:
                 cursor.execute(canonical_sql)
