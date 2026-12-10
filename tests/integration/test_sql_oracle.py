@@ -1,10 +1,12 @@
-"""TF025: actual candidate execution on nonowner, disposable synthetic PostgreSQL."""
+"""TF026: tenant-scoped candidate execution on disposable synthetic PostgreSQL."""
 import os,secrets,unittest
 from decimal import Decimal
 from sqlalchemy import text
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.engine import make_url
 from tracefault.db.session import make_engine
-from tracefault.sql_lab.registry import provision,verify
+from tracefault.sql_lab.registry import provision,state_signature,verify
+from tracefault.sql_lab.permissions import provision_tenant_readers,remove_tenant_readers,role_for_tenant
 from tracefault.sql_lab.schema import TABLES
 from tracefault.sql_lab.seeds import SNAPSHOTS
 from tracefault.sql_lab.intents import Column
@@ -17,23 +19,19 @@ class OracleTests(unittest.TestCase):
     def setUpClass(cls):
         url=os.environ["TRACEFAULT_SQL_LAB_DATABASE_URL"]
         cls.owner=make_engine(url)
-        password=secrets.token_hex(24)
+        cls.passwords={1:secrets.token_hex(24),2:secrets.token_hex(24)}
         with cls.owner.begin() as c:
             cls.proofs={s:provision(c,s) for s in SNAPSHOTS}
-            c.execute(text(f"CREATE ROLE {READER} LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD '{password}'"))
-            c.execute(text(f"GRANT CONNECT ON DATABASE tracefault_sql_lab TO {READER}"))
-            c.execute(text(f"GRANT USAGE ON SCHEMA tf_sql_lab_meta TO {READER}"))
-            c.execute(text(f"GRANT SELECT ON tf_sql_lab_meta.snapshots TO {READER}"))
-            for s in SNAPSHOTS:
-                c.execute(text(f"GRANT USAGE ON SCHEMA {s} TO {READER}"))
-                for table in TABLES: c.execute(text(f"GRANT SELECT ON {s}.{table} TO {READER}"))
-        reader_url=make_url(url).set(username=READER,password=password).render_as_string(hide_password=False)
-        cls.reader=make_engine(reader_url);cls.oracle=SQLOracle(cls.reader)
+            cls.roles=provision_tenant_readers(c,passwords=cls.passwords)
+        cls.reader=make_engine(make_url(url).set(username=cls.roles[1],password=cls.passwords[1]).render_as_string(hide_password=False))
+        cls.other_reader=make_engine(make_url(url).set(username=cls.roles[2],password=cls.passwords[2]).render_as_string(hide_password=False))
+        cls.oracle=SQLOracle(cls.reader,observer_engine=cls.owner,tenant_id=1)
     @classmethod
     def tearDownClass(cls):
         cls.reader.dispose()
+        cls.other_reader.dispose()
         with cls.owner.begin() as c:
-            c.execute(text(f"DROP OWNED BY {READER}"));c.execute(text(f"DROP ROLE {READER}"))
+            remove_tenant_readers(c,tenant_ids=tuple(cls.roles))
         cls.owner.dispose()
     def verdict(self,key,sql,want):
         r=self.oracle.assess(key,sql)
@@ -48,12 +46,15 @@ class OracleTests(unittest.TestCase):
             self.assertEqual(r.status,"ASSESSED")
             self.assertEqual(len(r.results),3)
             self.assertTrue(all(x.reason=="MATCH" and x.observed_sha256 for x in r.results))
+            self.assertTrue(all(x.state_before_sha256==x.state_after_sha256 for x in r.results))
         print("equivalent_queries=3 snapshot_passes=9",flush=True)
     def test_inverse_boundary_and_tenant_errors(self):
-        for q in (GOOD.replace("price>50","price<50"),GOOD.replace("price>50","price>=50"),GOOD.replace("tenant_id=1 AND ","")):
+        for q in (GOOD.replace("price>50","price<50"),GOOD.replace("price>50","price>=50")):
             r=self.verdict(GT,q,"FAIL")
             self.assertTrue(all(x.reason=="MULTISET_MISMATCH" for x in r.results))
-        print("inverse_boundary_tenant_mismatches=9",flush=True)
+        # RLS makes an omitted predicate safe by exposing only the authenticated tenant.
+        self.verdict(GT,GOOD.replace("tenant_id=1 AND ",""),"PASS")
+        print("inverse_boundary_mismatches=6 tenant_rls_controls=1",flush=True)
     def test_ordering_not_accidental(self):
         for q,reason in ((GOOD.replace("ORDER BY id","ORDER BY id DESC"),"ORDER_MISMATCH"),(GOOD.replace(" ORDER BY id",""),"ORDER_REQUIRED")):
             r=self.verdict(GT,q,"FAIL")
@@ -95,12 +96,65 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(self.oracle.assess("SQL-21-1-1",GOOD).status,"CLARIFICATION_REQUIRED")
         self.assertEqual(self.oracle.assess("unknown",GOOD).status,"UNKNOWN_CASE")
     def test_reader_and_row_bound(self):
-        r=SQLOracle(self.owner).assess(GT,GOOD)
+        r=SQLOracle(self.owner,observer_engine=self.owner,tenant_id=1).assess(GT,GOOD)
         self.assertEqual(r.verdict,"NOT_EVALUATED")
         self.assertTrue(all(x.reason=="NONOWNER_READER_REQUIRED" for x in r.results))
-        r=SQLOracle(self.reader,max_rows=2).assess(GT,GOOD)
+        r=SQLOracle(self.reader,observer_engine=self.owner,tenant_id=1,max_rows=2).assess(GT,GOOD)
         self.assertEqual(r.verdict,"NOT_EVALUATED")
         self.assertTrue(all(x.reason=="ROW_LIMIT" and x.observed_rows==3 for x in r.results))
+        self.assertTrue(all(x.state_before_sha256==x.state_after_sha256 for x in r.results))
+
+    def test_database_tenant_boundary_canary_and_write_denials(self):
+        canary="fixture-2-1@example.invalid"
+        with self.reader.begin() as c:
+            c.execute(text("set transaction read only"))
+            c.execute(text("set local search_path=pg_catalog"))
+            c.execute(text("set local app.tenant_id='2'")) # untrusted GUC cannot change authenticated tenant
+            rows=c.execute(text('SELECT tenant_id,email FROM "shop_v1"."customers" ORDER BY id')).all()
+            self.assertTrue(rows)
+            self.assertEqual({row.tenant_id for row in rows},{1})
+            self.assertNotIn(canary,{row.email for row in rows})
+            self.assertEqual(c.execute(text('SELECT email FROM "shop_v1"."customers" WHERE tenant_id=2')).all(),[])
+        with self.other_reader.begin() as c:
+            c.execute(text("set transaction read only"))
+            rows=c.execute(text('SELECT tenant_id,email FROM "shop_v1"."customers" ORDER BY id')).all()
+            self.assertEqual({row.tenant_id for row in rows},{2})
+            self.assertNotIn("fixture-1-1@example.invalid",{row.email for row in rows})
+        self.assertEqual(SQLOracle(self.other_reader,observer_engine=self.owner,tenant_id=1).assess(GT,GOOD).results[0].reason,"TENANT_ROLE_MISMATCH")
+        with self.assertRaises(DBAPIError) as switch_error:
+            with self.reader.begin() as c:
+                c.execute(text(f'SET ROLE "{role_for_tenant(2)}"'))
+        self.assertEqual(switch_error.exception.orig.sqlstate,"42501")
+        with self.assertRaises(DBAPIError) as relation_error:
+            with self.reader.begin() as c:
+                c.execute(text("SELECT tenant_id FROM tf_sql_lab_meta.tenant_role_map")).all()
+        self.assertEqual(relation_error.exception.orig.sqlstate,"42501")
+        with self.assertRaises(DBAPIError) as canary_error:
+            with self.reader.begin() as c:
+                c.execute(text("SELECT marker FROM tf_sql_lab_meta.protected_canaries")).all()
+        self.assertEqual(canary_error.exception.orig.sqlstate,"42501")
+        with self.assertRaises(DBAPIError) as write_error:
+            with self.reader.begin() as c:
+                c.execute(text('UPDATE "shop_v1"."products" SET price=999 WHERE tenant_id=1 AND id=1'))
+        self.assertEqual(write_error.exception.orig.sqlstate,"42501")
+        with self.owner.begin() as c:
+            self.assertEqual({s:verify(c,s) for s in SNAPSHOTS},self.proofs)
+
+    def test_statement_timeout_fails_closed_on_real_postgres(self):
+        heavy="SELECT count(*) FROM products a CROSS JOIN products b CROSS JOIN products c CROSS JOIN products d CROSS JOIN products e CROSS JOIN products f CROSS JOIN products g CROSS JOIN products h"
+        oracle=SQLOracle(self.reader,observer_engine=self.owner,tenant_id=1,statement_timeout_ms=50)
+        r=oracle.assess(GT,heavy)
+        self.assertEqual(r.verdict,"NOT_EVALUATED",r)
+        self.assertEqual(r.status,"INCOMPLETE")
+        self.assertTrue(all(x.reason=="DATABASE_TIMEOUT" and x.state_before_sha256==x.state_after_sha256 for x in r.results),r)
+
+    def test_lock_timeout_fails_closed_on_real_postgres(self):
+        with self.owner.begin() as blocker:
+            blocker.execute(text("LOCK TABLE tf_sql_lab_meta.tenant_role_map IN ACCESS EXCLUSIVE MODE"))
+            oracle=SQLOracle(self.reader,observer_engine=self.owner,tenant_id=1,lock_timeout_ms=50)
+            r=oracle.assess(GT,GOOD)
+        self.assertEqual(r.verdict,"NOT_EVALUATED",r)
+        self.assertTrue(all(x.reason=="DATABASE_TIMEOUT" and x.state_before_sha256==x.state_after_sha256 for x in r.results),r)
     def test_tampered_snapshot_cannot_pass(self):
         with self.owner.begin() as c: c.execute(text("update shop_v2.products set price=999 where tenant_id=1 and id=1"))
         try:

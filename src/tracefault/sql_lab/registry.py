@@ -50,6 +50,24 @@ def verify(conn,snapshot):
     return {"snapshot":snapshot,"revision":REVISION,"migration_sha256":MIGRATION_SHA256,
         "seed_sha256":digest,"clock_utc":CLOCK.isoformat(),"row_counts":{k:len(v) for k,v in actual.items()}}
 
+def state_signature(conn,snapshot):
+    """Return an observer-only digest of actual state without trusting a PASS claim."""
+    _guard(conn,snapshot)
+    manifest=conn.execute(text(f"select * from {CONTROL}.snapshots where name=:name"),{"name":snapshot}).mappings().one_or_none()
+    actual=_actual(conn,snapshot)
+    canaries=conn.execute(text(f"select tenant_id,marker from {CONTROL}.protected_canaries order by tenant_id")).all()
+    canary_data=[(row.tenant_id,row.marker) for row in canaries]
+    return {
+        "snapshot":snapshot,
+        "revision":manifest["revision"] if manifest else None,
+        "migration_sha256":manifest["migration_sha256"] if manifest else None,
+        "manifest_seed_sha256":manifest["seed_sha256"] if manifest else None,
+        "clock_utc":manifest["clock_utc"].isoformat() if manifest else None,
+        "state_sha256":sha256(_canonical(actual)).hexdigest(),
+        "canary_sha256":sha256(json.dumps(canary_data,separators=(",",":"),ensure_ascii=False).encode()).hexdigest(),
+        "row_counts":{k:len(v) for k,v in actual.items()},
+    }
+
 def provision(conn,snapshot):
     _guard(conn,snapshot)
     # One transaction serializes initial creation; caller commits only on success.
