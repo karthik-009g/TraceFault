@@ -186,7 +186,7 @@ class SQLOracle:
             return report("HARNESS_FAILURE","NOT_EVALUATED","SEED_MISMATCH",seed_sha256=before["state_sha256"],state_before_sha256=before_sha)
         if before["revision"]!=REVISION or before["migration_sha256"]!=MIGRATION_SHA256 or before["clock_utc"]!=CLOCK.isoformat():
             return report("HARNESS_FAILURE","NOT_EVALUATED","MANIFEST_MISMATCH",seed_sha256=before["state_sha256"],state_before_sha256=before_sha)
-        result=self._execute_snapshot(sql,expected,columns,ordered,d,context)
+        result=self._execute_snapshot(snapshot,sql,expected,columns,ordered,d,context)
         after=self._state(snapshot)
         if after is None:
             return report("HARNESS_FAILURE","NOT_EVALUATED","STATE_AFTER_UNAVAILABLE",seed_sha256=before["state_sha256"],state_before_sha256=before_sha)
@@ -205,7 +205,7 @@ class SQLOracle:
     def _state_digest(signature):
         return sha256(json.dumps(signature,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
 
-    def _execute_snapshot(self,sql,expected,columns,ordered,d,context):
+    def _execute_snapshot(self,snapshot,sql,expected,columns,ordered,d,context):
         def report(status,verdict,reason,**extra): return SnapshotResult(status=status,verdict=verdict,reason=reason,**(context|extra))
         if not d.allowed: return report("POLICY_DENIED","NOT_EVALUATED",d.code)
         context["canonical_sha256"]=sha256(d.canonical_sql.encode()).hexdigest()
