@@ -8,6 +8,7 @@ on:
       - 'tests/integration/test_sql_intents.py'
       - 'tests/integration/test_legacy_sql_review.py'
       - 'tests/integration/test_sql_adapters.py'
+      - 'tests/integration/test_sql_policy.py'
       - 'golden_datasets/v1/**'
       - 'requirements.lock'
       - 'pyproject.toml'
@@ -72,6 +73,10 @@ jobs:
           set -euo pipefail
           "$SQL_PYTHON" -I -c 'import os; from sqlalchemy import create_engine,text; e=create_engine(os.environ["TRACEFAULT_SQL_LAB_DATABASE_URL"],isolation_level="AUTOCOMMIT"); c=e.connect(); c.execute(text("CREATE DATABASE tracefault_test")); c.close(); e.dispose()'
           "$SQL_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_sql_adapters.py -v 2>&1 | tee sql-evidence/sql-adapter-tests.txt
+      - name: Verify PostgreSQL AST policy and approved canonical reads
+        run: |
+          set -euo pipefail
+          "$SQL_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_sql_policy.py -v 2>&1 | tee sql-evidence/sql-policy-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail
