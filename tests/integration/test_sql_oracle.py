@@ -135,8 +135,9 @@ class OracleTests(unittest.TestCase):
         self.assertEqual(canary_error.exception.orig.sqlstate,"42501")
         with self.assertRaises(DBAPIError) as write_error:
             with self.reader.begin() as c:
+                self.assertFalse(c.scalar(text("SELECT has_table_privilege(current_user,'shop_v1.products','UPDATE')")))
                 c.execute(text('UPDATE "shop_v1"."products" SET price=999 WHERE tenant_id=1 AND id=1'))
-        self.assertEqual(write_error.exception.orig.sqlstate,"42501")
+        self.assertIn(write_error.exception.orig.sqlstate,{"25006","42501"})
         with self.owner.begin() as c:
             self.assertEqual({s:verify(c,s) for s in SNAPSHOTS},self.proofs)
 
