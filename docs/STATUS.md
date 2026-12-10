@@ -75,3 +75,7 @@ Independent fixed-catalog reference executes actual PostgreSQL with snapshot/rol
 ## TF024 — SQL AST and policy
 
 Pinned SQLGlot 28.9.0, conservative PostgreSQL AST allowlists, snapshot qualification, canonical reparse and explicit fail-closed rejection. Final run 48569872893 at 5df3ef157e536e8a4661d7ef7ac5d28de3f8639f passed 6 new and 37 earlier SQL tests, 13 actual approved reads and 43 negative controls. First two runs exposed legitimate logical/CASE/EXISTS node false denials and were corrected without removing controls. ZIP and extracted log independently SHA-256 verified. Receipt indexed. TF025 independent execution and result oracle next; TF026 restricted database roles and state protection mandatory.
+
+## TF025 — Independent SQL execution oracle
+
+Frozen case digests, independent expected rows, canonical candidate execution using a nonowner synthetic reader, three snapshot comparisons with exact multiset/order/type/NULL/decimal/UTC normalization. Run 48573228289 at 889018211b7513f34c2589ebcb2e42221241650d passed 12 new and 43 previous SQL tests. Nine result-equivalent snapshot PASS outcomes and nine inverted/boundary/tenant mismatches; aggregate, hardcoded result, empty type, duplicate, denial and tamper controls passed. ZIP and extracted log independently SHA-256 verified. Receipt indexed. Result equivalence limited to fixtures; TF026 tenant-specific permission and protected-state oracle next.

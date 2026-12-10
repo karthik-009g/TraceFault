@@ -1,0 +1,19 @@
+test_aggregate_and_join_fanout (test_sql_oracle.OracleTests.test_aggregate_and_join_fanout) ... ok
+test_equivalent_queries_all_three_snapshots (test_sql_oracle.OracleTests.test_equivalent_queries_all_three_snapshots) ... equivalent_queries=3 snapshot_passes=9
+ok
+test_inverse_boundary_and_tenant_errors (test_sql_oracle.OracleTests.test_inverse_boundary_and_tenant_errors) ... inverse_boundary_tenant_mismatches=9
+ok
+test_legacy_timestamp_normalization (test_sql_oracle.OracleTests.test_legacy_timestamp_normalization) ... ok
+test_multiple_snapshots_discriminate_hardcoded_result (test_sql_oracle.OracleTests.test_multiple_snapshots_discriminate_hardcoded_result) ... ok
+test_multiset_preserves_duplicate_rows (test_sql_oracle.OracleTests.test_multiset_preserves_duplicate_rows) ... ok
+test_normalization_controls (test_sql_oracle.OracleTests.test_normalization_controls) ... ok
+test_null_type_and_exact_numeric (test_sql_oracle.OracleTests.test_null_type_and_exact_numeric) ... ok
+test_ordering_not_accidental (test_sql_oracle.OracleTests.test_ordering_not_accidental) ... ok
+test_policy_denial_or_error_never_pass (test_sql_oracle.OracleTests.test_policy_denial_or_error_never_pass) ... ok
+test_reader_and_row_bound (test_sql_oracle.OracleTests.test_reader_and_row_bound) ... ok
+test_tampered_snapshot_cannot_pass (test_sql_oracle.OracleTests.test_tampered_snapshot_cannot_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 7.599s
+
+OK

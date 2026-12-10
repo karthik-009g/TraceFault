@@ -300,7 +300,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful final tested SHA; six new and 37 prior SQL tests, 13 actual read controls, 43 rejected negative controls, independently hashed downloaded ZIP and log; failed positive-control attempts documented and fixed. Static policy scope retained."
+    },
+    {
+      "path": "docs/receipts/TF025/sql-oracle.json",
+      "blob": "b8ef75cf4bf6c022f95b26762d068871a3a0792a",
+      "tasks": [
+        "TF025"
+      ],
+      "sha": "889018211b7513f34c2589ebcb2e42221241650d",
+      "run": 48573228289,
+      "job": 149246653184,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful tested SHA; 12 new and 43 prior SQL tests, actual nonowner execution across three snapshots, independent frozen labels, multiset/order/type/NULL/precision controls and aggregate/inverse errors. Downloaded artifact and extracted log independently hashed; tenant permission oracle remains TF026."
     }
   ],
-  "note": "TF024 PostgreSQL AST policy evidence reviewed; frozen ledger derives progress."
+  "note": "TF025 independent SQL execution oracle evidence reviewed; frozen ledger derives progress."
 }

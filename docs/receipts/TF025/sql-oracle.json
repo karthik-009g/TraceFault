@@ -1,0 +1,50 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF025",
+  "criterion": "Independent reference results, multiset/order/type normalization and multiple snapshots; inverse/aggregate errors caught; equivalent controls accepted.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "889018211b7513f34c2589ebcb2e42221241650d",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48573228289,
+    "job_id": 149246653184,
+    "workflow_conclusion": "success",
+    "command": "\"$SQL_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sql_oracle.py -v",
+    "exit_code": 0,
+    "observations": [
+      "12 new independent execution oracle tests and all 43 preceding SQL tests passed at exact SHA. All five TF024 receipt revision workflows completed successfully.",
+      "Internal expected rows selected by frozen case ID and independently pinned TF021/TF022 dataset digests, not candidate SQL or supplied expectations. Actual canonical PostgreSQL queries run under nonowner reader in repeatable-read read-only transaction with seed verification, bounded server cursor, statement/lock timeouts and fixed search path.",
+      "Three result-equivalent controls across three snapshots yielded nine PASS outcomes; inverted predicate, inclusive boundary and absent tenant predicate yielded nine observed mismatches. Hardcoded answer passed shop_v1 and failed shop_v2/v3.",
+      "Actual distinct-count and payment join fanout errors detected; duplicates, order required/incorrect, NULL versus zero, exact Decimal precision, OID type including empty result, UTC timestamptz and unordered multiset normalization tested.",
+      "Denied SQL, DB rejection, clarification, unknown case, owner credentials, row limit and tampered snapshot did not PASS. Snapshot tampering restored and all seed manifests verified. No universal equivalence or model accuracy claim.",
+      "Downloaded ZIP independently SHA-256 matched GitHub metadata and extracted exact sql-oracle-tests.txt independently hashed."
+    ],
+    "tests_passed": 12,
+    "tests_failed": 0,
+    "prior_sql_tests_passed": 43,
+    "equivalent_snapshot_passes": 9,
+    "inverse_boundary_tenant_snapshot_mismatches": 9,
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF025/sql-oracle-tests.txt",
+        "sha256": "f9f9ebad7057ebca3a3dffad677c05fb024894576113dffd0569daba894c3b6a"
+      }
+    ],
+    "artifact": {
+      "id": 16419360240,
+      "name": "tracefault-g2-sql-evidence",
+      "size_bytes": 7379,
+      "github_reported_zip_digest": "sha256:4bb0fb674947b48e06109315bc8705cbe8fd7a6415ac84cb590728e131a7e286",
+      "verification_scope": "Exact successful SHA, job log and downloaded ZIP independently hashed; exact sql-oracle-tests.txt extracted and independently hashed.",
+      "independently_verified_zip_sha256": "4bb0fb674947b48e06109315bc8705cbe8fd7a6415ac84cb590728e131a7e286"
+    }
+  },
+  "limitations": [
+    "Result agreement on three synthetic snapshots is not proof of universal SQL equivalence; >=51 is equivalent to >50 on these fixture values only. Human semantics, mutation validation and hidden challenge remain later.",
+    "Reader is nonowner but can read both synthetic tenants and metadata for fixture verification; TF026 mandatory tenant-specific grants/RLS, canaries and independent before/after protected state checks. No production deployment or external invocation.",
+    "Exact numeric/positional column policy is conservative; no arbitrary tolerance or floating-point coercion, explicit order required, clarification not assessed by SQL. Per-operation bounds are not whole-run deadline. Full orchestration and policy integration later.",
+    "Original V3 source not freshly accessible; frozen TF025 criterion applied. No model accuracy or validated mutation counts claimed. AskData untouched."
+  ]
+}
