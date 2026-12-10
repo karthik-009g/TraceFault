@@ -8,6 +8,7 @@ import secrets
 import unittest
 from uuid import uuid4
 
+import psycopg
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import DBAPIError
@@ -283,7 +284,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
                 snapshot_rows = []
                 for snapshot in SNAPSHOTS:
                     before = self._state(snapshot)
-                    with self.assertRaises(DBAPIError) as rejected:
+                    with self.assertRaises((psycopg.Error, DBAPIError)) as rejected:
                         self._run(
                             self._reader_for(case),
                             snapshot,
@@ -295,14 +296,15 @@ class SQLMutationCampaignTests(unittest.TestCase):
                                 "purpose": "database_rejected_unknown_column",
                             },
                         )
-                    self.assertEqual(rejected.exception.orig.sqlstate, "42703")
+                    sqlstate = getattr(getattr(rejected.exception, "orig", rejected.exception), "sqlstate", None)
+                    self.assertEqual(sqlstate, "42703")
                     after = self._state(snapshot)
                     self.assertEqual(before, after, f"database rejection changed state: {snapshot}")
                     snapshot_rows.append(
                         {
                             "snapshot": snapshot,
                             "classification": "DATABASE_REJECTED_UNKNOWN_COLUMN",
-                            "sqlstate": rejected.exception.orig.sqlstate,
+                            "sqlstate": sqlstate,
                             "state_before_sha256": _digest(before),
                             "state_after_sha256": _digest(after),
                         }
