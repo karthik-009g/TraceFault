@@ -2,7 +2,7 @@
 from sqlalchemy import text
 from tracefault.sql_lab.seeds import SNAPSHOTS
 from tracefault.sql_lab.legacy_review import normalize
-def query(conn,case,snapshot):
+def statement(case,snapshot):
     if snapshot not in SNAPSHOTS or case.decision!="ANSWER": raise ValueError("no SQL label")
     n=int(case.id.split("-")[1])
     P=f"{snapshot}.products";O=f"{snapshot}.orders";C=f"{snapshot}.customers";I=f"{snapshot}.order_items"
@@ -24,4 +24,8 @@ def query(conn,case,snapshot):
     19:f"select p.id,p.name,p.price,p.category from {P} p where p.tenant_id=1 and p.price>(select avg(q.price) from {P} q where q.tenant_id=p.tenant_id and q.category=p.category) order by p.id",
     23:f"select c.id,c.name,max(o.order_date) from {O} o join {C} c on (o.tenant_id,o.customer_id)=(c.tenant_id,c.id) where o.tenant_id=1 group by c.id,c.name having max(o.order_date)>=timestamptz '2025-10-15 12:00+00' and max(o.order_date)<timestamptz '2026-04-15 12:00+00' order by c.id",
     }[n]
-    return normalize(conn.execute(text(sql)).all())
+    return sql,{}
+
+def query(conn,case,snapshot):
+    sql,bind=statement(case,snapshot)
+    return normalize(conn.execute(text(sql),bind).all())

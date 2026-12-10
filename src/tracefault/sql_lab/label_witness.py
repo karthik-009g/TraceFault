@@ -5,7 +5,7 @@ from sqlalchemy import text
 from tracefault.sql_lab.intents import Family as F
 from tracefault.sql_lab.seeds import SNAPSHOTS
 from tracefault.sql_lab.labels import normalized
-def query(conn,intent,snapshot):
+def statement(intent,snapshot):
     if snapshot not in SNAPSHOTS or intent.decision!="ANSWER": raise ValueError("unsupported witness")
     p=intent.parameter;f=intent.family
     P=f"{snapshot}.products";O=f"{snapshot}.orders";C=f"{snapshot}.customers";I=f"{snapshot}.order_items";E=f"{snapshot}.employees";A=f"{snapshot}.payments";R=f"{snapshot}.refunds"
@@ -34,4 +34,8 @@ def query(conn,intent,snapshot):
     elif f==F.INACTIVE: sql=f"select customer_id from {O} where tenant_id=:t group by customer_id having max(order_date)<cast(:p || 'T00:00:00Z' as timestamptz) order by customer_id"
     elif f==F.MONTHLY: sql=f"select to_char(order_date at time zone 'UTC','YYYY-MM'),count(*),sum(total) from {O} where tenant_id=:t and status=:p group by 1 order by 1"
     else: raise ValueError("unknown family")
+    return sql,bind
+
+def query(conn,intent,snapshot):
+    sql,bind=statement(intent,snapshot)
     return normalized(conn.execute(text(sql),bind).all())
