@@ -130,7 +130,7 @@ def mutations(cases):
         sql = render_case(case)
         family = intent.family
 
-        if family in (Family.STATUS_TOTAL, Family.MONTHLY, Family.CATEGORY_REVENUE):
+        if family in (Family.STATUS_TOTAL, Family.CATEGORY_REVENUE):
             match = re.search(r"\bstatus='(paid|pending|cancelled|refunded)'", sql)
             if match:
                 status = match.group(1)

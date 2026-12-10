@@ -77,7 +77,7 @@ class SQLMutationCampaignTests(unittest.TestCase):
     def _decision(self, sql, snapshot):
         decision = validate(sql, snapshot=snapshot)
         if not decision.allowed or not decision.canonical_sql:
-            raise AssertionError(f"query is not policy-allowed for {snapshot}: {decision.code}")
+            raise AssertionError(f"query is not policy-allowed for {snapshot}: {decision.code}; sql={sql!r}")
         return decision
 
     def _run_canonical(self, engine, snapshot, canonical_sql):
