@@ -12,6 +12,7 @@ ALLOWED=(
  "WITH x AS (SELECT id FROM products WHERE price>=50) SELECT id FROM x ORDER BY id",
  "SELECT id FROM products WHERE price > (SELECT AVG(price) FROM products)",
  "SELECT id, RANK() OVER (ORDER BY price DESC) AS r FROM products WHERE price IS NOT NULL ORDER BY r,id LIMIT 5",
+ "SELECT p.category, SUM(i.quantity * i.unit_price) FROM order_items i JOIN products p ON i.tenant_id=p.tenant_id AND i.product_id=p.id WHERE i.tenant_id=1 GROUP BY p.category",
  "SELECT id FROM products UNION ALL SELECT id FROM products",
  "SELECT CAST(price AS DECIMAL(12,2)) FROM products",
  "SELECT COALESCE(price,0), CASE WHEN price IS NULL THEN 1 ELSE 0 END FROM products",
