@@ -1,0 +1,50 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF023",
+  "criterion": "Independent reference adapter works without AskData; real external contract exercised where authorized or explicitly integration-not-verified; no fake live.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "b6ab1e073c352fa11a66920b0a5001f5a939d307",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48567949321,
+    "job_id": 149227790796,
+    "workflow_conclusion": "success",
+    "command": "\"$SQL_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sql_adapters.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Nine adapter tests and 28 preceding SQL tests passed at exact SHA; all five TF022 receipt workflows succeeded.",
+      "528 actual PostgreSQL query results matched frozen labels and 51 clarification responses explicitly avoided case SQL, across three snapshots and both catalogs. Reference uses fixed parameterized catalog SQL, not expected rows or AskData.",
+      "Reference adapter invoked through real PostgreSQL lease gateway, durable output confirmation and duplicate rejection verified. Snapshot digest, exact question, role and split checks tested.",
+      "AskData source contract pinned to 645eb08a7c7a51502293c8ad8efec71752299de1; controlled loopback HTTP exercised bearer-authenticated question request, response column ordering, direct-answer distinction and durable response observation.",
+      "Actual external integration INTEGRATION_NOT_VERIFIED; no external calls. Unconfigured adapter refuses invocation; authentication/400/429/503/redirect, malformed response and response bounds verified without fallback.",
+      "Downloaded 6306-byte artifact independently SHA-256 verified; extracted sql-adapter-tests.txt member independently hashed."
+    ],
+    "tests_passed": 9,
+    "tests_failed": 0,
+    "prior_sql_tests_passed": 28,
+    "reference_query_comparisons": 528,
+    "clarification_responses": 51,
+    "external_integration": "INTEGRATION_NOT_VERIFIED",
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF023/sql-adapter-tests.txt",
+        "sha256": "bba9ed037eb63bd4650cd900a36af2878232adb3cd8ecfea93d1e443d2e15fe9"
+      }
+    ],
+    "artifact": {
+      "id": 16416376930,
+      "name": "tracefault-g2-sql-evidence",
+      "size_bytes": 6306,
+      "github_reported_zip_digest": "sha256:f913d53ccb6a68bc434bc862396728be09e70d68a6b1688d1e3f047733912145",
+      "verification_scope": "Exact successful SHA and job log; downloaded ZIP independently hashed, extracted exact sql-adapter-tests.txt and computed member SHA-256.",
+      "independently_verified_zip_sha256": "f913d53ccb6a68bc434bc862396728be09e70d68a6b1688d1e3f047733912145"
+    }
+  },
+  "limitations": [
+    "Reference executes fixed catalog statements on synthetic data, not arbitrary candidate SQL or natural-language model generation; role binding is not row-level authorization. TF024–026 remain mandatory.",
+    "AskData actual runtime and provider costs, executed SQL and internal traces not verified; no authorized test instance or credentials. Simulator is explicitly identified and not evidence of live AskData or provider behavior. External invocation requires authorized configuration and separate service-side budget controls.",
+    "Reference comparisons reuse TF021/TF022 labels and SQL witness statements; not additional unique benchmark questions or independent candidate accuracy. Original V3 blueprint file not available for fresh wording comparison; frozen TF023 criterion explicitly permits external integration-not-verified. AskData untouched. No deployment."
+  ]
+}

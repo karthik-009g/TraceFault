@@ -274,7 +274,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful tested SHA, 25 individual source-pinned reviews, 48 actual PostgreSQL comparisons, seven new and 21 previous SQL tests; independently hashed downloaded ZIP and test member. Frozen criterion used, human review not claimed."
+    },
+    {
+      "path": "docs/receipts/TF023/sql-adapters.json",
+      "blob": "31c8c767262bb1f390058290121b8b75cd71e0a2",
+      "tasks": [
+        "TF023"
+      ],
+      "sha": "b6ab1e073c352fa11a66920b0a5001f5a939d307",
+      "run": 48567949321,
+      "job": 149227790796,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful tested SHA; 9 new and 28 prior SQL tests, actual PostgreSQL reference and fenced confirmation, 528 result comparisons, 51 clarification responses, controlled HTTP external contract; actual AskData explicitly INTEGRATION_NOT_VERIFIED as permitted by frozen criterion. Downloaded artifact and member independently hashed."
     }
   ],
-  "note": "TF022 legacy golden review evidence reviewed; frozen ledger derives progress."
+  "note": "TF023 reference and optional external adapter evidence reviewed; frozen ledger derives progress."
 }

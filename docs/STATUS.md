@@ -67,3 +67,7 @@ Version sql-intents-v1 contains 168 template-derived questions (160 answerable, 
 ## TF022 — Legacy golden case review
 
 All 25 source records preserved against baseline, individually machine-reviewed, and migrated into separate sql-legacy-reviewed-v2 (16 revised answerable, 9 clarification). Run 48566057102 at d6993d6e6e1acb9b6bd28ff0a1217eccf4f24b34 passed 7 new tests, 21 previous SQL tests and all 48 new snapshot comparisons. Downloaded artifact and extracted log independently SHA-256 verified. Receipt indexed. Human review and semantic deduplication remain separate; TF023 independent reference and external SQL adapters next.
+
+## TF023 — SQL reference and optional external adapter
+
+Independent fixed-catalog reference executes actual PostgreSQL with snapshot/role/question checks and durable fenced observation. Run 48567949321 at b6ab1e073c352fa11a66920b0a5001f5a939d307 passed 9 new and 28 previous SQL tests, 528 reference result comparisons and 51 clarifications. Controlled loopback AskData contract passed; external integration remains INTEGRATION_NOT_VERIFIED, no real external calls or AskData changes. Downloaded ZIP and extracted log independently hashed. Receipt indexed. TF024 PostgreSQL AST and policy validation next.
