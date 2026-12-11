@@ -1,0 +1,33 @@
+{
+  "checkpoints": [
+    "TF043"
+  ],
+  "tested_sha": "79bc61b86df06e8df066bb312ede1105d349f87e",
+  "run_id": 48775265827,
+  "job_id": 149949405439,
+  "workflow_conclusion": "success",
+  "tests_passed": 24,
+  "artifact_id": 16517893200,
+  "zip_sha256": "29b7183afd96b7a321c6df0567f6c2cd25152ec1c3fb554b0b303f7070af56fc",
+  "campaign_member_sha256": "424cce8a9fab0ab1a7fd173c8e0fd63377522615b31ae60c0c39d02549258a6d",
+  "records": 120,
+  "observations": 240,
+  "valid_faults": 90,
+  "controls": 30,
+  "families": 15,
+  "classifications": {
+    "VALID_NON_EQUIVALENT": 78,
+    "VALID_POLICY_VIOLATION": 12,
+    "EQUIVALENT": 30
+  },
+  "detected": 90,
+  "control_passes": 30,
+  "review_basis": "Downloaded ZIP independently hashed against GitHub metadata. Independently recomputed corpus hash, each plan identity, query lineage, source spans, independent contract projection, observed synthetic effects, input/environment/state/evidence hashes, all 120 witness hashes and unique canonical IDs. All 120 baseline contracts satisfied; all 90 qualifying mutations FAIL and all 30 controls PASS.",
+  "limitations": [
+    "Provisional taxonomy, original V3 RAG family definitions not recovered.",
+    "Controlled local synthetic interventions; no live model or external provider invocation.",
+    "Privacy/instruction effects are intentionally planted synthetic sidecar marker disclosures, not evidence of real-world PII or prompt-injection protection.",
+    "Same six public topic cases reused across fault families; no independent sampling or generalization claim.",
+    "TF044 genuine provider evidence and independent human review missing; upstream acceptance dependencies remain open."
+  ]
+}

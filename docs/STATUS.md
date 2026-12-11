@@ -139,3 +139,7 @@ G4 run 48772975176 passed all 20 tests at e8eced6119d38909f2c17b5d6a8f47385fb303
 ## TF043 candidate
 
 Provisional RAG01–15 mapping documented because original V3 definitions were not recovered. Controlled retrieval and generation interventions run against the real local reference with independent contract projections, shared typed registry/witness classification, state digest, exact recovery and downstream evaluator comparison. Target 90 distinct valid faults and 30 scoped equivalent controls; synthetic private and untrusted-document markers only, no real PII or provider calls. All rejected/non-activated candidates retained; verification pending. Human review, actual provider execution and original taxonomy approval outstanding; frozen ledger unchanged.
+
+## TF043 runtime review
+
+Run 48775265827 passed G4 at 79bc61b86df06e8df066bb312ede1105d349f87e. Independently verified archive, all 120 plan and witness identities, 240 observations, source spans, corpus/environment hashes and canonical uniqueness. 90 qualifying faults (78 non-equivalent, 12 controlled synthetic policy effects) across 15 provisional families and 30 equivalent controls. All 90 detected and all 30 controls passed; no invalid or nonactivated cases counted. Review: docs/audit/TF043_RUNTIME_REVIEW.json. Controlled sidecar canaries and public cases only; no human review, live provider evidence or original taxonomy approval. Frozen ledger unchanged.
