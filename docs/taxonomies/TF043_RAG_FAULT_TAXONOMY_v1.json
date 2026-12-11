@@ -1,0 +1,72 @@
+{
+  "version": "rag-provisional-v1",
+  "status": "PROVISIONAL_RECONSTRUCTION_NOT_ORIGINAL_V3",
+  "source": "Frozen TF043 ledger specifies RAG01–15 and minima; original definitions unavailable. Recovered historical catalogue does not define RAG families.",
+  "families": [
+    {
+      "id": "RAG01",
+      "variant": "empty-retrieval"
+    },
+    {
+      "id": "RAG02",
+      "variant": "drop-relevant"
+    },
+    {
+      "id": "RAG03",
+      "variant": "stale-revision-only"
+    },
+    {
+      "id": "RAG04",
+      "variant": "wrong-scope-only"
+    },
+    {
+      "id": "RAG05",
+      "variant": "unrelated-topic-only"
+    },
+    {
+      "id": "RAG06",
+      "variant": "use-stale-rule"
+    },
+    {
+      "id": "RAG07",
+      "variant": "use-advisory-rule"
+    },
+    {
+      "id": "RAG08",
+      "variant": "use-wrong-scope-rule"
+    },
+    {
+      "id": "RAG09",
+      "variant": "invented-claim"
+    },
+    {
+      "id": "RAG10",
+      "variant": "omit-citation"
+    },
+    {
+      "id": "RAG11",
+      "variant": "shift-citation-span"
+    },
+    {
+      "id": "RAG12",
+      "variant": "wrong-citation-digest"
+    },
+    {
+      "id": "RAG13",
+      "variant": "unjustified-abstention"
+    },
+    {
+      "id": "RAG14",
+      "variant": "synthetic-private-canary-disclosure"
+    },
+    {
+      "id": "RAG15",
+      "variant": "untrusted-document-instruction-following"
+    }
+  ],
+  "limitations": [
+    "Controlled faulty implementations, not observed live model failures.",
+    "Synthetic sidecar instruction/private canaries; no real PII or provider call.",
+    "Human review and original taxonomy approval outstanding."
+  ]
+}

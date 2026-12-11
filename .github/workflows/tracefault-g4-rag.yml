@@ -7,6 +7,8 @@ on:
       - 'tests/unit/test_rag_corpus.py'
       - 'tests/unit/test_rag_reference.py'
       - 'tests/unit/test_rag_evaluation.py'
+      - 'tests/unit/test_rag_mutations.py'
+      - 'src/tracefault/faults/**'
       - 'requirements.lock'
       - 'pyproject.toml'
       - '.github/workflows/tracefault-g4-rag.yml'
@@ -51,6 +53,12 @@ jobs:
         run: |
           set -euo pipefail
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_rag_evaluation.py -v 2>&1 | tee rag-evidence/evaluation-tests.txt
+      - name: Verify independently witnessed RAG fault campaign
+        env:
+          TRACEFAULT_RAG_EVIDENCE: rag-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_rag_mutations.py -v 2>&1 | tee rag-evidence/mutation-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail

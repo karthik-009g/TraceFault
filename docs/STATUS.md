@@ -135,3 +135,7 @@ G4 run 48771665993 passed 14 tests and G2 run 48771666041 passed the full Postgr
 ## TF040–042 runtime review
 
 G4 run 48772975176 passed all 20 tests at e8eced6119d38909f2c17b5d6a8f47385fb30301. Downloaded archive 16515993678 SHA-256 independently matched GitHub. All 160 document hashes, 200 case bindings, 120 exact answer citations, 80 justified abstentions and rank-derived metrics independently recomputed. Recall@1 2.5%, Recall@3 100%, MRR@8 0.40972, nDCG@8 0.55942. Public synthetic scope only; human reviewer packet unreviewed. Exact review: docs/audit/TF040_TF042_RUNTIME_REVIEW.json. No acceptance credit, no release claim.
+
+## TF043 candidate
+
+Provisional RAG01–15 mapping documented because original V3 definitions were not recovered. Controlled retrieval and generation interventions run against the real local reference with independent contract projections, shared typed registry/witness classification, state digest, exact recovery and downstream evaluator comparison. Target 90 distinct valid faults and 30 scoped equivalent controls; synthetic private and untrusted-document markers only, no real PII or provider calls. All rejected/non-activated candidates retained; verification pending. Human review, actual provider execution and original taxonomy approval outstanding; frozen ledger unchanged.
