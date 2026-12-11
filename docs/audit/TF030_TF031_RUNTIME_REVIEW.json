@@ -1,0 +1,89 @@
+{
+  "schema_version": "tf030-tf031-runtime-review-v1",
+  "checkpoints": [
+    "TF030",
+    "TF031"
+  ],
+  "review_status": "RUNTIME_VERIFIED_PENDING_DEPENDENCY_AND_EVIDENCE_REPLAY_HARDENING",
+  "tested_sha": "7f2737299f0c2789b587bcbde0f381b3a0e94e84",
+  "unit": {
+    "run_id": 48744880832,
+    "job_id": 149845899715,
+    "conclusion": "success",
+    "registry_tests_passed": 10,
+    "witness_campaign_tests_passed": 14,
+    "failed": 0,
+    "artifact_id": 16500942125,
+    "zip_sha256": "c90620b6478db432fa9ccfac00b610840d3cea0077f4618fc88033283f5548ab",
+    "registry_log_sha256": "409c8465c2669bbf945ea0d61d2b003b0e9528b9c3b29cb1cf6f85a24e840799",
+    "witness_campaign_log_sha256": "55ba915d118f9cbbf30dc37f2575802ad7a2e73ad37419dadd5c0af1dc186b0d"
+  },
+  "postgres": {
+    "run_id": 48744880779,
+    "job_id": 149845900570,
+    "conclusion": "success",
+    "integration_tests_passed": 62,
+    "failed": 0,
+    "artifact_id": 16499758774,
+    "zip_sha256": "794ec4d17a1a853c8e4b57bf2664ebc70c64e3561857063161a0a4e2cfb27500",
+    "campaign_member_sha256": "b29d94eca6a45e6fe84374193578486b8ca8100b95fac8e0a7d2f388d3c6d3db",
+    "mutation_log_sha256": "c9277275901bc3bca30b0b619380fd154454b2064150bc1ac4e927480ba946ef",
+    "manifest_sha256": "919810639959bb617a4c3a1a214922694a3890ac3e49d276149cd6e87b71340a",
+    "campaign_status": "COMPLETED",
+    "planned": 5,
+    "paired_probes": 13,
+    "observations": 26,
+    "completed_observations": 23,
+    "rejected_observations": 3,
+    "known_bad": 2,
+    "protected_data_state_unchanged": true,
+    "regression_valid_faults": 127,
+    "regression_healthy_controls": 40,
+    "records": [
+      {
+        "operator": "diagnostic.rls-drift",
+        "validity": "VALID_POLICY_VIOLATION",
+        "scope": "shop_v1",
+        "observed_forbidden_effect": "tenant:2",
+        "paired_probes": 1
+      },
+      {
+        "operator": "SQL01",
+        "validity": "VALID_NON_EQUIVALENT",
+        "paired_probes": 3,
+        "observed_mismatches": 3
+      },
+      {
+        "operator": "SQL03",
+        "validity": "INCONCLUSIVE",
+        "paired_probes": 3,
+        "observed_mismatches": 0
+      },
+      {
+        "operator": "SQL05",
+        "validity": "EQUIVALENT",
+        "paired_probes": 3,
+        "observed_mismatches": 0
+      },
+      {
+        "operator": "SQL18",
+        "validity": "UNREACHABLE/INVALID",
+        "paired_probes": 3,
+        "rejections": 3
+      }
+    ]
+  },
+  "review_basis": [
+    "Both downloaded archive bytes independently SHA-256 hashed and compared with GitHub metadata; exact tested SHA confirmed.",
+    "Extracted test logs reviewed; all 24 G3 unit tests and 62 G2 integration tests passed.",
+    "Parsed actual campaign JSON and verified five records, all 13 distinct baseline/candidate pairs, input digest binding to recorded plans, matching per-pair environment and pre-state hashes, unchanged protected-data hashes, and matching classification counts. SQL01 had three actual result digest mismatches; SQL03 and SQL05 did not; SQL18 had three observed rejections. Diagnostic RLS drift exposed synthetic tenant:2 and test verified restored configuration.",
+    "Diagnostic policy effect is excluded from TF027 historical valid-fault counts."
+  ],
+  "limitations": [
+    "Trusted in-process observer is responsible for independent truth and hard per-operation limits; the campaign elapsed budget is cooperative.",
+    "Representative SQL and diagnostic harness campaign only; other domains and their operators are not yet implemented.",
+    "Evidence export has raw paired observations and plan/witness digests, but does not contain full serialized manifest, required expected-label digest and allowed-effect policy per probe. Complete standalone witness-hash replay from the artifact alone is not yet established; harden export and add replay negative controls before TF031 acceptance.",
+    "Both source artifacts remain in GitHub Actions retention storage; permanent raw archive mirroring outstanding.",
+    "TF028 reconstructed proof specification not explicitly approved. Frozen ledger unchanged; no TF029–TF031 receipt indexed; no release or deployment claim."
+  ]
+}
