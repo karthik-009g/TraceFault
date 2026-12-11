@@ -131,3 +131,7 @@ TF038 run 48770750583 at bdca5d0fbb55425730a939f484ea83b1d612670b passed nine co
 ## TF039 runtime regression; TF040–042 candidates
 
 G4 run 48771665993 passed 14 tests and G2 run 48771666041 passed the full PostgreSQL workflow including RAG gateway controls at a43106305536abc9d2e3b78d485733f5ee6fc9d3. TF040–042 candidates add 200 public synthetic labeled cases (120 answerable, 80 abstention), a blind reviewer packet with independent annotation protocol, retrieval metrics and exact extractive evidence/citation oracles. Relevance is seeded independently of SUT outputs, not independently human-labeled. Span availability is document-level because the reference retrieves complete documents. External reported ranks are excluded from observed aggregate metrics. No general semantic entailment or live provider claim. Verification pending; frozen ledger unchanged.
+
+## TF040–042 runtime review
+
+G4 run 48772975176 passed all 20 tests at e8eced6119d38909f2c17b5d6a8f47385fb30301. Downloaded archive 16515993678 SHA-256 independently matched GitHub. All 160 document hashes, 200 case bindings, 120 exact answer citations, 80 justified abstentions and rank-derived metrics independently recomputed. Recall@1 2.5%, Recall@3 100%, MRR@8 0.40972, nDCG@8 0.55942. Public synthetic scope only; human reviewer packet unreviewed. Exact review: docs/audit/TF040_TF042_RUNTIME_REVIEW.json. No acceptance credit, no release claim.
