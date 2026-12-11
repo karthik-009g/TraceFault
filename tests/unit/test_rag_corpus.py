@@ -51,9 +51,15 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(d.classification,"SYNTHETIC_FICTIONAL")
             self.assertEqual(d.license,"CC0-1.0")
             self.assertTrue(d.source_id.startswith("synthetic."))
-            start=d.body.index("\n")+1
-            end=d.body.index("\n",start)
-            self.assertEqual(self.corpus.exact_span(d.revision_id,start,end,d.sha256),d.body[start:end])
+            # Exercise every nonempty line, including the final line at EOF.
+            start=0
+            for line in d.body.splitlines(keepends=True):
+                content=line.rstrip("\r\n")
+                if content:
+                    end=start+len(content)
+                    self.assertEqual(self.corpus.exact_span(d.revision_id,start,end,d.sha256),content)
+                start+=len(line)
+            self.assertEqual(start,len(d.body))
         d=self.corpus.documents[0]
         for args in ((d.revision_id,0,10,"0"*64),(d.revision_id,-1,3,d.sha256),
                      (d.revision_id,0,len(d.body)+1,d.sha256),("unknown",0,1,d.sha256)):
