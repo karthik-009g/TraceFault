@@ -105,6 +105,12 @@ class Report:
         return sum(r.witness is not None and r.witness.known_bad for r in self.records)
 
 
+def item_seed(manifest, item):
+    seed = int(stable_digest([manifest.seed, item.operator_id, item.operator_version,
+                             item.domain.value, item.stage.value, item.case_id])[:16], 16)
+    return seed - 2**64 if seed >= 2**63 else seed
+
+
 def prepare(registry: Registry, manifest: Manifest):
     if not isinstance(registry, Registry) or not isinstance(manifest, Manifest):
         raise ValueError("typed campaign inputs required")
@@ -115,9 +121,7 @@ def prepare(registry: Registry, manifest: Manifest):
         spec = registry.resolve(item.operator_id, item.operator_version).spec
         if spec.domain not in manifest.policy.domains or spec.risk not in manifest.policy.risks:
             raise ValueError("campaign policy denied operator")
-        seed = int(stable_digest([manifest.seed, item.operator_id, item.operator_version,
-                                 item.domain.value, item.stage.value, item.case_id])[:16], 16)
-        seed -= 2**64 if seed >= 2**63 else 0
+        seed = item_seed(manifest, item)
         plan = registry.plan(item.operator_id, item.operator_version,
                              Context(item.domain, item.stage, item.case_id, item.before, seed))
         planned.append((item, plan))
@@ -125,8 +129,12 @@ def prepare(registry: Registry, manifest: Manifest):
              p.case_id, p.after_sha256) for _, p in planned}
     if len(keys) != len(planned):
         raise ValueError("duplicate mutation identity")
+    return manifest_identity(manifest, planned), tuple(planned)
+
+
+def manifest_identity(manifest, planned):
     policy = manifest.policy
-    identity = hash_json({
+    return hash_json({
         "campaign_id": manifest.campaign_id, "seed": manifest.seed,
         "observer_version": manifest.observer_version,
         "policy": {"id": policy.policy_id, "version": policy.version,
@@ -136,7 +144,6 @@ def prepare(registry: Registry, manifest: Manifest):
                    "max_elapsed_ms": policy.max_elapsed_ms},
         "plans": [[p.plan_id, sorted(i.scopes), i.scoped_equivalent_control] for i, p in planned],
     })
-    return identity, tuple(planned)
 
 
 def execute_campaign(registry: Registry, manifest: Manifest, observe, *, cancelled=lambda: False):

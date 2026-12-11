@@ -10,7 +10,9 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 
 from tracefault.core.contracts import MutationValidity as V
-from tracefault.faults.campaign import Item, Manifest, Policy, execute_campaign
+from tracefault.faults.campaign import Item, Manifest, Policy, execute_campaign, prepare
+from tracefault.faults.replay import capture, replay
+from hashlib import sha256
 from tracefault.faults.registry import Choice, Domain, Operator, OperatorSpec, Recovery, Registry, Risk
 from tracefault.faults.sql import build_sql_registry, OPERATOR_VERSION
 from tracefault.faults.witness import Observation, Outcome, Probe, hash_json
@@ -56,6 +58,7 @@ def run_fault_campaign(test):
                (Risk.SEMANTIC, Risk.TENANT_BOUNDARY, Risk.DESTRUCTIVE_CANDIDATE),
                5, 13, 120000), tuple(items))
     raw = []
+    probes_by_plan = {}
 
     def state(snapshot):
         return hash_json(test._state(snapshot))
@@ -148,7 +151,9 @@ def run_fault_campaign(test):
                      allowed_effects=("tenant:1",), baseline=baseline, candidate=candidate)
 
     def observe(item, plan, scope):
-        return policy_observe(plan, scope) if item.domain == Domain.HARNESS else sql_observe(item, plan, scope)
+        probe = policy_observe(plan, scope) if item.domain == Domain.HARNESS else sql_observe(item, plan, scope)
+        probes_by_plan.setdefault(plan.plan_id, []).append(probe)
+        return probe
 
     initial = {s: state(s) for s in SNAPSHOTS}
     report = execute_campaign(registry, manifest, observe)
@@ -161,15 +166,29 @@ def run_fault_campaign(test):
     test.assertEqual(actual, expected)
     test.assertEqual({s: state(s) for s in SNAPSHOTS}, initial)
     test.assertEqual(len(raw), 26)
+    _, prepared = prepare(registry, manifest)
+    bundle = capture(manifest, prepared, report, probes_by_plan)
+    bundle_hash = sha256(bundle).hexdigest()
+    test.assertEqual(replay(bundle, expected_sha256=bundle_hash), report)
+    # Verify actual observation references against independently captured raw materials.
+    indexed = {(r["plan_id"], r["scope"], r["baseline"]): hash_json(r) for r in raw}
+    test.assertEqual(len(indexed), 26)
+    for plan_id, probes in probes_by_plan.items():
+        for probe in probes:
+            test.assertEqual(probe.baseline.evidence_sha256, indexed[(plan_id, probe.scope, True)])
+            test.assertEqual(probe.candidate.evidence_sha256, indexed[(plan_id, probe.scope, False)])
     output = os.environ.get("TRACEFAULT_FAULT_CAMPAIGN_EVIDENCE")
     if output:
         path = Path(output)
         path.parent.mkdir(parents=True, exist_ok=True)
+        path.with_name("fault-campaign-replay.json").write_bytes(bundle)
+        path.with_name("fault-campaign-replay.sha256").write_text(bundle_hash + "\n", encoding="ascii")
         path.write_text(json.dumps({
             "schema_version": "tf030-tf031-provisional-v1",
             "tested_sha": os.environ.get("GITHUB_SHA", "LOCAL_UNCOMMITTED"),
             "mode": "REAL_DISPOSABLE_POSTGRESQL_INTEGRATION",
             "report": asdict(report), "independent_observations": raw,
+            "replay_bundle_sha256": bundle_hash, "standalone_replay_verified": True,
             "classifications": dict(Counter(v.value for v in actual.values())),
             "protected_state_unchanged": True,
             "diagnostic_policy_effect_not_counted_in_tf027": True,

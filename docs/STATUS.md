@@ -99,3 +99,7 @@ TF029 registry run 48743885247 passed all ten tests at 9db69816ba70f2f8581cf7cfc
 ## TF030–TF031 — runtime verification
 
 At 7f2737299f0c2789b587bcbde0f381b3a0e94e84, G3 run 48744880832 passed 24 unit tests and G2 run 48744880779 passed 62 integration tests. Both archives independently downloaded and SHA-256 verified. Five-class PostgreSQL campaign completed 13 paired probes/26 observations with two known-bad witnesses; synthetic RLS drift restored, all protected data hashes unchanged. Historical TF027 regression remains 127 valid faults/40 controls. Exact review and hashes: docs/audit/TF030_TF031_RUNTIME_REVIEW.json. Full standalone manifest/probe-policy evidence replay remains an improvement before TF031 acceptance. TF028 operational proof approval remains pending; ledger unchanged.
+
+## TF031 replay hardening and TF032 candidate registry
+
+Completed-campaign export now includes manifest, exact planned transformations, required expected-label and allowed-effect policy per probe, and report. Offline replay rebuilds classification and verifies the externally pinned bundle digest; real PostgreSQL test also binds all raw observation hashes. Replay verifies recorded lineage, not historical execution truth or registry source selection. TF032 adds typed versioned categorical and advisory plugins, evidence byte/grade checks, threshold/calibration metadata and fail-closed critical gating. No live judge or human calibration claim. Candidate runtime verification pending; ledger unchanged.
