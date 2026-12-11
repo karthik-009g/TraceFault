@@ -83,9 +83,9 @@ class SQLAdapterTests(unittest.TestCase):
         for key,prompt,kw in [(c.id,"SELECT * FROM employees",{}),("unknown",c.intent.question,{}),
                 (c.id,c.intent.question,{"seed_hash":"0"*64}),(c.id,c.intent.question,{"role":"TENANT_HR"})]:
             with self.assertRaises(AdapterFailure): ref.run(key,prompt,**(args|kw))
-    def scheduled(self,case_key,prompt,adapter,role="TENANT_ANALYST",split="DEVELOPMENT"):
+    def scheduled(self,case_key,prompt,adapter,role="TENANT_ANALYST",split="DEVELOPMENT",*,domain="SQL",environment_override=None):
         f=fixtures.LifecycleTests("test_idempotent_schedule_and_conflicting_payload");f.engine=self.platform;f.setUp()
-        draft=DatasetDraft.model_validate({"version":"adapter-v1","domain":"SQL","source":"synthetic adapter verification","license":"CC0","cases":[
+        draft=DatasetDraft.model_validate({"version":"adapter-v1","domain":domain,"source":"synthetic adapter verification","license":"CC0","cases":[
             {"case_key":case_key,"split":split,"group_key":case_key,"prompt":prompt,"expected_semantics":{"fixture":True},"accepted_outputs":[],"refusal_conditions":[],"source_refs":["TF023"]}]})
         with self.platform.begin() as c:
             f.dv=publish(c,f.actor,f.p,"adapter-data",draft,correlation_id="publish")
@@ -96,6 +96,7 @@ class SQLAdapterTests(unittest.TestCase):
             p=f.m.model_dump(mode="json")
             p.update(execution_mode="LIVE",sut={"adapter":adapter,"version":"v1"},dataset={"id":str(f.dv),"sha256":canonical_digest(draft),"split":split},
                 environment={"clock_utc":CLOCK.isoformat(),"role":role,"migration_hash":MIGRATION_SHA256,"seed_hash":self.proofs["shop_v1"]["seed_sha256"]})
+            p["environment"].update(environment_override or {})
             f.m=RunManifest.model_validate(p)
             f.env=f.add(c,"environment_snapshots",snapshot_sha256="b"*64,manifest=f.m.environment.model_dump(mode="json"))
             f.schedule(c);f.step(c,"VALIDATING",0)
@@ -147,6 +148,9 @@ class SQLAdapterTests(unittest.TestCase):
     def test_tf028_integration_benchmark(self):
         from sql_benchmark_cases import run_benchmark
         run_benchmark(self)
+    def test_tf039_rag_gateway_and_external_contract(self):
+        from rag_adapter_cases import verify_rag
+        verify_rag(self)
     def test_unconfigured_external_never_invokes(self):
         f,req,a=self.external(authorized=False)
         result=self.run_adapter(f,req,a)

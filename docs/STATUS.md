@@ -123,3 +123,7 @@ Run 48764545850 passed 62 PostgreSQL tests but failed the new adequacy-report CL
 ## TF035–TF036 verified and TF038 candidate
 
 Run 48765711709 at ebe559d024a5ebad4e9644d42c609e1aa61d2bbe passed all 62 SQL integrations and the new artifact-derived adequacy reporting step. G3 run 48765711556 passed 57 unit tests. Independently downloaded archive digest and source member checked; independent recomputation agrees with both confusion matrices (169 eligible, 62 excluded). Review in docs/audit/TF035_TF036_RUNTIME_REVIEW.json. TF038 candidate adds 160 fictional versioned document records across 120 logical documents and 40 topics, with 40 advisory conflicts, 40 scope distractors, explicit revision provenance and canonical artifact verification. No independent human labels or live RAG claim. Acceptance dependencies remain open; frozen ledger unchanged.
+
+## TF038 verified; TF039 candidate
+
+TF038 run 48770750583 at bdca5d0fbb55425730a939f484ea83b1d612670b passed nine corpus tests after correcting EOF citation test. TF039 candidate implements real deterministic BM25 document ranking, extractive generation from retrieved approved effective-scope policy only, explicit abstention, citation digests and actual retrieve/generate spans. Local LIVE reference runs through fenced gateway; external adapter is explicit authorized HTTP contract with reported/unverified ranks and missing provider evidence. Public synthetic regression cases are not independent human labels. G4 unit and G2 durable gateway integration verification pending; frozen ledger unchanged.

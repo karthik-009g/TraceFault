@@ -8,6 +8,8 @@ on:
       - 'tests/integration/test_sql_intents.py'
       - 'tests/integration/test_legacy_sql_review.py'
       - 'tests/integration/test_sql_adapters.py'
+      - 'tests/integration/rag_adapter_cases.py'
+      - 'src/tracefault/rag_lab/**'
       - 'tests/integration/sql_benchmark_cases.py'
       - 'tests/integration/test_sql_policy.py'
       - 'tests/integration/test_sql_oracle.py'
