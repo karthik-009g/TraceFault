@@ -8,6 +8,7 @@ on:
       - 'tests/integration/test_sql_intents.py'
       - 'tests/integration/test_legacy_sql_review.py'
       - 'tests/integration/test_sql_adapters.py'
+      - 'tests/integration/sql_benchmark_cases.py'
       - 'tests/integration/test_sql_policy.py'
       - 'tests/integration/test_sql_oracle.py'
       - 'tests/integration/test_sql_mutations.py'
@@ -72,7 +73,9 @@ jobs:
         run: |
           set -euo pipefail
           "$SQL_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_legacy_sql_review.py -v 2>&1 | tee sql-evidence/legacy-review-tests.txt
-      - name: Verify independent reference and optional external SQL adapter
+      - name: Verify independent reference, external SQL adapter and TF028 integration proofs
+        env:
+          TRACEFAULT_SQL_BENCHMARK_EVIDENCE: sql-evidence/sql-integration-benchmark.json
         run: |
           set -euo pipefail
           "$SQL_PYTHON" -I -c 'import os; from sqlalchemy import create_engine,text; e=create_engine(os.environ["TRACEFAULT_SQL_LAB_DATABASE_URL"],isolation_level="AUTOCOMMIT"); c=e.connect(); c.execute(text("CREATE DATABASE tracefault_test")); c.close(); e.dispose()'

@@ -144,6 +144,9 @@ class SQLAdapterTests(unittest.TestCase):
         self.assertNotIn("synthetic-token",result.model_dump_json())
         with self.platform.connect() as c: self.assertTrue(live_receipt(c,f.p,f.m.run_id,req.dataset_case_id,observed,200))
         print("askdata_controlled_contract_verified=true external_integration=INTEGRATION_NOT_VERIFIED",flush=True)
+    def test_tf028_integration_benchmark(self):
+        from sql_benchmark_cases import run_benchmark
+        run_benchmark(self)
     def test_unconfigured_external_never_invokes(self):
         f,req,a=self.external(authorized=False)
         result=self.run_adapter(f,req,a)
