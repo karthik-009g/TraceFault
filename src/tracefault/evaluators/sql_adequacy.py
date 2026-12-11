@@ -11,7 +11,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from tracefault.evaluators.adequacy import Decision, Evaluator, Label, Truth, check_hash, digest, summarize
+from tracefault.evaluators.adequacy import Decision, Evaluator, Label, Prediction, Truth, check_hash, digest, summarize
 from tracefault.evaluators.paired import compare
 from tracefault.sql_lab import oracle, policy
 from tracefault.sql_lab.seeds import SNAPSHOTS
