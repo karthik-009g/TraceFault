@@ -235,6 +235,10 @@ def critical_decision(registry: Registry, *, request: Input,
         registry.resolve(*key)
         if assessment.raw_details.get("scope_sha256") != request.scope_sha256:
             raise ValueError("assessment run/case scope mismatch")
+        if key in required and assessment.raw_details.get("input_sha256") != request.input_sha256:
+            raise ValueError("critical assessment evidence input mismatch")
+        if key in required and assessment.status == EvaluationStatus.ASSESSED and set(assessment.evidence_ids) != set(request.required_evidence_ids):
+            raise ValueError("critical assessment evidence links mismatch")
         if key in indexed:
             raise ValueError("duplicate evaluator decision")
         indexed[key] = assessment

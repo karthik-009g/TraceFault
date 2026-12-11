@@ -14,6 +14,7 @@ on:
       - 'tests/integration/test_sql_mutations.py'
       - 'tests/integration/fault_witness_sql.py'
       - 'src/tracefault/faults/**'
+      - 'src/tracefault/evaluators/**'
       - 'docs/taxonomies/TF027_SQL_FAULT_TAXONOMY_v1.json'
       - 'golden_datasets/v1/**'
       - 'requirements.lock'
@@ -97,6 +98,12 @@ jobs:
         run: |
           set -euo pipefail
           "$SQL_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_sql_mutations.py -v 2>&1 | tee sql-evidence/sql-mutation-tests.txt
+      - name: Derive adequacy and paired diagnostic from actual PostgreSQL evidence
+        run: |
+          set -euo pipefail
+          source=sql-evidence/sql-mutation-campaign.json
+          digest=$(sha256sum "$source" | cut -d ' ' -f1)
+          "$SQL_PYTHON" -I -m tracefault.evaluators.sql_adequacy --source "$source" --expected-sha256 "$digest" --output sql-evidence/sql-adequacy-paired.json | tee sql-evidence/sql-adequacy-paired.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail

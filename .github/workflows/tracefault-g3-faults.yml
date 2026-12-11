@@ -12,6 +12,7 @@ on:
       - 'src/tracefault/evaluators/**'
       - 'tests/unit/test_fault_replay_evaluators.py'
       - 'tests/unit/test_advisory_baselines.py'
+      - 'tests/unit/test_adequacy_paired.py'
       - 'src/askdata_quality/utils/sql_comparator.py'
       - 'requirements.lock'
       - 'pyproject.toml'
@@ -58,6 +59,10 @@ jobs:
         run: |
           set -euo pipefail
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_advisory_baselines.py -v 2>&1 | tee fault-evidence/advisory-baseline-tests.txt
+      - name: Verify adequacy and paired statistical controls
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_adequacy_paired.py -v 2>&1 | tee fault-evidence/adequacy-paired-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail

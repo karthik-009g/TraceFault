@@ -160,6 +160,16 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(result.status, "NOT_EVALUATED")
         self.assertEqual(result.uncertainty, "REQUIRED_EVIDENCE_ROLE_MISMATCH")
 
+    def test_same_case_changed_evidence_cannot_reuse_pass(self):
+        r = self.registry("PASS")
+        passed = self.assess(r, self.hard)
+        changed = self.request.model_copy(update={"evidence": (self.ref.model_copy(update={"sha256": digest("changed")}),)})
+        with self.assertRaises(ValueError):
+            critical_decision(r, request=changed, required=self.required, assessments=(passed,))
+        changed_links = passed.model_copy(update={"evidence_ids": (uuid4(),)})
+        with self.assertRaises(ValueError):
+            critical_decision(r, request=self.request, required=self.required, assessments=(changed_links,))
+
     def test_duplicate_plugins_and_advisory_gate_rejected(self):
         plugin = Plugin(self.hard, lambda *a: None)
         with self.assertRaises(ValueError):
