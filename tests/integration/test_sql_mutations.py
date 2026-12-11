@@ -645,5 +645,9 @@ class SQLMutationCampaignTests(unittest.TestCase):
             flush=True,
         )
 
+    def test_tf030_tf031_witness_and_campaign(self):
+        from fault_witness_sql import run_fault_campaign
+        run_fault_campaign(self)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

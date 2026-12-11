@@ -1,0 +1,22 @@
+{
+  "checkpoint": "TF029",
+  "status": "RUNTIME_VERIFIED_PENDING_DEPENDENCY",
+  "tested_sha": "9db69816ba70f2f8581cf7cfcd4b2f60c31b712f",
+  "workflow_run_id": 48743885247,
+  "job_id": 149842580816,
+  "workflow_conclusion": "success",
+  "tests_passed": 10,
+  "tests_failed": 0,
+  "artifact": {
+    "id": 16500395937,
+    "size_bytes": 1485,
+    "sha256": "bf14f59aa4108a246cc2ef8f8b2e86527a9baf6da350b0facf1848f9bac39c23",
+    "registry_tests_sha256": "3273d0c29ddeadfdefeb0412465086be09de19f09045f3dcccdca8eb10cf472e"
+  },
+  "limitations": [
+    "Exact downloaded ZIP bytes and test log independently hashed; test log confirms all ten tests.",
+    "SQL operators implemented; RAG, agent, ML and harness taxonomies will be added under later checkpoints.",
+    "Registry plans do not establish mutation validity or execute any payload.",
+    "TF028 operational specification approval remains outstanding; no receipt index credit."
+  ]
+}

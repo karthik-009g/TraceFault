@@ -12,6 +12,8 @@ on:
       - 'tests/integration/test_sql_policy.py'
       - 'tests/integration/test_sql_oracle.py'
       - 'tests/integration/test_sql_mutations.py'
+      - 'tests/integration/fault_witness_sql.py'
+      - 'src/tracefault/faults/**'
       - 'docs/taxonomies/TF027_SQL_FAULT_TAXONOMY_v1.json'
       - 'golden_datasets/v1/**'
       - 'requirements.lock'
@@ -91,6 +93,7 @@ jobs:
       - name: Verify deterministic TF027 SQL mutation campaign on PostgreSQL
         env:
           TRACEFAULT_SQL_MUTATION_EVIDENCE: sql-evidence/sql-mutation-campaign.json
+          TRACEFAULT_FAULT_CAMPAIGN_EVIDENCE: sql-evidence/fault-witness-campaign.json
         run: |
           set -euo pipefail
           "$SQL_PYTHON" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_sql_mutations.py -v 2>&1 | tee sql-evidence/sql-mutation-tests.txt

@@ -91,3 +91,7 @@ Run 48618997023 at a195c81306bb70afcefb65f7f458361478b2f6ee passed the real Post
 ## TF028 — provisional benchmark runtime verified
 
 Run 48743173912, job 149840183063, tested f45f2a78bac2ef25e67e26a0af576f4f61de805a; all G2 steps passed. Downloaded artifact 16500023526 matches its GitHub SHA-256; all 19 records across seven proposed proof groups independently inspected. Wrong HTTP 200 controls failed, both tenant write denials preserved state, unavailable LIVE invocation was not evaluated. Review recorded in docs/audit/TF028_RUNTIME_REVIEW.json. Original proof specification remains unavailable; owner approval required before indexing TF028. TF029 registry implementation may proceed independently but cannot be accepted before TF028. No scope or ledger change.
+
+## TF029–TF031 — fault-engine implementation batch
+
+TF029 registry run 48743885247 passed all ten tests at 9db69816ba70f2f8581cf7cfcd4b2f60c31b712f. Downloaded artifact 16500395937 independently SHA-256 verified; runtime review in docs/audit/TF029_RUNTIME_REVIEW.json. TF030 independent witness classification and TF031 bounded campaign orchestration added with unit controls and a representative five-category real PostgreSQL campaign. The diagnostic RLS drift is confined to disposable synthetic data and restored, excluded from TF027 counts. Elapsed budget is cooperative between observer calls; actual observer operations require sandbox timeouts. These are candidate implementations, not accepted receipts. TF028 specification approval remains outstanding. Frozen ledger unchanged.
