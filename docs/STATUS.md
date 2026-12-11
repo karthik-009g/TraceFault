@@ -87,3 +87,7 @@ Tenant-specific PostgreSQL reader roles, forced RLS, exact policy-drift checks, 
 ## TF027 — SQL mutations and controls
 
 Run 48618997023 at a195c81306bb70afcefb65f7f458361478b2f6ee passed the real PostgreSQL campaign and 59 prior SQL tests. Independently downloaded and SHA-256 verified the evidence ZIP and reviewed 191 candidates: 127 unique valid faults, 40 healthy controls, all 20 required family self-tests, 1407 execution identities, both-tenant RLS and unchanged protected state. 57 non-activated, two equivalent, four denied and one supplemental valid candidate excluded from valid fault count. Receipt indexed; raw ZIP remains in Actions storage until durable archival. Original V3 taxonomy limitations retained; TF028 integration benchmark next. No external AskData or release claim.
+
+## TF028 — provisional benchmark runtime verified
+
+Run 48743173912, job 149840183063, tested f45f2a78bac2ef25e67e26a0af576f4f61de805a; all G2 steps passed. Downloaded artifact 16500023526 matches its GitHub SHA-256; all 19 records across seven proposed proof groups independently inspected. Wrong HTTP 200 controls failed, both tenant write denials preserved state, unavailable LIVE invocation was not evaluated. Review recorded in docs/audit/TF028_RUNTIME_REVIEW.json. Original proof specification remains unavailable; owner approval required before indexing TF028. TF029 registry implementation may proceed independently but cannot be accepted before TF028. No scope or ledger change.

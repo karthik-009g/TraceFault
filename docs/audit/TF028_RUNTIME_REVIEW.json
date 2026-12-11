@@ -1,0 +1,38 @@
+{
+  "checkpoint": "TF028",
+  "review_status": "RUNTIME_VERIFIED_PROVISIONAL_SPEC_NOT_APPROVED",
+  "tested_sha": "f45f2a78bac2ef25e67e26a0af576f4f61de805a",
+  "workflow_run_id": 48743173912,
+  "job_id": 149840183063,
+  "workflow_conclusion": "success",
+  "artifact": {
+    "id": 16500023526,
+    "size_bytes": 163151,
+    "zip_sha256": "9d367f689a0ccffd45760a8ecb8eb5fcb9909502ee514501751e7a8a72e4dd3d",
+    "benchmark_member_sha256": "96889d90c4818210427eb0a8f4b3618e63040d6672177b487e4ab5ffabdc08fd",
+    "expires_at": "2027-03-11T08:15:14Z"
+  },
+  "proof_groups": 7,
+  "records": 19,
+  "postgres_snapshot_outcomes": {
+    "PASS": 24,
+    "FAIL": 18,
+    "NOT_EVALUATED": 6
+  },
+  "http200_cases": 16,
+  "wrong_http200_negative_controls": 2,
+  "restricted_write_denials": 2,
+  "write_denial_sqlstate": "25006",
+  "unavailable_live_status": "SUT_UNAVAILABLE",
+  "unavailable_live_oracle_called": false,
+  "protected_state_unchanged": true,
+  "prior_sql_mutation_regression": {
+    "valid_faults": 127,
+    "healthy_controls": 40
+  },
+  "limitations": [
+    "Exact original V3 section-4 proofs unavailable; reconstructed proof specification awaits explicit approval.",
+    "Controlled HTTP simulator; no live external AskData or provider verification.",
+    "Downloaded ZIP and benchmark member independently hashed and records inspected; full raw archive not yet persisted to repository."
+  ]
+}
