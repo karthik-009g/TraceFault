@@ -6,6 +6,7 @@ on:
       - 'src/tracefault/rag_lab/**'
       - 'tests/unit/test_rag_corpus.py'
       - 'tests/unit/test_rag_reference.py'
+      - 'tests/unit/test_rag_evaluation.py'
       - 'requirements.lock'
       - 'pyproject.toml'
       - '.github/workflows/tracefault-g4-rag.yml'
@@ -44,6 +45,12 @@ jobs:
         run: |
           set -euo pipefail
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_rag_reference.py -v 2>&1 | tee rag-evidence/reference-tests.txt
+      - name: Verify RAG ground-truth fixtures and evidence oracles
+        env:
+          TRACEFAULT_RAG_EVIDENCE: rag-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_rag_evaluation.py -v 2>&1 | tee rag-evidence/evaluation-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail

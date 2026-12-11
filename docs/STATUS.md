@@ -127,3 +127,7 @@ Run 48765711709 at ebe559d024a5ebad4e9644d42c609e1aa61d2bbe passed all 62 SQL in
 ## TF038 verified; TF039 candidate
 
 TF038 run 48770750583 at bdca5d0fbb55425730a939f484ea83b1d612670b passed nine corpus tests after correcting EOF citation test. TF039 candidate implements real deterministic BM25 document ranking, extractive generation from retrieved approved effective-scope policy only, explicit abstention, citation digests and actual retrieve/generate spans. Local LIVE reference runs through fenced gateway; external adapter is explicit authorized HTTP contract with reported/unverified ranks and missing provider evidence. Public synthetic regression cases are not independent human labels. G4 unit and G2 durable gateway integration verification pending; frozen ledger unchanged.
+
+## TF039 runtime regression; TF040–042 candidates
+
+G4 run 48771665993 passed 14 tests and G2 run 48771666041 passed the full PostgreSQL workflow including RAG gateway controls at a43106305536abc9d2e3b78d485733f5ee6fc9d3. TF040–042 candidates add 200 public synthetic labeled cases (120 answerable, 80 abstention), a blind reviewer packet with independent annotation protocol, retrieval metrics and exact extractive evidence/citation oracles. Relevance is seeded independently of SUT outputs, not independently human-labeled. Span availability is document-level because the reference retrieves complete documents. External reported ranks are excluded from observed aggregate metrics. No general semantic entailment or live provider claim. Verification pending; frozen ledger unchanged.
