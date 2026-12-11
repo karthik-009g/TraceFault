@@ -107,3 +107,7 @@ Completed-campaign export now includes manifest, exact planned transformations, 
 ## TF032 scope hardening and TF033 advisory baselines
 
 Run/case-scoped assessments, explicit versioned evidence roles, finite judge failure reasons, and the optional source-pinned legacy comparator plus strict recorded/controlled Groq and DeepEval evidence bridges implemented. Actual library/provider runtime remains open, no live claim. Details and limits: docs/audit/TF033_BASELINE_SCOPE.md. Verification pending; frozen ledger unchanged.
+
+## TF031–TF033 — verified replay and advisory contracts
+
+Replay hardening at 16e9fcd5ee2a672277d2d06a8d7876c5cbbce770 passed 62 PostgreSQL integration tests (run 48754525346). Downloaded artifact independently hashed; separate review recomputed all five plan identities and witness classifications/hashes, 13 paired probes, 26 raw observation hashes and manifest digest. Prior replay completeness gap addressed. G3 at e85a92d8e7cb2cae80e6c674f6e22663e2087c1b passed 42 unit tests (run 48755253401), including scoped evidence and evaluator contracts, actual source-pinned historical comparator, and controlled Groq/DeepEval record success and failure paths. Earlier invalid YAML run 48755153018 corrected. Independent review: docs/audit/TF031_TF033_RUNTIME_REVIEW.json. Actual DeepEval library/provider invocation not verified; TF033 remains partial. TF028 approval still outstanding; no ledger credit added. No release/deployment claim.

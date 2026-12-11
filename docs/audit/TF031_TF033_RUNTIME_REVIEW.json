@@ -1,0 +1,67 @@
+{
+  "schema_version": "tf031-tf033-runtime-review-v1",
+  "checkpoints": [
+    "TF031",
+    "TF032",
+    "TF033"
+  ],
+  "review_status": "RUNTIME_VERIFIED_WITH_EXPLICIT_REMAINING_SCOPE",
+  "replay": {
+    "tested_sha": "16e9fcd5ee2a672277d2d06a8d7876c5cbbce770",
+    "run_id": 48754525346,
+    "job_id": 149878447692,
+    "conclusion": "success",
+    "tests_passed": 62,
+    "tests_failed": 0,
+    "artifact_id": 16505520028,
+    "zip_sha256": "ded70b456ad1954d4329c99031b95a78462855d692aa316b258785d2b9dd1373",
+    "bundle_sha256": "9529380c3cc6110d99cc92548b0b069baaa972d4f3ab0d636808e0ad462b796e",
+    "raw_observation_member_sha256": "37ac55cbb707c03d0240105ec4b593223238a9a9dafe7c08c14a8c0b25530f78",
+    "manifest_sha256": "919810639959bb617a4c3a1a214922694a3890ac3e49d276149cd6e87b71340a",
+    "recomputed_manifest_count": 1,
+    "recomputed_plan_identities": 5,
+    "recomputed_witness_hashes": 5,
+    "paired_probes": 13,
+    "raw_observation_hashes": 26,
+    "known_bad": 2,
+    "validity_categories": 5,
+    "regression_valid_faults": 127,
+    "regression_healthy_controls": 40,
+    "review_basis": "Downloaded archive SHA-256 matched GitHub metadata. A separate standard-library Python review, not the application replay module, reconstructed seed selection identity inputs, plan identities, manifest digest, probe/result comparison classifications, forbidden effects, witness hashes and every raw observation reference. All matched; protected-data hashes stable."
+  },
+  "unit": {
+    "tested_sha": "e85a92d8e7cb2cae80e6c674f6e22663e2087c1b",
+    "run_id": 48755253401,
+    "job_id": 149880921992,
+    "conclusion": "success",
+    "tests_passed": 42,
+    "tests_failed": 0,
+    "registry_tests": 10,
+    "witness_campaign_tests": 14,
+    "replay_evaluator_tests": 12,
+    "advisory_baseline_tests": 6,
+    "artifact_id": 16505218676,
+    "zip_sha256": "7a443af0dc2d173323fe112d3aa1f2231788547dc34a90b452501797312349de",
+    "replay_evaluator_log_sha256": "38ef3bda3f52f35c82dd0d9157c0ddee64340a8a0720c43404c5b2eff4bab533",
+    "baseline_log_sha256": "3c85e39cce1d0af62fdd51e12d33e06ba86fe896ffe23ecd6f25e0eaeced21f3",
+    "historical_comparator_blob": "088a1114522930d57f1f324dd985f9046ac2d2ea",
+    "sqlparse_version": "0.5.3",
+    "historical_inverted_operator_score": 1,
+    "historical_score_verdict": "INCONCLUSIVE",
+    "judge_provenance": "CONTROLLED_CONTRACT_ONLY_IN_TESTS",
+    "review_basis": "Downloaded archive SHA-256 and tested-sha member checked. Test logs independently extracted and hashed. All 42 unit tests passed, including cross-run/case reuse and evidence-role checks, exact historical comparator execution, and explicit judge error/response contract controls."
+  },
+  "prior_failed_workflow": {
+    "run_id": 48755153018,
+    "reason": "Workflow definition rejected before jobs; unquoted colon in optional pip install scalar replaced with block scalar in e85a92d."
+  },
+  "limitations": [
+    "Replay verifies recorded evidence consistency and scope, not universal observer truth or exact historical registry transformation selection beyond recorded plan lineage.",
+    "The PostgreSQL replay run was at 16e9fcd; subsequent changes concerned evaluator registry, advisory tests and G3 YAML only. Latest G3 tests ran at e85a92d.",
+    "Historical comparator inversion result was a standalone comparator execution; not a new paired live database run of the exact same SQL strings. Existing PostgreSQL boundary tests separately establish semantic inversion failures.",
+    "Groq and DeepEval evidence bridges were tested with controlled records, not external inference or actual DeepEval library execution; TF033 actual runtime integration remains outstanding. No human calibration.",
+    "Trusted in-process evaluator and scope hashes are not signatures; evidence truth, scope and authority need external persistence/auth controls.",
+    "Raw archives remain retention-limited Actions artifacts; permanent repository archival outstanding.",
+    "TF028 reconstructed specification still awaits explicit owner approval, so no TF028+ acceptance receipt indexed. Frozen ledger remains 27 checkpoints, 93/342 effort points. No release claim."
+  ]
+}
