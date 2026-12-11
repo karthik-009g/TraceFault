@@ -1,0 +1,1 @@
+"""Synthetic RAG reference laboratory."""

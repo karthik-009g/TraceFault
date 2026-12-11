@@ -119,3 +119,7 @@ Typed independent label/evaluator decision units, raw confusion/coverage/exclusi
 ## TF035 repair and TF037 candidate
 
 Run 48764545850 passed 62 PostgreSQL tests but failed the new adequacy-report CLI at missing Prediction import. Source archive 16512810602 independently hashed against GitHub; no duplicate eligible canonical units. Import fixed and added real policy-to-report smoke and tamper tests. TF037 candidate adds nonce-salted hidden-dataset commitment, pinned evaluator/rubric/environment/seed, exact cross-boundary group/prompt checks including Unicode normalization, label-overlap review signal and explicit independence limitation. Actual hidden set, independent authenticated reviewer and semantic leakage review remain outstanding. No acceptance credit.
+
+## TF035–TF036 verified and TF038 candidate
+
+Run 48765711709 at ebe559d024a5ebad4e9644d42c609e1aa61d2bbe passed all 62 SQL integrations and the new artifact-derived adequacy reporting step. G3 run 48765711556 passed 57 unit tests. Independently downloaded archive digest and source member checked; independent recomputation agrees with both confusion matrices (169 eligible, 62 excluded). Review in docs/audit/TF035_TF036_RUNTIME_REVIEW.json. TF038 candidate adds 160 fictional versioned document records across 120 logical documents and 40 topics, with 40 advisory conflicts, 40 scope distractors, explicit revision provenance and canonical artifact verification. No independent human labels or live RAG claim. Acceptance dependencies remain open; frozen ledger unchanged.

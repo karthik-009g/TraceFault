@@ -1,0 +1,38 @@
+{
+  "checkpoint": [
+    "TF035",
+    "TF036"
+  ],
+  "tested_sha": "ebe559d024a5ebad4e9644d42c609e1aa61d2bbe",
+  "run": 48765711709,
+  "job": 149916774077,
+  "conclusion": "success",
+  "postgres_tests": 62,
+  "artifact_id": 16512112736,
+  "archive_sha256": "e818935fcd8a411894252c88a8e0c180e633134ffded3424bdc021b5ff9fbef7",
+  "source_member_sha256": "31eae6179b3be02d0c4afe33bba2631f4e582037b88863d1b5795c791e009b49",
+  "eligible": 169,
+  "excluded": 62,
+  "confusion": {
+    "ast": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 127,
+      "TN": 42
+    },
+    "oracle": {
+      "TP": 127,
+      "FP": 0,
+      "FN": 0,
+      "TN": 42
+    }
+  },
+  "paired_accuracy_difference": 0.7514792899408284,
+  "review_basis": "Downloaded archive matched metadata digest; source member hash matched diagnostic source reference; separately counted label truth and evaluator predictions using standard library Counter.",
+  "limitations": [
+    "Witness-conditioned retrospective diagnostic; no held-out generalization.",
+    "No independence assumption, CI or McNemar p-value asserted.",
+    "No human calibration or stochastic repeat evidence.",
+    "TF028 approval and dependencies remain open; no receipt indexed."
+  ]
+}
