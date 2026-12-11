@@ -326,7 +326,20 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful PostgreSQL 16 tested SHA; 16 new and 43 prior SQL tests. Real tenant roles, RLS/canaries/read-only/timeout/row and independent state controls passed; disabled-RLS drift failed closed. ZIP and extracted test log independently hashed; follow-up cross-review found no blocker."
+    },
+    {
+      "path": "docs/receipts/TF027/sql-mutation-campaign.json",
+      "blob": "d5fd4cb154d928ae230df7f0ca04b6fed4bd28b2",
+      "tasks": [
+        "TF027"
+      ],
+      "sha": "a195c81306bb70afcefb65f7f458361478b2f6ee",
+      "run": 48618997023,
+      "job": 149411775939,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "Exact successful PostgreSQL run and tested SHA; independently downloaded and hashed ZIP and reviewed 191 candidate records, 127 unique witnessed valid faults, 40 healthy controls, 20 family self-tests, 1407 identity records and unchanged protected state; RLS both tenants, denials excluded. Raw ZIP Actions retention limitation recorded."
     }
   ],
-  "note": "TF026 SQL permission and state oracle evidence reviewed; frozen ledger derives progress."
+  "note": "TF027 mutation campaign evidence independently reviewed; frozen ledger derives progress. Raw campaign ZIP still requires durable archive."
 }

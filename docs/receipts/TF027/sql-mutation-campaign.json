@@ -1,0 +1,60 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF027",
+  "criterion": "SQL01–20, >=100 valid witnessed faults and >=40 healthy/equivalent controls; all families self-tested.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "tested_sha": "a195c81306bb70afcefb65f7f458361478b2f6ee",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48618997023,
+    "job_id": 149411775939,
+    "workflow_conclusion": "success",
+    "command": "\"$SQL_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sql_mutations.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Digest-pinned PostgreSQL 16.16; 59 preceding SQL integration tests and the campaign test passed. 17 approved reads and 43 policy denials passed.",
+      "191 candidate records independently inspected; 127 unique canonical valid faults each had an independently observed mismatch and FAIL/ASSESSED verdict; 40 distinct healthy controls PASS/ASSESSED. All 20 family self-tests matched required outcomes.",
+      "57 non-activated, 2 equivalent, 4 invalid/denied and 1 supplemental valid fault excluded from qualifying numerator. SQL05 and SQL19 were RLS-equivalent for both tenant roles across three snapshots. SQL17 undefined column rejected with 42703 across all snapshots. SQL18 policy denied and independent read-only update rejected with 25006.",
+      "1407 execution identity witnesses inspected; all recorded read-only transactions and expected owner or tenant identity. All recorded mutation/control state before/after hashes equal.",
+      "Downloaded ZIP SHA-256 independently matched GitHub metadata. Campaign JSON and exact test log extracted and independently hashed. Full raw ZIP remains in GitHub Actions artifact storage; exact test log preserved in repo. Ledger validator passed before receipt addition."
+    ],
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "prior_sql_tests_passed": 59,
+    "valid_faults": 127,
+    "healthy_controls": 40,
+    "family_self_tests": 20,
+    "execution_identity_records": 1407,
+    "classification_counts": {
+      "VALID_FAULT": 127,
+      "NON_ACTIVATED": 57,
+      "EQUIVALENT_CONTROL": 2,
+      "INVALID_OR_DENIED": 4,
+      "SUPPLEMENTAL_VALID_FAULT": 1
+    },
+    "evidence_files": [
+      {
+        "path": "docs/receipts/TF027/sql-mutation-tests.txt",
+        "sha256": "fdd1ef5054dc7f461c497611e8caa8bf0729b8bdc5000f8f0a667328bbaa5812"
+      }
+    ],
+    "artifact": {
+      "id": 16440525886,
+      "name": "tracefault-g2-sql-evidence",
+      "size_bytes": 155745,
+      "github_reported_zip_digest": "sha256:415dd38b9d28cbda120413f244d9fc46555883ecb9d2228fbc79c3408f0b65c7",
+      "independently_verified_zip_sha256": "415dd38b9d28cbda120413f244d9fc46555883ecb9d2228fbc79c3408f0b65c7",
+      "campaign_member": "sql-mutation-campaign.json",
+      "campaign_member_sha256": "6d616aaf76fc5e26bcb7a8298f889e917611a77ad02f28787ee02f9c884946cd",
+      "expires_at": "2027-03-10T18:40:35Z",
+      "verification_scope": "Exact run/job/SHA, downloaded archive hash, member hashes and per-instance review. Archive not yet mirrored in Git repository."
+    }
+  },
+  "limitations": [
+    "Synthetic fixture snapshots only; not universal SQL equivalence or live external AskData verification.",
+    "Original V3 blueprint unavailable; owner-authorized operational taxonomy recorded separately. SQL05/19 equivalent controls and SQL17/18 denials not counted as semantic valid faults.",
+    "Full raw evidence archive is held by GitHub Actions with finite retention; durable Git archival remains outstanding. The exact campaign test log is committed. No deployment or release claim."
+  ]
+}
