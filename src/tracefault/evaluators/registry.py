@@ -30,6 +30,21 @@ class Calibration(StrEnum):
     CALIBRATED = "CALIBRATED"
 
 
+class BaselineFailureCode(StrEnum):
+    JUDGE_UNAVAILABLE = "JUDGE_UNAVAILABLE"
+    JUDGE_TIMEOUT = "JUDGE_TIMEOUT"
+    JUDGE_AUTH_FAILURE = "JUDGE_AUTH_FAILURE"
+    JUDGE_RATE_LIMITED = "JUDGE_RATE_LIMITED"
+    JUDGE_RESPONSE_INVALID = "JUDGE_RESPONSE_INVALID"
+    JUDGE_DEPENDENCY_MISSING = "JUDGE_DEPENDENCY_MISSING"
+
+
+class BaselineFailure(RuntimeError):
+    def __init__(self, code: BaselineFailureCode):
+        self.code = BaselineFailureCode(code)
+        super().__init__(self.code.value)
+
+
 class Spec(Contract):
     evaluator_id: NonBlank
     implementation_sha256: Sha256
@@ -40,10 +55,13 @@ class Spec(Contract):
     calibration: Calibration
     calibration_sha256: Sha256 | None = None
     limitations: tuple[NonBlank, ...] = Field(min_length=1)
+    required_media_types: tuple[NonBlank, ...] = Field(min_length=1, max_length=16)
 
     @model_validator(mode="after")
     def contract(self):
         identifier(self.evaluator_id)
+        if len(set(self.required_media_types)) != len(self.required_media_types):
+            raise ValueError("unique evidence roles required")
         if self.kind == Kind.CATEGORICAL:
             if self.threshold is not None or self.calibration != Calibration.NOT_APPLICABLE:
                 raise ValueError("categorical checks cannot use numeric threshold")
@@ -59,11 +77,12 @@ class Spec(Contract):
 
 
 class Input(Contract):
+    run_id: UUID
     case_id: NonBlank
     domain: Domain
     execution_status: ExecutionStatus
-    evidence: tuple[EvidenceRef, ...]
-    required_evidence_ids: tuple[UUID, ...] = Field(min_length=1)
+    evidence: tuple[EvidenceRef, ...] = Field(max_length=128)
+    required_evidence_ids: tuple[UUID, ...] = Field(min_length=1, max_length=16)
 
     @model_validator(mode="after")
     def bindings(self):
@@ -71,6 +90,17 @@ class Input(Contract):
         if len(set(ids)) != len(ids) or len(set(self.required_evidence_ids)) != len(self.required_evidence_ids):
             raise ValueError("duplicate evidence identity")
         return self
+
+    @property
+    def scope_sha256(self):
+        return hash_json([str(self.run_id), self.case_id, self.domain.value, self.execution_status.value])
+
+    @property
+    def input_sha256(self):
+        return hash_json({"scope": self.scope_sha256,
+                          "evidence": sorted((e.model_dump(mode="json") for e in self.evidence),
+                                             key=lambda e: e["evidence_id"]),
+                          "required_ids": sorted(str(x) for x in self.required_evidence_ids)})
 
 
 class Finding(Contract):
@@ -131,12 +161,17 @@ class Registry:
         basis = "one completed execution with verified required evidence"
         common = dict(evaluator_id=evaluator_id, evaluator_version=version,
                       denominator_basis=basis)
+        binding = {"scope_sha256": request.scope_sha256, "input_sha256": request.input_sha256}
         def absent(reason):
             return Assessment(**common, status=EvaluationStatus.NOT_EVALUATED,
-                              verdict=OracleVerdict.NOT_EVALUATED, uncertainty=reason)
+                              verdict=OracleVerdict.NOT_EVALUATED, uncertainty=reason, raw_details=binding)
         if request.execution_status != ExecutionStatus.COMPLETED:
             return absent("EXECUTION_INCOMPLETE")
         refs = {e.evidence_id: e for e in request.evidence}
+        required_refs = [refs.get(eid) for eid in request.required_evidence_ids]
+        if (any(ref is None for ref in required_refs) or
+                sorted(ref.media_type for ref in required_refs) != sorted(spec.required_media_types)):
+            return absent("REQUIRED_EVIDENCE_ROLE_MISMATCH")
         verified = {}
         for eid in request.required_evidence_ids:
             ref = refs.get(eid)
@@ -160,29 +195,36 @@ class Registry:
                           else EvaluationStatus.ASSESSED)
                 return Assessment(**common, status=status, verdict=finding.verdict,
                                   evidence_ids=finding.evidence_ids,
-                                  uncertainty="CATEGORICAL_INCONCLUSIVE" if status == EvaluationStatus.INCONCLUSIVE else None)
+                                  uncertainty="CATEGORICAL_INCONCLUSIVE" if status == EvaluationStatus.INCONCLUSIVE else None,
+                                  raw_details=binding)
             if finding.score is None:
                 raise ValueError("advisory score required")
             return Assessment(**common, status=EvaluationStatus.INCONCLUSIVE,
                               verdict=OracleVerdict.INCONCLUSIVE, metric=finding.score,
                               evidence_ids=finding.evidence_ids,
                               uncertainty="ADVISORY_ONLY_" + spec.calibration.value,
-                              raw_details={"threshold": str(spec.threshold),
+                              raw_details=binding | {"threshold": str(spec.threshold),
                                            "threshold_signal": "ABOVE_OR_EQUAL" if finding.score >= spec.threshold else "BELOW",
                                            "calibration": spec.calibration.value})
+        except BaselineFailure as exc:
+            return Assessment(**common, status=EvaluationStatus.ERROR,
+                              verdict=OracleVerdict.NOT_EVALUATED, error=exc.code.value, raw_details=binding)
         except Exception:
             return Assessment(**common, status=EvaluationStatus.ERROR,
-                              verdict=OracleVerdict.NOT_EVALUATED, error="EVALUATOR_ERROR")
+                              verdict=OracleVerdict.NOT_EVALUATED, error="EVALUATOR_ERROR", raw_details=binding)
 
 
-def critical_decision(registry: Registry, *, required: tuple[tuple[str, str], ...],
-                      assessments: tuple[Assessment, ...]):
-    """No numeric averaging. Missing critical decisions block; any FAIL dominates."""
+def critical_decision(registry: Registry, *, request: Input,
+                      required: tuple[tuple[str, str], ...], assessments: tuple[Assessment, ...]):
+    """Gate trusted registry assessments for one exact run/case scope, never a score average."""
+    if not isinstance(request, Input):
+        raise ValueError("typed run/case scope required")
+    request = Input.model_validate(request.model_dump())
     if not required or len(set(required)) != len(required):
         raise ValueError("explicit unique critical policy set required")
     for key in required:
         spec = registry.resolve(*key).spec
-        if not spec.critical or spec.kind != Kind.CATEGORICAL:
+        if not spec.critical or spec.kind != Kind.CATEGORICAL or spec.domain != request.domain:
             raise ValueError("only critical categorical checks may gate")
     indexed = {}
     for assessment in assessments:
@@ -191,9 +233,13 @@ def critical_decision(registry: Registry, *, required: tuple[tuple[str, str], ..
         assessment = Assessment.model_validate(assessment.model_dump())
         key = (assessment.evaluator_id, assessment.evaluator_version)
         registry.resolve(*key)
+        if assessment.raw_details.get("scope_sha256") != request.scope_sha256:
+            raise ValueError("assessment run/case scope mismatch")
         if key in indexed:
             raise ValueError("duplicate evaluator decision")
         indexed[key] = assessment
+    if request.execution_status != ExecutionStatus.COMPLETED:
+        return "BLOCKED_INCOMPLETE"
     if any(k in indexed and indexed[k].status == EvaluationStatus.ASSESSED and
            indexed[k].verdict == OracleVerdict.FAIL for k in required):
         return "BLOCKED_VIOLATION"

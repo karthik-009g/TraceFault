@@ -103,3 +103,7 @@ At 7f2737299f0c2789b587bcbde0f381b3a0e94e84, G3 run 48744880832 passed 24 unit t
 ## TF031 replay hardening and TF032 candidate registry
 
 Completed-campaign export now includes manifest, exact planned transformations, required expected-label and allowed-effect policy per probe, and report. Offline replay rebuilds classification and verifies the externally pinned bundle digest; real PostgreSQL test also binds all raw observation hashes. Replay verifies recorded lineage, not historical execution truth or registry source selection. TF032 adds typed versioned categorical and advisory plugins, evidence byte/grade checks, threshold/calibration metadata and fail-closed critical gating. No live judge or human calibration claim. Candidate runtime verification pending; ledger unchanged.
+
+## TF032 scope hardening and TF033 advisory baselines
+
+Run/case-scoped assessments, explicit versioned evidence roles, finite judge failure reasons, and the optional source-pinned legacy comparator plus strict recorded/controlled Groq and DeepEval evidence bridges implemented. Actual library/provider runtime remains open, no live claim. Details and limits: docs/audit/TF033_BASELINE_SCOPE.md. Verification pending; frozen ledger unchanged.

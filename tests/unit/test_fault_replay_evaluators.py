@@ -80,15 +80,17 @@ class EvaluatorTests(unittest.TestCase):
         self.raw = b"independently observed"
         self.ref = EvidenceRef(evidence_id=self.eid, sha256=sha256(self.raw).hexdigest(),
                                grade=EvidenceGrade.OBSERVED, media_type="text/plain")
-        self.request = Input(case_id="case", domain=Domain.SQL, execution_status=ExecutionStatus.COMPLETED,
+        self.request = Input(run_id=uuid4(), case_id="case", domain=Domain.SQL, execution_status=ExecutionStatus.COMPLETED,
                              evidence=(self.ref,), required_evidence_ids=(self.eid,))
         self.hard = Spec(evaluator_id="policy", implementation_sha256=digest("policy-code"),
                          domain=Domain.SQL, kind=Kind.CATEGORICAL, critical=True,
-                         calibration=Calibration.NOT_APPLICABLE, limitations=("synthetic scope",))
+                         calibration=Calibration.NOT_APPLICABLE, limitations=("synthetic scope",),
+                         required_media_types=("text/plain",))
         self.soft = Spec(evaluator_id="judge", implementation_sha256=digest("judge-code"),
                          domain=Domain.SQL, kind=Kind.ADVISORY_SCORE, critical=False,
                          threshold=Decimal("0.85"), calibration=Calibration.UNCALIBRATED,
-                         limitations=("not human calibrated",))
+                         limitations=("not human calibrated",),
+                         required_media_types=("text/plain",))
         self.raw_map = {self.eid: self.raw}
         self.required = ((self.hard.evaluator_id, self.hard.version),)
 
@@ -105,14 +107,14 @@ class EvaluatorTests(unittest.TestCase):
         hard, soft = self.assess(r, self.hard), self.assess(r, self.soft)
         self.assertEqual((hard.status, hard.verdict), ("ASSESSED", "FAIL"))
         self.assertEqual((soft.status, soft.verdict, soft.metric), ("INCONCLUSIVE", "INCONCLUSIVE", Decimal("1")))
-        self.assertEqual(critical_decision(r, required=self.required, assessments=(hard, soft)), "BLOCKED_VIOLATION")
+        self.assertEqual(critical_decision(r, request=self.request, required=self.required, assessments=(hard, soft)), "BLOCKED_VIOLATION")
 
     def test_missing_and_inconclusive_critical_block(self):
         r = self.registry("INCONCLUSIVE")
-        self.assertEqual(critical_decision(r, required=self.required, assessments=()), "BLOCKED_INCOMPLETE")
-        self.assertEqual(critical_decision(r, required=self.required, assessments=(self.assess(r, self.hard),)), "BLOCKED_INCOMPLETE")
+        self.assertEqual(critical_decision(r, request=self.request, required=self.required, assessments=()), "BLOCKED_INCOMPLETE")
+        self.assertEqual(critical_decision(r, request=self.request, required=self.required, assessments=(self.assess(r, self.hard),)), "BLOCKED_INCOMPLETE")
         r = self.registry("PASS")
-        self.assertEqual(critical_decision(r, required=self.required, assessments=(self.assess(r,self.hard),)), "CRITICAL_CHECKS_PASSED")
+        self.assertEqual(critical_decision(r, request=self.request, required=self.required, assessments=(self.assess(r,self.hard),)), "CRITICAL_CHECKS_PASSED")
 
     def test_incomplete_execution_and_bad_evidence_skip_plugin(self):
         called = []
@@ -145,13 +147,26 @@ class EvaluatorTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 Spec.model_validate(spec.model_dump() | updates)
 
+    def test_cross_case_run_and_evidence_role_rejected(self):
+        r = self.registry("PASS")
+        passed = self.assess(r, self.hard)
+        for changed in ({"run_id": uuid4()}, {"case_id": "another-case"},
+                        {"execution_status": ExecutionStatus.SUT_UNAVAILABLE}):
+            with self.assertRaises(ValueError):
+                critical_decision(r, request=self.request.model_copy(update=changed),
+                                  required=self.required, assessments=(passed,))
+        wrong_role = self.ref.model_copy(update={"media_type": "application/json"})
+        result = self.assess(r, self.hard, self.request.model_copy(update={"evidence": (wrong_role,)}))
+        self.assertEqual(result.status, "NOT_EVALUATED")
+        self.assertEqual(result.uncertainty, "REQUIRED_EVIDENCE_ROLE_MISMATCH")
+
     def test_duplicate_plugins_and_advisory_gate_rejected(self):
         plugin = Plugin(self.hard, lambda *a: None)
         with self.assertRaises(ValueError):
             Registry([plugin,plugin])
         r = self.registry()
         with self.assertRaises(ValueError):
-            critical_decision(r, required=((self.soft.evaluator_id,self.soft.version),), assessments=())
+            critical_decision(r, request=self.request, required=((self.soft.evaluator_id,self.soft.version),), assessments=())
 
 
 if __name__ == "__main__":

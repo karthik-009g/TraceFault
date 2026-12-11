@@ -11,6 +11,8 @@ on:
       - 'tests/unit/test_fault_witness_campaign.py'
       - 'src/tracefault/evaluators/**'
       - 'tests/unit/test_fault_replay_evaluators.py'
+      - 'tests/unit/test_advisory_baselines.py'
+      - 'src/askdata_quality/utils/sql_comparator.py'
       - 'requirements.lock'
       - 'pyproject.toml'
       - '.github/workflows/tracefault-g3-faults.yml'
@@ -49,6 +51,12 @@ jobs:
         run: |
           set -euo pipefail
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_fault_replay_evaluators.py -v 2>&1 | tee fault-evidence/replay-evaluator-tests.txt
+      - name: Install optional pinned legacy comparator dependency
+        run: python -m pip install --no-deps --only-binary=:all: sqlparse==0.5.3
+      - name: Verify historical comparator and judge evidence contracts
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_advisory_baselines.py -v 2>&1 | tee fault-evidence/advisory-baseline-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail
