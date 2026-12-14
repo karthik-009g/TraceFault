@@ -67,5 +67,18 @@ compose exec -T api python - < scripts/verify_compose_smoke.py | tee "$out/resta
 cmp "$out/smoke.txt" "$out/restart.txt"
 curl -fsS http://127.0.0.1:18081/workbench/ > "$tmp/restart-index.html"
 cmp "$tmp/index.html" "$tmp/restart-index.html"
+# Next writes generated type declarations and adds a generated type glob.
+# Record exact drift, reject any other tracked modification, then restore only
+# those generated files before the strict clean-tree check.
+git diff --name-only HEAD -- > "$out/build-drift-paths.txt"
+python - "$out/build-drift-paths.txt" <<'PY'
+from pathlib import Path
+import sys
+actual=set(Path(sys.argv[1]).read_text().splitlines())
+allowed={"workbench/next-env.d.ts","workbench/tsconfig.json"}
+assert actual<=allowed, "unexpected tracked source drift: "+str(sorted(actual-allowed))
+PY
+git diff HEAD -- workbench/next-env.d.ts workbench/tsconfig.json > "$out/generated-types-drift.patch"
+git restore --source=HEAD --worktree -- workbench/next-env.d.ts workbench/tsconfig.json
 git diff --exit-code HEAD --
 printf '%s\n' 'TF081 clean clone: static UI assets, real durable fixture, dependency failure and persistent restart verified.' | tee "$out/result.txt"
