@@ -52,6 +52,8 @@ services:
       redis: {condition: service_healthy}
   api:
     <<: *app
+    # Only API has a host-facing bridge; data services stay internal.
+    networks: [internal, local_ingress]
     command: ["python","-m","tracefault.runtime","api"]
     ports: ["127.0.0.1:${TF_PORT:-8000}:8000"]
     depends_on:
@@ -78,6 +80,8 @@ services:
 networks:
   internal:
     internal: true
+  local_ingress:
+    driver: bridge
 volumes:
   database:
   redisdata:

@@ -46,3 +46,7 @@ Completed scanning is not security acceptance. Incomplete scans, unresolved
 high/critical findings, retention/PII gaps, unverified independent review,
 live provider gaps and unapproved staging remain blockers. No public release,
 deployment or tag is authorized.
+
+## Local ingress correction
+
+Clean-clone run 49239944799 showed a healthy in-container API and worker but failed to connect from the host. Docker internal-only bridge port publication can be suppressed on recent Engine versions (https://github.com/moby/moby/discussions/53256). API alone is now connected to a separate bridge, with the port still bound to 127.0.0.1. PostgreSQL, Redis, bootstrap and worker stay internal. This permits API network egress and is strictly a local synthetic profile; production egress policy remains a blocker. The host port and data-service network membership are tested explicitly. Verification pending.

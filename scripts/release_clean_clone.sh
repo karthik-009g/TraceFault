@@ -35,7 +35,14 @@ compose exec -T api python - /app/requirements.lock < scripts/verify_runtime_loc
 compose exec -T api python -m tracefault.runtime doctor | tee "$out/doctor.txt"
 compose exec -T worker python -m tracefault.runtime doctor --worker | tee -a "$out/doctor.txt"
 compose exec -T api python - < scripts/verify_compose_smoke.py | tee "$out/smoke.txt"
-curl -fsS http://127.0.0.1:18081/workbench/ > "$tmp/index.html"
+compose port api 8000 | tee "$out/host-port.txt"
+grep -Fxq '127.0.0.1:18081' "$out/host-port.txt"
+for service in postgres redis worker; do
+  cid="$(compose ps -q "$service")"
+  test -n "$cid"
+  docker inspect --format '{{json .NetworkSettings.Networks}}' "$cid" | python -c 'import json,sys; n=json.load(sys.stdin); assert len(n)==1 and next(iter(n)).endswith("_internal"), n.keys()'
+done
+curl --retry 4 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18081/workbench/ > "$tmp/index.html"
 python - "$tmp/index.html" "$out" <<'PY'
 import hashlib,json,re,sys,urllib.request
 from pathlib import Path
@@ -58,5 +65,7 @@ compose down
 compose up -d --no-build --wait --wait-timeout 90
 compose exec -T api python - < scripts/verify_compose_smoke.py | tee "$out/restart.txt"
 cmp "$out/smoke.txt" "$out/restart.txt"
+curl -fsS http://127.0.0.1:18081/workbench/ > "$tmp/restart-index.html"
+cmp "$tmp/index.html" "$tmp/restart-index.html"
 git diff --exit-code HEAD --
 printf '%s\n' 'TF081 clean clone: static UI assets, real durable fixture, dependency failure and persistent restart verified.' | tee "$out/result.txt"
