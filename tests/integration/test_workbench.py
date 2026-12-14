@@ -236,6 +236,7 @@ class WorkbenchTests(unittest.TestCase):
             if rows.count("COMPLETED")==12:break
         elapsed=monotonic()-start
         self.assertEqual(rows.count("COMPLETED"),12)
+        self.assertEqual(self.redis.llen(self.wakeups.key),0,"reconciliation must not accumulate stale duplicate hints")
         with self.engine.connect() as c:
             attempts_db=c.execute(select(t["run_jobs"].c.run_id,t["run_jobs"].c.attempt,t["run_jobs"].c.status).where(t["run_jobs"].c.run_id.in_([UUID(x) for x in ids[:12]]))).all()
             case_count=c.scalar(select(__import__("sqlalchemy").func.count()).select_from(t["case_executions"]).where(t["case_executions"].c.run_id.in_([UUID(x) for x in ids[:12]])))

@@ -64,7 +64,9 @@ class WorkerTests(unittest.TestCase):
         ident=self.enqueue()
         self.assertTrue(self.w.publish(ident));self.assertTrue(self.w.publish(ident))
         first=self.claim(self.w.pop())
-        self.assertIsNotNone(first);self.assertIsNone(self.claim(self.w.pop()))
+        self.assertIsNotNone(first);self.assertIsNone(self.w.pop())
+        # Redelivery after pop still cannot claim the active lease.
+        self.assertTrue(self.w.publish(ident));self.assertIsNone(self.claim(self.w.pop()))
     def test_enqueue_atomic_on_failure(self):
         f=self.f
         with self.engine.begin() as c:

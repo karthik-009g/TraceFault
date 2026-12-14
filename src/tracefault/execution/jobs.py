@@ -81,6 +81,8 @@ class RedisWakeups:
     def publish(self,run_id):
         try:
             with self.client.pipeline(transaction=True) as p:
+                # Coalesce hints atomically; PostgreSQL still owns eligibility.
+                p.lrem(self.key,0,str(run_id))
                 p.lpush(self.key,str(run_id))
                 p.ltrim(self.key,0,self.capacity-1)
                 p.execute()
