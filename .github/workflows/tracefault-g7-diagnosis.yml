@@ -1,0 +1,70 @@
+name: TraceFault G7 — controlled diagnosis verification
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'src/tracefault/diagnosis/**'
+      - 'src/tracefault/sql_lab/**'
+      - 'src/tracefault/rag_lab/**'
+      - 'src/tracefault/agent_lab/**'
+      - 'src/tracefault/ml_lab/**'
+      - 'tests/integration/test_diagnosis.py'
+      - 'requirements.lock'
+      - 'pyproject.toml'
+      - '.github/workflows/tracefault-g7-diagnosis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnosis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+        env:
+          POSTGRES_USER: tracefault_lab
+          POSTGRES_PASSWORD: ephemeral_ci_only
+          POSTGRES_DB: tracefault_sql_lab
+        ports: [5432:5432]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      TRACEFAULT_SQL_LAB_DATABASE_URL: postgresql+psycopg://tracefault_lab:ephemeral_ci_only@127.0.0.1:5432/tracefault_sql_lab
+      TRACEFAULT_SQL_LAB_DISPOSABLE: "1"
+      TRACEFAULT_AGENT_LAB_DATABASE_URL: postgresql+psycopg://tracefault_lab:ephemeral_ci_only@127.0.0.1:5432/tracefault_agent_lab
+      TRACEFAULT_AGENT_LAB_DISPOSABLE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Install locked wheel
+        run: |
+          set -euo pipefail
+          mkdir -p diagnosis-evidence
+          git rev-parse HEAD | tee diagnosis-evidence/tested-sha.txt
+          python -m pip install --no-deps --only-binary=:all: -r requirements.lock
+          python -m pip wheel --no-deps --no-build-isolation . -w /tmp/tf-wheels
+          python -m pip install --no-deps /tmp/tf-wheels/tracefault-*.whl
+          python -m pip check
+      - name: Create isolated agent database and execute cross-domain replay
+        env:
+          TRACEFAULT_DIAG_EVIDENCE: diagnosis-evidence
+        run: |
+          set -euo pipefail
+          python -I -c 'import os; from sqlalchemy import create_engine,text; e=create_engine(os.environ["TRACEFAULT_SQL_LAB_DATABASE_URL"],isolation_level="AUTOCOMMIT"); c=e.connect(); c.execute(text("CREATE DATABASE tracefault_agent_lab")); c.close(); e.dispose()'
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_diagnosis.py -v 2>&1 | tee diagnosis-evidence/diagnosis-tests.txt
+      - name: Verify frozen ledger
+        run: |
+          set -euo pipefail
+          python scripts/verify_blueprint_ledger.py --output diagnosis-evidence/progress.json | tee diagnosis-evidence/progress.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-g7-diagnosis-evidence
+          path: diagnosis-evidence/
+          if-no-files-found: error

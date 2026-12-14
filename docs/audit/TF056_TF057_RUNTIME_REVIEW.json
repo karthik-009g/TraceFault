@@ -1,0 +1,32 @@
+{
+  "checkpoints": [
+    "TF056",
+    "TF057"
+  ],
+  "tested_sha": "ed6b785875a9b24eb248878e7f375623602d25bd",
+  "run_id": 49229203785,
+  "job_id": 151448876188,
+  "conclusion": "success",
+  "tests": 8,
+  "artifact_id": 16724567122,
+  "zip_sha256": "9698370d47119c7875a6cfb7a4296403f832b1c12cef758c44641d4489b18315",
+  "campaign_member_sha256": "40685310baac7387d3f58cdabb6f5c17925e005f9a6e4df769729c53801dbd91",
+  "paired_member_sha256": "1103614242af12818a9aab5b01105fce143487406ffa38e701982a819b236437",
+  "candidates": 140,
+  "plans": 120,
+  "valid_faults": 60,
+  "invalid_rejected": 20,
+  "controls": 30,
+  "inconclusive": 10,
+  "preconditions_not_met": 20,
+  "baseline_auc": 0.6636274829045914,
+  "candidate_auc": 0.33637251709540866,
+  "accuracy_difference": -0.2,
+  "review_basis": "Archive hash and dataset/model bindings independently verified; 120 plan and witness hashes and 240 observation hashes recomputed using pinned CPython 3.11 sequential sum semantics. All 110 qualifying canonical IDs unique. Independently recomputed both 120-row confusion matrices and pairwise ROC-AUC. Invalid and inconclusive cases excluded from valid inference count.",
+  "limitations": [
+    "Provisional family mapping, original V3 definitions unavailable.",
+    "Public synthetic controlled inference/data-contract comparison; not independent hidden evaluation.",
+    "Score mismatch not necessarily degradation; degradation measured separately on the predeclared candidate.",
+    "Frozen acceptance dependencies open."
+  ]
+}
