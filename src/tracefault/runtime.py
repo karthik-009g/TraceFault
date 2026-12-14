@@ -196,7 +196,8 @@ def main():
         elif args.command=="api":
             from fastapi.responses import JSONResponse
             import uvicorn
-            app=create_app(engine,config)
+            from tracefault.api.workbench import Settings
+            app=create_app(engine,config,workbench=Settings(FileStore(root),jobs.RedisWakeups(redis),sha256(Path(os.environ['TRACEFAULT_LOCK_FILE']).read_bytes()).hexdigest()))
             @app.get("/health")
             def health(): return {"status":"alive","profile":"synthetic"}
             @app.get("/ready")
@@ -210,7 +211,11 @@ def main():
                 nonlocal stopped
                 stopped=True
             signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
-            worker=jobs.Worker(engine,jobs.RedisWakeups(redis),"synthetic-"+uuid4().hex,lambda e,l:handle_smoke(e,l,root))
+            from tracefault.api.fixture_profile import handle as handle_fixture
+            def dispatch(e,l):
+                if l.run_id==RUN and l.project_id==PROJECT:return handle_smoke(e,l,root)
+                return handle_fixture(e,l,FileStore(root))
+            worker=jobs.Worker(engine,jobs.RedisWakeups(redis),"synthetic-"+uuid4().hex,dispatch)
             while not stopped:
                 try:
                     worker.tick();HEARTBEAT.touch()

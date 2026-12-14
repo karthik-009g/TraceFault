@@ -8,7 +8,7 @@ from tracefault.auth.rbac import principal_for_subject, authorize, Authorization
 from tracefault.db.models import tables as t
 
 
-def create_app(engine, config: JWTConfig) -> FastAPI:
+def create_app(engine, config: JWTConfig, *, workbench=None) -> FastAPI:
     app = FastAPI(title="TraceFault authentication boundary", version="3.0")
 
     def identity(conn, authorization):
@@ -55,4 +55,7 @@ def create_app(engine, config: JWTConfig) -> FastAPI:
             access = authorize(conn, identity(conn, authorization), project_id, Permission.READ)
             return {"role":access.role, "permissions":sorted(ROLE_PERMISSIONS[access.role])}
 
+    if workbench is not None:
+        from tracefault.api.workbench import register
+        register(app,engine,identity,workbench)
     return app

@@ -1,0 +1,70 @@
+name: TraceFault G8 — workbench API verification
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'src/tracefault/api/**'
+      - 'src/tracefault/runtime.py'
+      - 'src/tracefault/execution/**'
+      - 'src/tracefault/auth/**'
+      - 'src/tracefault/datasets/**'
+      - 'tests/integration/test_workbench.py'
+      - 'requirements.lock'
+      - 'pyproject.toml'
+      - '.github/workflows/tracefault-g8-workbench.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  workbench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+        env:
+          POSTGRES_USER: tracefault_lab
+          POSTGRES_PASSWORD: ephemeral_ci_only
+          POSTGRES_DB: tracefault_test
+        ports: [5432:5432]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+        ports: [6379:6379]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      TRACEFAULT_TEST_DATABASE_URL: postgresql+psycopg://tracefault_lab:ephemeral_ci_only@127.0.0.1:5432/tracefault_test
+      TRACEFAULT_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Install locked wheel
+        run: |
+          set -euo pipefail
+          mkdir -p workbench-evidence
+          git rev-parse HEAD | tee workbench-evidence/tested-sha.txt
+          python -m pip install --no-deps --only-binary=:all: -r requirements.lock
+          python -m pip wheel --no-deps --no-build-isolation . -w /tmp/tf-wheels
+          python -m pip install --no-deps /tmp/tf-wheels/tracefault-*.whl
+          python -m pip check
+      - name: Verify actual API, durable job, scope and artifact journey
+        env:
+          TRACEFAULT_WORKBENCH_EVIDENCE: workbench-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_workbench.py -v 2>&1 | tee workbench-evidence/tests.txt
+      - name: Verify CLI and frozen ledger
+        run: |
+          set -euo pipefail
+          python -I -m tracefault.api.cli --help | tee workbench-evidence/cli.txt
+          python scripts/verify_blueprint_ledger.py --output workbench-evidence/progress.json | tee workbench-evidence/progress.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-g8-workbench-evidence
+          path: workbench-evidence/
+          if-no-files-found: error

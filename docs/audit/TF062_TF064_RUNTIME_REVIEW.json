@@ -1,0 +1,38 @@
+{
+  "checkpoints": [
+    "TF062",
+    "TF063",
+    "TF064"
+  ],
+  "tested_sha": "d0537e26edfac30e6e81aa56d8e03f283a76e050",
+  "run_id": 49230626489,
+  "job_id": 151453473721,
+  "artifact_id": 16725086851,
+  "archive_sha256": "c35191e78945ce1874ab0d171db02c9a537196651eda878895635f37a34b9870",
+  "factorial_sha256": "871e9ccdb75b7de355e1dedd5b5e5d3ce4a09306f781d6036d2b92eedc763e85",
+  "attribution_sha256": "cb15b549977caaca9aa220ea19cf79438c9e11b94bd9dc395a5873a6c9d7648a",
+  "remediation_sha256": "990fcb597b38f7b36883379f14ccfa4fc6bd94a1429bfb5bff36875304574412",
+  "factorial_cells": 40,
+  "attribution_cases": 40,
+  "exact_sets": {
+    "output_only": 20,
+    "trace_only": 40,
+    "replay": 40
+  },
+  "paired_runs": 400,
+  "rank1_hits": {
+    "baseline": 3,
+    "candidate": 120,
+    "denominator": 120
+  },
+  "correct_answers_or_abstentions": {
+    "baseline": 200,
+    "candidate": 200
+  },
+  "review_basis": "Local independent Python script verified archive SHA-256 against GitHub, recomputed all factorial contrasts and state restoration, reserved group separation and unique case/fault assignment, exact-set attribution counts, all 400 answer/citation or abstention label matches and top-rank counts.",
+  "limitations": [
+    "Public RAG reserved groups only; no hidden independent or cross-domain attribution comparison.",
+    "Matched synthetic ordering perturbations, not live provider repeats.",
+    "Synthetic reviewer role; no candidate promotion, merge or deployment."
+  ]
+}
