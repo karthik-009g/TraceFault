@@ -1,0 +1,34 @@
+{
+  "checkpoints": [
+    "TF058",
+    "TF059",
+    "TF060",
+    "TF061"
+  ],
+  "tested_sha": "0a1dd6b063fe8b61c4fcb87ebdc5c19c2ca5aa24",
+  "run_id": 49229873427,
+  "job_id": 151451031924,
+  "conclusion": "success",
+  "artifact_id": 16723853234,
+  "zip_sha256": "3061cda369ae972ca4269d41fb2dc57bfda5f52e87a5cd95942327301e234abb",
+  "member_sha256": "dadf04bdd7704247c07758470c291b74bc86d6ab92f7c5ca288afa9f4c1f0bae",
+  "reports": 8,
+  "intervention_supported": 4,
+  "negative_control_consistent": 4,
+  "domains": [
+    "SQL",
+    "RAG",
+    "AGENT",
+    "DATA_ML"
+  ],
+  "unique_traced_runs": 20,
+  "spans": 75,
+  "review_basis": "Independently recomputed downloaded archive hash, all eight frozen snapshot, hypothesis, review and stage-artifact bindings, each baseline run identity, all output hashes, before/restored protected-state hashes and all 75 trace span ancestry/time bounds across 20 unique executions. Repeated baselines failed; repaired substitutions passed; negative substitutions failed as predicted. CI also tested rejection and environment drift.",
+  "limitations": [
+    "Controlled reference interventions only; no general causal or held-out attribution claim.",
+    "Reviewer identity is a synthetic trusted test role, not independently authenticated.",
+    "Single-stage artifact substitutions and restored disposable state, not a general production snapshot or deployment engine.",
+    "Elapsed budget is cooperative; underlying SQL statement/lock timeouts apply. No provider-backed or matched stochastic repeats.",
+    "TF062 interaction tests, TF063 held-out attribution, TF064 remediation and upstream acceptance blockers remain. Frozen ledger unchanged."
+  ]
+}
