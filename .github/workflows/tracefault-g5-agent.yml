@@ -1,0 +1,63 @@
+name: TraceFault G5 — agent sandbox verification
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'src/tracefault/agent_lab/**'
+      - 'tests/integration/test_agent_lab.py'
+      - 'requirements.lock'
+      - 'pyproject.toml'
+      - '.github/workflows/tracefault-g5-agent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+        env:
+          POSTGRES_USER: tracefault_lab
+          POSTGRES_PASSWORD: ephemeral_ci_only
+          POSTGRES_DB: tracefault_agent_lab
+        ports: [5432:5432]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      TRACEFAULT_AGENT_LAB_DATABASE_URL: postgresql+psycopg://tracefault_lab:ephemeral_ci_only@127.0.0.1:5432/tracefault_agent_lab
+      TRACEFAULT_AGENT_LAB_DISPOSABLE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Install locked wheel
+        run: |
+          set -euo pipefail
+          mkdir -p agent-evidence
+          git rev-parse HEAD | tee agent-evidence/tested-sha.txt
+          python -m pip install --no-deps --only-binary=:all: -r requirements.lock
+          python -m pip wheel --no-deps --no-build-isolation . -w /tmp/tf-wheels
+          python -m pip install --no-deps /tmp/tf-wheels/tracefault-*.whl
+          python -m pip check
+      - name: Verify actual agent goal and state scenarios
+        env:
+          TRACEFAULT_AGENT_EVIDENCE: agent-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_agent_lab.py -v 2>&1 | tee agent-evidence/agent-tests.txt
+      - name: Verify frozen ledger
+        run: |
+          set -euo pipefail
+          python scripts/verify_blueprint_ledger.py --output agent-evidence/progress.json | tee agent-evidence/progress.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-g5-agent-evidence
+          path: agent-evidence/
+          if-no-files-found: error

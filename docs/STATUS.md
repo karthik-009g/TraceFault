@@ -143,3 +143,7 @@ Provisional RAG01–15 mapping documented because original V3 definitions were n
 ## TF043 runtime review
 
 Run 48775265827 passed G4 at 79bc61b86df06e8df066bb312ede1105d349f87e. Independently verified archive, all 120 plan and witness identities, 240 observations, source spans, corpus/environment hashes and canonical uniqueness. 90 qualifying faults (78 non-equivalent, 12 controlled synthetic policy effects) across 15 provisional families and 30 equivalent controls. All 90 detected and all 30 controls passed; no invalid or nonactivated cases counted. Review: docs/audit/TF043_RUNTIME_REVIEW.json. Controlled sidecar canaries and public cases only; no human review, live provider evidence or original taxonomy approval. Frozen ledger unchanged.
+
+## TF045–TF048 candidate — disposable agent lab
+
+Dedicated PostgreSQL 16 disposable schema, 108 separately specified goal/state scenarios, three bounded host tools, trusted actor context with DB-derived role/tenant, signed approval binding actor/target/status/revision/operation, serialized idempotency and independent state/trajectory oracle. Reference receives a request without expected labels. Negative control plants a synthetic unauthorized write despite refusal; per-scenario rollback reverified. External proposal parser is non-executing; real provider and durable platform adapter outstanding. Host ACL is enforced in trusted code, not database-role RLS. CI pending. TF044 genuine provider and human review remain open; frozen ledger unchanged.
