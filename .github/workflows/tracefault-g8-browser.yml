@@ -1,0 +1,93 @@
+name: TraceFault G8 — actual browser workbench
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'workbench/**'
+      - 'src/tracefault/api/**'
+      - 'src/tracefault/runtime.py'
+      - 'tests/browser/serve_workbench.py'
+      - 'compose.workbench.yaml'
+      - 'requirements.lock'
+      - '.github/workflows/tracefault-g8-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+        env:
+          POSTGRES_USER: tracefault_lab
+          POSTGRES_PASSWORD: ephemeral_ci_only
+          POSTGRES_DB: tracefault_test
+        ports: [5432:5432]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+      redis:
+        image: redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+        ports: [6379:6379]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      TRACEFAULT_TEST_DATABASE_URL: postgresql+psycopg://tracefault_lab:ephemeral_ci_only@127.0.0.1:5432/tracefault_test
+      TRACEFAULT_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install locked Python wheel
+        run: |
+          set -euo pipefail
+          mkdir -p browser-evidence
+          git rev-parse HEAD | tee browser-evidence/tested-sha.txt
+          python -m pip install --no-deps --only-binary=:all: -r requirements.lock
+          python -m pip wheel --no-deps --no-build-isolation . -w /tmp/tf-wheels
+          python -m pip install --no-deps /tmp/tf-wheels/tracefault-*.whl
+          python -m pip check
+      - name: Resolve and build static TypeScript workbench
+        working-directory: workbench
+        run: |
+          set -euo pipefail
+          if [ ! -f package-lock.json ]; then npm install --package-lock-only --ignore-scripts --no-audit --no-fund; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          cp package-lock.json ../browser-evidence/package-lock.json
+          npm run typecheck
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: Run real authenticated browser journey
+        run: |
+          set -euo pipefail
+          private="$(mktemp -d)"
+          chmod 700 "$private"
+          export TRACEFAULT_BROWSER_AUTH="$private/auth.json"
+          export TRACEFAULT_BROWSER_STORE="$private/store"
+          export TRACEFAULT_BROWSER_STATIC="$GITHUB_WORKSPACE/workbench/out"
+          export TRACEFAULT_BROWSER_EVIDENCE="$GITHUB_WORKSPACE/browser-evidence"
+          export TRACEFAULT_BROWSER_REPORT="$GITHUB_WORKSPACE/browser-evidence/browser-results.json"
+          python -I tests/browser/serve_workbench.py > "$private/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -rf "$private"' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8765/workbench/ >/dev/null 2>&1; then break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then echo "Browser server startup failed"; exit 1; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8765/workbench/ >/dev/null
+          cd workbench
+          npm run test:browser 2>&1 | tee ../browser-evidence/browser-tests.txt
+      - name: Verify frozen ledger
+        run: python scripts/verify_blueprint_ledger.py --output browser-evidence/progress.json | tee browser-evidence/progress.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-g8-browser-evidence
+          path: browser-evidence/
+          if-no-files-found: error

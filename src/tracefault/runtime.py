@@ -198,6 +198,9 @@ def main():
             import uvicorn
             from tracefault.api.workbench import Settings
             app=create_app(engine,config,workbench=Settings(FileStore(root),jobs.RedisWakeups(redis),sha256(Path(os.environ['TRACEFAULT_LOCK_FILE']).read_bytes()).hexdigest()))
+            if os.environ.get("TRACEFAULT_WORKBENCH_ROOT"):
+                from tracefault.api.static import mount_workbench
+                mount_workbench(app,os.environ["TRACEFAULT_WORKBENCH_ROOT"])
             @app.get("/health")
             def health(): return {"status":"alive","profile":"synthetic"}
             @app.get("/ready")

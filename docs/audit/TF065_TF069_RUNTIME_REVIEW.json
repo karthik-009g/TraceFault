@@ -1,0 +1,29 @@
+{
+  "checkpoints": [
+    "TF065",
+    "TF067",
+    "TF068",
+    "TF069"
+  ],
+  "tested_sha": "1c3a0545ed494f56adf8210c21c20d4b279ff55e",
+  "run_id": 49231442430,
+  "job_id": 151456109394,
+  "artifact_id": 16725795786,
+  "zip_sha256": "94956196a25232294b0a67edf0fdefd26daa48ec4a7d63c664daaff8d527c108",
+  "journey_member_sha256": "3e54e9cb73781291abe899838470b956284aad71e5094638157994adadf3fa57",
+  "tests_passed": 3,
+  "case_counts": {
+    "expected": 2,
+    "assessed": 2,
+    "passed": 1,
+    "failed": 1
+  },
+  "worker_attempt": 1,
+  "trace_spans": 5,
+  "review_basis": "GitHub archive digest matched local SHA-256. Recomputed case-count denominator and PASS fraction; checked unique trace IDs, root/parent timing bounds and correlation binding. CI checked artifact bytes and index digest, role isolation, hidden split denial, idempotency and cancellation.",
+  "limitations": [
+    "Bounded synthetic fixture profile only; no domain model or provider invocation.",
+    "No full section-13 route recovery, evaluator adequacy or release acceptance.",
+    "CLI help verified; real CLI HTTP journey not yet tested."
+  ]
+}

@@ -1,0 +1,7 @@
+# Explicit local-only static export; first build workbench/out.
+services:
+  api:
+    environment:
+      TRACEFAULT_WORKBENCH_ROOT: /app/workbench
+    volumes:
+      - ./workbench/out:/app/workbench:ro
