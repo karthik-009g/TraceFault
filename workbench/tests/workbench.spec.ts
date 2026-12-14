@@ -32,6 +32,7 @@ test("real operator journey, durable evidence and reviewer separation",async({pa
   }
   await expect(page.locator(".stat").filter({hasText:"Assessment coverage"}).getByText("100.0%",{exact:true})).toBeVisible();
   await expect(page.locator(".stat").filter({hasText:"Behavioral pass rate"}).getByText("50.0%",{exact:true})).toBeVisible();
+  await expect(page.getByRole("row").filter({has:page.getByRole("button",{name:"Open run",exact:true})}).first().getByText("COMPLETED",{exact:true})).toBeVisible();
   await page.getByRole("button",{name:"Open case",exact:true}).first().click();
   await expect(page.getByRole("heading",{name:"Case evidence"})).toBeVisible();
   await page.getByRole("button",{name:"Load trace"}).click();

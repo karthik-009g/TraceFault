@@ -104,7 +104,7 @@ export default function Workbench() {
   async function refreshRun(id: string, signal: AbortSignal) {
     const path=projectPath+"/runs/"+id;
     const [r,m,c]=await Promise.all([get<Run>(token,path,signal),get<Metrics>(token,path+"/metrics",signal),get<Page<Case>>(token,path+"/cases",signal)]);
-    signal.throwIfAborted();setRun(r);setMetrics(m);setCases(c);setDetail(null);setSpans([]);setFilter("ALL");
+    signal.throwIfAborted();setRun(r);setRuns(prev=>({...prev,items:prev.items.map(item=>item.run_id===r.run_id?{...item,...r}:item)}));setMetrics(m);setCases(c);setDetail(null);setSpans([]);setFilter("ALL");
   }
   function openRun(id: string) {setTab("Runs");void action(signal=>refreshRun(id,signal));}
   function publish(e: FormEvent) {

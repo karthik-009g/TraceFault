@@ -57,6 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ ! -f package-lock.json ]; then npm install --package-lock-only --ignore-scripts --no-audit --no-fund; fi
+          echo "4beeb322268d37c1bdb7b0f25acc61060e63d23dd6a0e6aac817e7db9f7c17bc  package-lock.json" | sha256sum -c -
           npm ci --ignore-scripts --no-audit --no-fund
           cp package-lock.json ../browser-evidence/package-lock.json
           npm run typecheck
