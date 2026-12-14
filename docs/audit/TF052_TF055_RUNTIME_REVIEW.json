@@ -1,0 +1,41 @@
+{
+  "checkpoints": [
+    "TF052",
+    "TF053",
+    "TF054",
+    "TF055"
+  ],
+  "tested_sha": "ebc6d28c56d43737298a8900b04830ead289976b",
+  "run_id": 49228723225,
+  "job_id": 151447335785,
+  "conclusion": "success",
+  "tests": 6,
+  "artifact_id": 16723549361,
+  "zip_sha256": "8b23fbcc07f17aeb96cae432d3a789b9463ac9eeaf1bc65fd07dd8c38cc49258",
+  "benchmark_member_sha256": "e1968dd1bb1dfd07126fecdfdb8b899d62978c4e4285dbc8f87a978f1d236625",
+  "dataset_member_sha256": "7ab1c471530b5ddd101821936ec13385e498f75a5caffad4fe074dcb4a6dd772",
+  "dataset_sha256": "93c4b20b9bfd9e1800879b086877ae18d086b7da079757f718e15becd843316e",
+  "pipeline_sha256": "599e7c301c2badab3ec298fca8bd23968c9dfac047de27cac3d066c05e43fd33",
+  "rows": 720,
+  "partitions": {
+    "train": 480,
+    "validation": 120,
+    "test": 120
+  },
+  "threshold": 0.25,
+  "confusion": {
+    "TP": 26,
+    "FP": 49,
+    "FN": 11,
+    "TN": 34
+  },
+  "roc_auc": 0.6636274829045914,
+  "average_precision": 0.5033785833143554,
+  "review_basis": "Independent archive hash, dataset/split/model digests, account group and temporal separation, train-only medians/means/scales, validation threshold choice, all 120 test scores, confusion, pairwise ROC and AP recomputed from raw artifact.",
+  "limitations": [
+    "Synthetic public test; no independent hidden benchmark or external deployment.",
+    "Actual local FastAPI TestClient invocation, not production service.",
+    "Model performance modest, not tuned on test; conditional cluster bootstrap not real population inference.",
+    "Acceptance dependencies open."
+  ]
+}

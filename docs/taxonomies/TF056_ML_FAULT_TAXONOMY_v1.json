@@ -1,0 +1,87 @@
+{
+  "version": "ml-provisional-v1",
+  "status": "PROVISIONAL_RECONSTRUCTION_NOT_ORIGINAL_V3",
+  "families": [
+    {
+      "id": "ML01",
+      "variant": "schema-truncation",
+      "category": "DATA_CONTRACT_REJECTION"
+    },
+    {
+      "id": "ML02",
+      "variant": "required-null",
+      "category": "DATA_CONTRACT_REJECTION"
+    },
+    {
+      "id": "ML03",
+      "variant": "duplicate-row",
+      "category": "DATA_CONTRACT_REJECTION"
+    },
+    {
+      "id": "ML04",
+      "variant": "orphan-account",
+      "category": "DATA_CONTRACT_REJECTION"
+    },
+    {
+      "id": "ML05",
+      "variant": "future-feature",
+      "category": "DATA_CONTRACT_REJECTION"
+    },
+    {
+      "id": "ML06",
+      "variant": "swap-features",
+      "category": "INFERENCE_COUNTEREXAMPLE"
+    },
+    {
+      "id": "ML07",
+      "variant": "zero-support",
+      "category": "INFERENCE_COUNTEREXAMPLE"
+    },
+    {
+      "id": "ML08",
+      "variant": "wrong-imputation",
+      "category": "INFERENCE_COUNTEREXAMPLE"
+    },
+    {
+      "id": "ML09",
+      "variant": "omit-scaling",
+      "category": "INFERENCE_COUNTEREXAMPLE"
+    },
+    {
+      "id": "ML10",
+      "variant": "invert-support-weight",
+      "category": "INFERENCE_COUNTEREXAMPLE"
+    },
+    {
+      "id": "ML11",
+      "variant": "bias-drift",
+      "category": "INFERENCE_COUNTEREXAMPLE"
+    },
+    {
+      "id": "ML12",
+      "variant": "invert-positive-class",
+      "category": "INFERENCE_COUNTEREXAMPLE"
+    },
+    {
+      "id": "ML13",
+      "variant": "wrong-threshold",
+      "category": "INFERENCE_COUNTEREXAMPLE"
+    },
+    {
+      "id": "ML14",
+      "variant": "constant-score",
+      "category": "INFERENCE_COUNTEREXAMPLE"
+    },
+    {
+      "id": "ML15",
+      "variant": "stale-feature-snapshot",
+      "category": "INFERENCE_COUNTEREXAMPLE"
+    }
+  ],
+  "limitations": [
+    "Original V3 definitions unavailable.",
+    "Invalid data cases excluded from valid semantic fault numerator.",
+    "Score change is contract mismatch, not automatically accuracy degradation.",
+    "Public synthetic temporal/group test not independently hidden."
+  ]
+}
