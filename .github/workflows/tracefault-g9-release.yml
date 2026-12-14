@@ -1,0 +1,88 @@
+name: TraceFault G9 — unified local release reproduction
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'scripts/release_evidence.py'
+      - 'scripts/release_negative_control.py'
+      - 'docs/release/LOCAL_BENCHMARK_PROTOCOL.json'
+      - '.github/workflows/tracefault-g9-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+        env:
+          POSTGRES_USER: tracefault_lab
+          POSTGRES_PASSWORD: ephemeral_ci_only
+          POSTGRES_DB: tracefault_sql_lab
+        ports: [5432:5432]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      TRACEFAULT_SQL_LAB_DATABASE_URL: postgresql+psycopg://tracefault_lab:ephemeral_ci_only@127.0.0.1:5432/tracefault_sql_lab
+      TRACEFAULT_SQL_LAB_DISPOSABLE: "1"
+      TRACEFAULT_AGENT_LAB_DATABASE_URL: postgresql+psycopg://tracefault_lab:ephemeral_ci_only@127.0.0.1:5432/tracefault_agent_lab
+      TRACEFAULT_AGENT_LAB_DISPOSABLE: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install locked wheel and resolve pinned frontend lock
+        run: |
+          set -euo pipefail
+          mkdir -p release-evidence
+          git rev-parse HEAD | tee release-evidence/tested-sha.txt
+          python -m pip install --no-deps --only-binary=:all: -r requirements.lock
+          python -m pip wheel --no-deps --no-build-isolation . -w /tmp/tf-wheels
+          python -m pip install --no-deps /tmp/tf-wheels/tracefault-*.whl
+          python -m pip check
+          python -m pip list --format=json > release-evidence/python-installed-inventory.json
+          (cd workbench; npm install --package-lock-only --ignore-scripts --no-audit --no-fund)
+          cp workbench/package-lock.json release-evidence/package-lock.json
+          python scripts/release_evidence.py freeze --directory release-evidence --frontend-lock release-evidence/package-lock.json | tee release-evidence/freeze.txt
+          python -I -c 'import os; from sqlalchemy import create_engine,text; e=create_engine(os.environ["TRACEFAULT_SQL_LAB_DATABASE_URL"],isolation_level="AUTOCOMMIT"); c=e.connect(); c.execute(text("CREATE DATABASE tracefault_agent_lab")); c.close(); e.dispose()'
+      - name: Run actual PostgreSQL SQL mutation campaign
+        env:
+          TRACEFAULT_SQL_MUTATION_EVIDENCE: release-evidence/sql-mutation-campaign.json
+          TRACEFAULT_FAULT_CAMPAIGN_EVIDENCE: release-evidence/fault-witness-campaign.json
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_sql_mutations.py -v 2>&1 | tee release-evidence/sql-tests.txt
+      - name: Run actual RAG and agent campaigns
+        env:
+          TRACEFAULT_RAG_EVIDENCE: release-evidence
+          TRACEFAULT_AGENT_EVIDENCE: release-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_rag_mutations.py -v 2>&1 | tee release-evidence/rag-tests.txt
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_agent_mutations.py -v 2>&1 | tee release-evidence/agent-tests.txt
+      - name: Train and evaluate ML and execute perturbations
+        env:
+          TRACEFAULT_ML_EVIDENCE: release-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_ml_lab.py -v 2>&1 | tee release-evidence/ml-tests.txt
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_ml_mutations.py -v 2>&1 | tee release-evidence/ml-mutations-tests.txt
+      - name: Recompute independent witness classifications and counts
+        run: |
+          set -euo pipefail
+          python scripts/release_evidence.py aggregate --directory release-evidence --frontend-lock release-evidence/package-lock.json | tee release-evidence/aggregate.txt
+          python scripts/release_negative_control.py --directory release-evidence --frontend-lock release-evidence/package-lock.json | tee release-evidence/negative-control.txt
+          python scripts/verify_blueprint_ledger.py --output release-evidence/progress.json | tee release-evidence/progress.txt
+          python scripts/release_evidence.py index --directory release-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-g9-local-release-evidence
+          path: release-evidence/
+          if-no-files-found: error

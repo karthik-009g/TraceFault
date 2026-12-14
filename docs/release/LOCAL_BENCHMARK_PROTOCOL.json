@@ -1,0 +1,39 @@
+{
+  "schema": "tf-local-release-protocol-v1",
+  "scope": "SAME_COMMIT_CONTROLLED_SYNTHETIC_REPRODUCTION",
+  "provenance": "New protocol frozen before this rerun; not recovered original EXP01–08 preregistration.",
+  "domains": {
+    "SQL": {
+      "minimum_faults": 100,
+      "minimum_controls": 40,
+      "member": "sql-mutation-campaign.json"
+    },
+    "RAG": {
+      "minimum_faults": 80,
+      "minimum_controls": 30,
+      "member": "rag-mutation-campaign.json"
+    },
+    "AGENT": {
+      "minimum_faults": 80,
+      "minimum_controls": 30,
+      "member": "agent-mutation-campaign.json"
+    },
+    "DATA_ML": {
+      "minimum_faults": 50,
+      "minimum_controls": 30,
+      "member": "ml-mutation-campaign.json"
+    }
+  },
+  "minimum_total_faults": 300,
+  "minimum_total_controls": 130,
+  "eligibility": "Only unique independently witnessed valid non-equivalent/policy violations; SQL valid witnessed mismatch; healthy/equivalent controls separate; invalid, unavailable, inconclusive, nonactivated and supplemental excluded.",
+  "family_scope": "68 domain family IDs observed/self-tested with provisional semantics. H01–10 original definitions unavailable; no harness-family equivalence or complete per-family proof claim.",
+  "external_requirements": [
+    "Original EXP01–08 protocol and original family meanings",
+    "Independent hidden challenge and human adjudication",
+    "Genuine provider invocations and actual costs/variance",
+    "Approved staging and release",
+    "Full security, retention and PII controls"
+  ],
+  "decision": "BLOCKED"
+}
