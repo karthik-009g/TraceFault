@@ -1,0 +1,45 @@
+{
+  "checkpoints": [
+    "TF075",
+    "TF076",
+    "TF080"
+  ],
+  "tested_sha": "335af8e842b138cf34a77cfe11f4d6c000dc400b",
+  "run_id": 49238802827,
+  "job_id": 151480034346,
+  "conclusion": "success",
+  "artifact_id": 16727089493,
+  "zip_sha256": "5d7704c6b702d223d173d29a0f39c0d42f77a2886a53280a016652a8e0b820e1",
+  "manifest_member_sha256": "ce7322083085b87dee0a540649e0cdc6f4d6ba3c3e029842adc83910db06fcdf",
+  "benchmark_member_sha256": "002d42fd9687ab209bf5f8aeae83bcdef07f945b2f9bf4cc85e50f20f333f7fc",
+  "index_member_sha256": "39999acf7bfdd7a65cbe363a1d435fbfe7e4a1bd9651da36793f5657c990d121",
+  "negative_member_sha256": "726b646191449832c40bfa6888f548293560a189f9d094b5c5d438f9a8d96998",
+  "tracked_files": 364,
+  "tests": 15,
+  "valid_faults": 367,
+  "controls": 130,
+  "unique_units": 497,
+  "family_ids_with_observations": 68,
+  "missing_family_ids": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10"
+  ],
+  "negative_exit": 1,
+  "restored_exit": 0,
+  "review_basis": "Independently recomputed archive SHA-256, source manifest canonical digest, benchmark manifest binding, all indexed member sizes/digests, unique domain+unit IDs and per-domain counts. CI reclassified typed witnesses and checked SQL counterexamples, state and domain minima at one revision.",
+  "limitations": [
+    "Original EXP01–08 and H01–10 semantics unavailable.",
+    "Protocol is a pre-rerun local protocol, not original preregistration.",
+    "Frontend lock checksum verified, bytes not committed; Python version lock not wheel hash lock.",
+    "Raw evidence corruption drill, not application-defect revert until separately verified.",
+    "No independent hidden, live provider, staging or release approval."
+  ]
+}

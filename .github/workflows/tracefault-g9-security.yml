@@ -1,0 +1,81 @@
+name: TraceFault G9 — security and clean-clone release drill
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'scripts/security_scan.sh'
+      - 'scripts/security_summary.py'
+      - 'scripts/release_defect_drill.py'
+      - 'scripts/release_clean_clone.sh'
+      - 'tests/unit/test_release_integrity_negative.py'
+      - 'docs/release/THREAT_MODEL.md'
+      - '.github/workflows/tracefault-g9-security.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Resolve known dependency lock and query npm advisories
+        run: |
+          set -euo pipefail
+          mkdir -p security-evidence
+          git rev-parse HEAD > security-evidence/tested-sha.txt
+          cd workbench
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          echo '4beeb322268d37c1bdb7b0f25acc61060e63d23dd6a0e6aac817e7db9f7c17bc  package-lock.json' | sha256sum -c -
+          set +e
+          npm audit --package-lock-only --json > ../security-evidence/npm-audit.json
+          rc=$?
+          set -e
+          echo "$rc" > ../security-evidence/npm-audit-exit.txt
+          test "$rc" -le 1
+      - name: Scan tracked source, dependencies and all three runtime images
+        run: bash scripts/security_scan.sh security-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-g9-security-evidence
+          path: security-evidence/
+          if-no-files-found: error
+  reproduction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Run actual critical application defect and restoration drill
+        run: |
+          set -euo pipefail
+          mkdir -p reproduction-evidence
+          python -m pip install --no-deps --only-binary=:all: -r requirements.lock
+          python -m pip check
+          python scripts/release_defect_drill.py --output reproduction-evidence | tee reproduction-evidence/defect-drill.txt
+      - name: Execute clean clone one-command full local stack
+        run: bash scripts/release_clean_clone.sh reproduction-evidence
+      - name: Verify frozen ledger
+        run: |
+          set -euo pipefail
+          python scripts/verify_blueprint_ledger.py --output reproduction-evidence/progress.json | tee reproduction-evidence/progress.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-g9-reproduction-evidence
+          path: reproduction-evidence/
+          if-no-files-found: error
