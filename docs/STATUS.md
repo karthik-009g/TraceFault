@@ -167,3 +167,7 @@ G6 run 49229203785 passed eight tests at ed6b785875a9b24eb248878e7f375623602d25b
 ## TF058–061 runtime review
 
 G7 run 49229873427 at 0a1dd6b063fe8b61c4fcb87ebdc5c19c2ca5aa24 succeeded. Independently verified artifact 16723853234 (archive and member digests), eight reports across SQL/RAG/agent/ML, four supported repairs and four consistent negative substitutions, 20 distinct traced executions and 75 spans. Exact snapshot, artifact, hypothesis, reviewer decision, baseline and output bindings and protected-state restoration verified. Reviewer rejection and frozen environment drift checks passed. Review: docs/audit/TF058_TF061_RUNTIME_REVIEW.json. Synthetic controlled reference scope, no independent human reviewer, general causal attribution, live provider or release claim. TF062–064 remain; frozen ledger unchanged.
+
+## TF062–064 candidate batch
+
+Adds actual RAG two-factor retrieval/generation interventions and ten matched synthetic ordering seeds, public reserved-topic attribution comparing output-only, trace-only and replay, and an isolated applicability-first reranking candidate with frozen source/label/corpus digests, reviewer-bound paired regression and zero automatic merge/deploy. Candidate code is separate from baseline. Scope is RAG-only public reserved groups; no independently hidden attribution benchmark, provider stochastic repeats or authenticated independent reviewer. G7 workflow pending; frozen ledger unchanged.
