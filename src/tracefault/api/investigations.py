@@ -252,4 +252,40 @@ def gates(c,actor,project,limit,offset):
     g,b=t["release_gates"],t["paired_comparisons"]
     rows=c.execute(select(g.c.id,g.c.criteria,b.c.summary,g.c.created_at).select_from(g.join(b,(g.c.comparison_id==b.c.id)&(g.c.project_id==b.c.project_id)))
         .where(g.c.project_id==project,g.c.criteria["schema"].astext=="tf-local-release-block-v1").order_by(g.c.created_at.desc(),g.c.id).limit(limit+1).offset(offset)).mappings().all()
-    return {"items":[dict(x) for x in rows[:limit]],"limit":limit,"offset":offset,"has_more":len(rows)>limit}
+    return {"items":[_gate_record(c,project,x) for x in rows[:limit]],"limit":limit,"offset":offset,"has_more":len(rows)>limit}
+
+def _gate_record(c,project,row):
+    if row["criteria"].get("fixture_comparison_sha256")!=p.digest(row["summary"]) or row["criteria"].get("status")!="BLOCKED" or row["criteria"].get("release_eligible") is not False:
+        _conflict("release evidence integrity mismatch")
+    d=t["gate_decisions"]
+    decisions=c.execute(select(d.c.reviewer_id,d.c.decision,d.c.reason).where(d.c.project_id==project,d.c.gate_id==row["id"]).order_by(d.c.reviewer_id)).mappings().all()
+    if any(x["decision"] not in {"BLOCKED","REJECTED"} for x in decisions):_conflict("invalid synthetic release decision")
+    return dict(row)|{"decisions":[dict(x) for x in decisions]}
+
+def gate(c,actor,project,gid):
+    authorize(c,actor,project,Permission.READ)
+    g,b=t["release_gates"],t["paired_comparisons"]
+    row=c.execute(select(g.c.id,g.c.criteria,b.c.summary,g.c.created_at).select_from(g.join(b,(g.c.comparison_id==b.c.id)&(g.c.project_id==b.c.project_id)))
+        .where(g.c.project_id==project,g.c.id==gid,g.c.criteria["schema"].astext=="tf-local-release-block-v1")).mappings().one_or_none()
+    if row is None:raise LookupError("scoped release gate unavailable")
+    return _gate_record(c,project,row)
+
+def decide_gate(c,actor,project,gid,comparison_sha,decision,correlation):
+    authorize(c,actor,project,Permission.REVIEW);_lock(c,project)
+    row=gate(c,actor,project,gid)
+    if comparison_sha!=row["criteria"]["fixture_comparison_sha256"]:_conflict("comparison digest mismatch")
+    _,proposal=_hypothesis(c,actor,project,UUID(row["summary"]["hypothesis_id"]))
+    if proposal["author_id"]==str(actor.user_id):raise AuthorizationError("author cannot review own release gate")
+    if decision not in {"BLOCKED","REJECTED"}:raise ValueError("synthetic release cannot be approved")
+    reason="EXTERNAL_ACCEPTANCE_PENDING" if decision=="BLOCKED" else "REVIEWER_REJECTED_SYNTHETIC_RELEASE"
+    ident=p.identity(project,"release-disposition",str(gid)+":"+str(actor.user_id))
+    p._ensure(c,"gate_decisions",project,ident,gate_id=gid,reviewer_id=actor.user_id,decision=decision,reason=reason)
+    _audit(c,actor,project,"FIXTURE_RELEASE_DISPOSITION_RECORDED",correlation,{"gate_id":str(gid),"decision":decision,"comparison_sha256":comparison_sha})
+    return {"decision":decision,"release_eligible":False}
+
+def export_gate(c,actor,project,gid,correlation):
+    row=gate(c,actor,project,gid)
+    value=json.loads(json.dumps(row,default=str))
+    data=p.canonical(value)
+    _audit(c,actor,project,"FIXTURE_RELEASE_EVIDENCE_EXPORTED",correlation,{"gate_id":str(gid),"sha256":sha256(data).hexdigest()})
+    return data

@@ -188,6 +188,18 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual([focused[k]["verdict"] for k in ("baseline","candidate","negative")],["FAIL","PASS","FAIL"])
         gates=self.call("GET","/release-gates",role="REVIEWER").json()["items"]
         self.assertEqual(len(gates),1);self.assertEqual(gates[0]["criteria"]["status"],"BLOCKED")
+        gp=f"/release-gates/{gates[0]['id']}";decision={"decision":"BLOCKED","comparison_sha256":gates[0]["criteria"]["fixture_comparison_sha256"]}
+        self.assertEqual(self.call("POST",gp+"/decision",body=decision).status_code,403)
+        self.assertEqual(self.call("POST",gp+"/decision",role="REVIEWER",body=decision|{"decision":"APPROVED"}).status_code,422)
+        self.assertEqual(self.call("POST",gp+"/decision",role="REVIEWER",body=decision|{"comparison_sha256":"0"*64}).status_code,409)
+        self.assertEqual(self.call("POST",gp+"/decision",role="REVIEWER",body=decision).status_code,200)
+        self.assertEqual(self.call("POST",gp+"/decision",role="REVIEWER",body=decision|{"decision":"REJECTED"}).status_code,409)
+        exported=self.call("GET",gp+"/export",role="VIEWER")
+        self.assertEqual(exported.status_code,200);self.assertEqual(hashlib.sha256(exported.content).hexdigest(),exported.headers["x-content-sha256"])
+        self.assertEqual(exported.json()["decisions"][0]["decision"],"BLOCKED")
+        self.assertEqual(self.call("GET",gp+"/export",role="FOREIGN").status_code,403)
+        cross=self.client.post(f"/api/v1/projects/{self.p}"+gp+"/decision",headers=self.headers("REVIEWER")|{"Origin":"https://foreign.invalid","Sec-Fetch-Site":"cross-site"},json=decision)
+        self.assertEqual(cross.status_code,403);self.assertEqual(cross.json()["code"],"CROSS_ORIGIN_DENIED")
         self.assertEqual(self.call("GET","/release-gates",role="FOREIGN").status_code,403)
         self.assertEqual(self.call("GET","/hypotheses",role="FOREIGN").status_code,403)
         with self.engine.connect() as c:

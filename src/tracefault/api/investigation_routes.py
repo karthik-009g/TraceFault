@@ -1,7 +1,8 @@
 """Scoped diagnosis routes, registered only for the local workbench."""
-from typing import Annotated
+from typing import Annotated,Literal
+from hashlib import sha256
 from uuid import UUID
-from fastapi import Request,Header,Query
+from fastapi import Request,Header,Query,Response
 from pydantic import StrictBool
 from tracefault.core.contracts import Contract,Sha256
 from tracefault.api import investigations as svc
@@ -14,6 +15,9 @@ class Proposal(Contract):
 class Review(Contract):
     plan_sha256:Sha256
     approved:StrictBool
+class GateDecision(Contract):
+    comparison_sha256:Sha256
+    decision:Literal["BLOCKED","REJECTED"]
 
 def register(app,engine,identity,settings):
     prefix="/api/v1/projects/{project_id}"
@@ -39,3 +43,11 @@ def register(app,engine,identity,settings):
     @app.get(prefix+"/release-gates")
     def gates(project_id:UUID,authorization:Auth=None,limit:Limit=50,offset:Offset=0):
         with engine.connect() as c:return svc.gates(c,identity(c,authorization),project_id,limit,offset)
+
+    @app.post(prefix+"/release-gates/{gate_id}/decision")
+    def gate_decision(project_id:UUID,gate_id:UUID,body:GateDecision,request:Request,authorization:Auth=None):
+        with engine.begin() as c:return svc.decide_gate(c,identity(c,authorization),project_id,gate_id,body.comparison_sha256,body.decision,corr(request))
+    @app.get(prefix+"/release-gates/{gate_id}/export")
+    def gate_export(project_id:UUID,gate_id:UUID,request:Request,authorization:Auth=None):
+        with engine.begin() as c:data=svc.export_gate(c,identity(c,authorization),project_id,gate_id,corr(request))
+        return Response(data,media_type="application/json",headers={"Content-Disposition":"attachment; filename="+str(gate_id)+".json","X-Content-SHA256":sha256(data).hexdigest()})

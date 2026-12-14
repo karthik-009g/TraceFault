@@ -84,7 +84,9 @@ def register(app,engine,identity,settings:Settings):
         request.state.correlation_id=str(uuid4())
         # The fixture workbench accepts bearer headers only; no auth cookies or
         # cross-origin grants. Never reflect raw exception input in responses.
-        response=await call_next(request)
+        if request.method not in {"GET","HEAD","OPTIONS"} and (request.headers.get("sec-fetch-site")=="cross-site" or (request.headers.get("origin") is not None and request.headers["origin"]!=str(request.base_url).rstrip("/"))):
+            response=JSONResponse(status_code=403,content={"code":"CROSS_ORIGIN_DENIED","detail":"Cross-origin mutation denied","correlation_id":corr(request)})
+        else:response=await call_next(request)
         response.headers["X-Correlation-ID"]=corr(request)
         response.headers["Cache-Control"]="no-store"
         response.headers["X-Content-Type-Options"]="nosniff"
