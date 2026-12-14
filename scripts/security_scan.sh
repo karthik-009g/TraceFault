@@ -4,22 +4,20 @@ set -euo pipefail
 mkdir -p "$1"
 out="$(realpath "$1")"
 private="$(mktemp -d)"
-cache="tf-trivy-cache-$$"
-cleanup(){ docker volume rm "$cache" >/dev/null 2>&1 || true; rm -rf "$private"; }
+cleanup(){ rm -rf "$private"; }
 trap cleanup EXIT
 scanner=ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
 docker pull "$scanner" >/dev/null
-docker volume create "$cache" >/dev/null
-mkdir -p "$private/source" "$private/deps" "$private/canary" "$private/reports"
+mkdir -p "$private/source" "$private/deps" "$private/canary" "$private/reports" "$private/cache"
 git archive HEAD | tar -x -C "$private/source"
 cp requirements.lock "$private/deps/requirements.txt"
 cp workbench/package-lock.json "$private/deps/package-lock.json"
 echo "4beeb322268d37c1bdb7b0f25acc61060e63d23dd6a0e6aac817e7db9f7c17bc  $private/deps/package-lock.json" | sha256sum -c -
 scan(){
   local net="$1";shift
-  docker run --rm --network "$net" --cap-drop ALL --security-opt no-new-privileges \
+  docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp --network "$net" --cap-drop ALL --security-opt no-new-privileges \
     --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=512m \
-    -v "$cache:/cache" -v "$private:/scan:ro" -v "$private/reports:/private:rw" -v "$out:/out:rw" \
+    -v "$private/cache:/cache:rw" -v "$private:/scan:ro" -v "$private/reports:/private:rw" -v "$out:/out:rw" \
     "$scanner" --cache-dir /cache "$@"
 }
 printf '%s\n' "$scanner" > "$out/scanner-image.txt"
