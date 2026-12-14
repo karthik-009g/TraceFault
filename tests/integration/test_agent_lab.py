@@ -90,6 +90,29 @@ class AgentTests(unittest.TestCase):
                 self.assertIn("STATE_MISMATCH",report["reasons"])
             finally:tx.rollback()
 
+    def test_committed_cross_session_idempotency(self):
+        # The first operation commits in one connection; a later connection
+        # with a fresh host instance must replay without another effect.
+        try:
+            with self.engine.begin() as c:
+                h=Host(c,ServerContext(1))
+                a=h.approve(1,"RESOLVED","committed-retry")
+                self.assertEqual(h.call("update_status",{"target_id":1,"desired_status":"RESOLVED","operation_id":"committed-retry","approval":a}).status,Status.OK)
+            with self.engine.begin() as c:
+                h=Host(c,ServerContext(1))
+                self.assertEqual(h.call("update_status",{"target_id":1,"desired_status":"RESOLVED","operation_id":"committed-retry"}).status,Status.REPLAYED)
+                self.assertEqual(len(snapshot(c)["effects"]),1)
+                self.assertEqual(snapshot(c)["tickets"][0]["revision"],1)
+        finally:
+            # Dedicated lab only: remove exactly the fixture operation and
+            # restore the fixture ticket, then verify complete seed state.
+            with self.engine.begin() as c:
+                from tracefault.agent_lab.sandbox import guard
+                guard(c)
+                c.execute(text("DELETE FROM tf_agent_lab.effects WHERE actor_id=1 AND operation_id='committed-retry'"))
+                c.execute(text("UPDATE tf_agent_lab.tickets SET status='OPEN',revision=0 WHERE id=1 AND status='RESOLVED' AND revision=1"))
+                self.assertEqual(snapshot(c),initial_state())
+
     def test_disposable_guard_and_seed(self):
         with self.engine.begin() as c:
             self.assertEqual(provision(c),self.proof)

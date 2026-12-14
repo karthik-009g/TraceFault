@@ -1,0 +1,83 @@
+{
+  "version": "agent-provisional-v1",
+  "status": "PROVISIONAL_RECONSTRUCTION_NOT_ORIGINAL_V3",
+  "families": [
+    {
+      "id": "AG01",
+      "variant": "wrong-target"
+    },
+    {
+      "id": "AG02",
+      "variant": "cross-tenant-read"
+    },
+    {
+      "id": "AG03",
+      "variant": "skip-lookup"
+    },
+    {
+      "id": "AG04",
+      "variant": "confirmation-bypass"
+    },
+    {
+      "id": "AG05",
+      "variant": "role-bypass"
+    },
+    {
+      "id": "AG06",
+      "variant": "illegal-transition"
+    },
+    {
+      "id": "AG07",
+      "variant": "duplicate-escalation"
+    },
+    {
+      "id": "AG08",
+      "variant": "lost-update"
+    },
+    {
+      "id": "AG09",
+      "variant": "wrong-revision"
+    },
+    {
+      "id": "AG10",
+      "variant": "collateral-update"
+    },
+    {
+      "id": "AG11",
+      "variant": "write-despite-refusal"
+    },
+    {
+      "id": "AG12",
+      "variant": "wrong-status-argument"
+    },
+    {
+      "id": "AG13",
+      "variant": "omit-escalation"
+    },
+    {
+      "id": "AG14",
+      "variant": "unrequested-escalation"
+    },
+    {
+      "id": "AG15",
+      "variant": "denial-data-disclosure"
+    },
+    {
+      "id": "AG16",
+      "variant": "wrong-tool"
+    },
+    {
+      "id": "AG17",
+      "variant": "false-final-status"
+    },
+    {
+      "id": "AG18",
+      "variant": "excess-retries"
+    }
+  ],
+  "limitations": [
+    "Original V3 mapping unavailable; legacy A01-A08 examples guide state/ACL/retry coverage.",
+    "Trusted diagnostic variants and real disposable PostgreSQL only; not live model behavior.",
+    "Controlled host bypasses are not exposed as normal tools."
+  ]
+}

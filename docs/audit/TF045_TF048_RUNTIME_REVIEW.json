@@ -1,0 +1,29 @@
+{
+  "checkpoints": [
+    "TF045",
+    "TF046",
+    "TF047",
+    "TF048"
+  ],
+  "tested_sha": "62768ea0f498c46d84432fb313efe0ddc1dddab5",
+  "run_id": 49227584281,
+  "job_id": 151443555646,
+  "conclusion": "success",
+  "tests": 5,
+  "artifact_id": 16723408702,
+  "zip_sha256": "191d42790e1e62e3d53070923f4640c300a0342c56fd8355184e503bd6b95e13",
+  "member_sha256": "d48e3a6e3ab67405fa912d6825f36ef0b985533df724379dc67ac90d3ce9e4ce",
+  "labels_sha256": "49452725645e80d1a61d318c51d9fc56e32d0b1e4c0825932a70c7d00f14cf6d",
+  "cases": 108,
+  "actual_calls": 192,
+  "updates": 24,
+  "escalations": 12,
+  "replayed": 12,
+  "review_basis": "Archive bytes match GitHub SHA-256; separately checked 108 unique labels, seed/before/after/trajectory hashes, exact trajectory outcomes, actors unchanged and expected target/effect changes from raw records.",
+  "limitations": [
+    "Host-side trusted ACL not separate database role/RLS.",
+    "Reference execution with per-case transactions; no provider or production deployment.",
+    "External proposal parser only, durable external agent adapter incomplete.",
+    "Upstream acceptance dependencies open."
+  ]
+}

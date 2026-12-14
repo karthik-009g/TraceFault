@@ -5,6 +5,8 @@ on:
     paths:
       - 'src/tracefault/agent_lab/**'
       - 'tests/integration/test_agent_lab.py'
+      - 'tests/integration/test_agent_mutations.py'
+      - 'src/tracefault/faults/**'
       - 'requirements.lock'
       - 'pyproject.toml'
       - '.github/workflows/tracefault-g5-agent.yml'
@@ -51,6 +53,12 @@ jobs:
         run: |
           set -euo pipefail
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_agent_lab.py -v 2>&1 | tee agent-evidence/agent-tests.txt
+      - name: Verify actual agent mutations and recovery controls
+        env:
+          TRACEFAULT_AGENT_EVIDENCE: agent-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_agent_mutations.py -v 2>&1 | tee agent-evidence/mutation-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail

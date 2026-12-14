@@ -45,6 +45,8 @@ class Host:
         guard(conn)
         if not isinstance(context,ServerContext) or type(max_calls) is not int or not 1<=max_calls<=16:
             raise ValueError("bounded authenticated host required")
+        conn.execute(text("SET LOCAL statement_timeout='3000ms'"))
+        conn.execute(text("SET LOCAL lock_timeout='1000ms'"))
         self.conn,self.context,self.max_calls=conn,context,max_calls
         self._secret=secrets.token_bytes(32)
         self.trace=[];self.calls=0
