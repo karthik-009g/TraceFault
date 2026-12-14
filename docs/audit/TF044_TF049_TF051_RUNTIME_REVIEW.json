@@ -1,0 +1,45 @@
+{
+  "checkpoints": [
+    "TF044",
+    "TF049",
+    "TF051"
+  ],
+  "tested_sha": "b7b78d8634688fd8ee68b975f386b2f410854e22",
+  "rag": {
+    "run_id": 49228129727,
+    "job_id": 151445340632,
+    "conclusion": "success",
+    "tests": 25,
+    "artifact_id": 16722809277,
+    "zip_sha256": "3e704301b7671d0a92d35e58ed7d98a7570783310c9bd1d6a79cef9f16f9cf1a",
+    "replay_member_sha256": "cd50d761b16e0f9299a2e80199e3f1125417fd1cb2e1749ed5b61f8ac447ef6c",
+    "source_member_sha256": "65d7f023b3ac0ae1bbba09077d0105acb11be3aedec668f09f5800a5d3794437",
+    "records": 120,
+    "traced_runs": 32,
+    "spans": 96
+  },
+  "agent": {
+    "run_id": 49228129734,
+    "job_id": 151445340979,
+    "conclusion": "success",
+    "tests": 7,
+    "artifact_id": 16724205627,
+    "zip_sha256": "2a7dfcf20d3f60b537cdebeaa475b0d16187cbb8fc0082f87a8596d25f861878",
+    "campaign_member_sha256": "a37f123a41930b1b9c1a94a1690d8b93699191fb8ec53f9ada38ee42359581ae",
+    "records": 120,
+    "observations": 240,
+    "valid_faults": 90,
+    "controls": 30,
+    "valid_non_equivalent": 40,
+    "valid_policy_violation": 50,
+    "detected": 90,
+    "control_passes": 30
+  },
+  "review_basis": "Independently verified archive hashes; RAG source binding, 32 trace/output bindings and 96 span identities/ancestry/timing. Agent all 120 canonical plan IDs, 240 input/environment/observation hashes, rollback hashes, 120 witness hashes and evaluator result bindings recomputed. Both workflows passed.",
+  "limitations": [
+    "TF044 human and live provider evidence outstanding.",
+    "TF049 original mapping unavailable, provisional taxonomy; intentional disposable synthetic interventions, not natural model failures.",
+    "TF051 local report only, provider-backed variance and full platform integration not verified.",
+    "No formal acceptance or release claim."
+  ]
+}
