@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     services:
       postgres:
@@ -71,7 +71,7 @@ jobs:
           export TRACEFAULT_BROWSER_STORE="$private/store"
           export TRACEFAULT_BROWSER_STATIC="$GITHUB_WORKSPACE/workbench/out"
           export TRACEFAULT_BROWSER_EVIDENCE="$GITHUB_WORKSPACE/browser-evidence"
-          export TRACEFAULT_BROWSER_REPORT="$GITHUB_WORKSPACE/browser-evidence/browser-results.json"
+          export TRACEFAULT_BROWSER_REPORT="$private/browser-results.json"
           python -I tests/browser/serve_workbench.py > "$private/server.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; rm -rf "$private"' EXIT
@@ -82,7 +82,32 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8765/workbench/ >/dev/null
           cd workbench
-          npm run test:browser 2>&1 | tee ../browser-evidence/browser-tests.txt
+          set +e
+          npm run test:browser > "$private/browser.log" 2>&1
+          result=$?
+          set -e
+          python - "$private" "$TRACEFAULT_BROWSER_EVIDENCE" <<'PY'
+          import json, pathlib, sys
+          private, evidence = map(pathlib.Path, sys.argv[1:])
+          auth = json.loads((private / "auth.json").read_text())
+          def strings(v):
+              if isinstance(v, str):
+                  yield v
+              elif isinstance(v, dict):
+                  for x in v.values():
+                      yield from strings(x)
+              elif isinstance(v, list):
+                  for x in v:
+                      yield from strings(x)
+          secrets = sorted({v for v in strings(auth) if v.count(".") == 2 and v.startswith("eyJ")}, key=len, reverse=True)
+          for src, dst in [("browser.log", "browser-tests.txt"), ("browser-results.json", "browser-results.json")]:
+              if (private / src).exists():
+                  data = (private / src).read_text()
+                  for secret in secrets:
+                      data = data.replace(secret, "[REDACTED]")
+                  (evidence / dst).write_text(data)
+          PY
+          exit "$result"
       - name: Verify frozen ledger
         run: python scripts/verify_blueprint_ledger.py --output browser-evidence/progress.json | tee browser-evidence/progress.txt
       - uses: actions/upload-artifact@v4
