@@ -3,6 +3,11 @@ on:
   push:
     branches: [engineering/tracefault-v3]
     paths:
+      - 'requirements.lock'
+      - 'pyproject.toml'
+      - 'compose.yaml'
+      - 'Dockerfile'
+      - 'workbench/package.json'
       - 'scripts/release_evidence.py'
       - 'scripts/release_negative_control.py'
       - 'docs/release/LOCAL_BENCHMARK_PROTOCOL.json'

@@ -27,7 +27,7 @@ psycopg==3.2.13
 psycopg-binary==3.2.13
 pydantic==2.11.10
 pydantic-core==2.33.2
-PyJWT==2.10.1
+PyJWT==2.15.1
 redis==5.2.1
 setuptools==79.0.1
 SQLAlchemy==2.0.44

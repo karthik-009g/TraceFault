@@ -1,0 +1,60 @@
+{
+  "checkpoint": "TF079",
+  "tested_sha": "f2713ba7cb768b9795cc5c2dd90695f4d8a386a4",
+  "workflow_run_id": 49240130005,
+  "job_id": 151484371517,
+  "job_conclusion": "success",
+  "artifact_id": 16728489475,
+  "zip_sha256": "55161772f860ee60ac84257d87d5f4d49fdefa0d49ec4f82d55d0693ca8c5f8d",
+  "summary_sha256": "6748aba0fd1c8d9867106a72f02b67fa2a45cc58827fbebbc6028dd2fc8a05e6",
+  "high_critical_records": 205,
+  "distinct_advisory_ids": 64,
+  "critical_records": 5,
+  "high_records": 200,
+  "source_secret_findings": 0,
+  "synthetic_secret_control_detections": 1,
+  "npm_audit_total": 0,
+  "sbom_component_counts": {
+    "app": 165,
+    "postgres": 151,
+    "redis": 90
+  },
+  "review_basis": "Downloaded archive SHA-256, each scan report digest, severity counts and distinct advisory IDs independently checked. Raw secret matches were not exported. No exploitability determination or release approval.",
+  "critical_findings": [
+    {
+      "package": "PyJWT",
+      "installed": "2.10.1",
+      "advisory": "CVE-2026-102268",
+      "targets": [
+        "source-dependencies",
+        "app-image"
+      ],
+      "decision": "UPGRADE_CANDIDATE_2.15.1_PENDING_REGRESSION_AND_RESCAN",
+      "source": "https://github.com/advisories/GHSA-ffc3-869f-jxw9"
+    },
+    {
+      "package": "libxml2",
+      "advisory": "CVE-2026-6653",
+      "target": "postgres-image",
+      "decision": "UNRESOLVED_NO_FIXED_VERSION_IN_SCAN"
+    },
+    {
+      "package": "gosu Go stdlib",
+      "advisory": "CVE-2025-68121",
+      "target": "postgres-image",
+      "decision": "UNRESOLVED_IMAGE_REFRESH_AND_RESCAN_REQUIRED"
+    },
+    {
+      "package": "zlib1g",
+      "advisory": "CVE-2023-45853",
+      "target": "redis-image",
+      "decision": "UNRESOLVED_NO_FIXED_VERSION_IN_SCAN"
+    }
+  ],
+  "limitations": [
+    "Source scan is current tree only, not full history or other branches.",
+    "High/critical findings not dismissed; FastAPI/Starlette compatibility migration and OS-image remediation remain open.",
+    "Scanner success does not equal security acceptance.",
+    "No staging or release approval."
+  ]
+}
