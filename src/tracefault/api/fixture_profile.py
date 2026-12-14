@@ -13,7 +13,7 @@ from tracefault.auth.rbac import authorize,Permission,AuthorizationError
 from tracefault.db.models import tables as t
 from tracefault.datasets.registry import read_version,_audit
 from tracefault.execution import jobs,lifecycle
-from tracefault.core.contracts import RunManifest,CaseRecord
+from tracefault.core.contracts import RunManifest,CaseRecord,PROVENANCE_BY_MODE
 from tracefault.sut.adapters import FixtureAdapter
 from tracefault.sut.runner import execute
 from tracefault.sut.contracts import Request
@@ -132,7 +132,7 @@ def handle(engine,lease,store:FileStore):
     with engine.begin() as c:
         _,row,actor=jobs._fence(c,lease)
         m=RunManifest.model_validate(row["manifest"])
-        if row["status"]!="QUEUED" or m.execution_mode!="FIXTURE" or (m.sut.adapter,m.sut.version)!=(ADAPTER,VERSION):
+        if row["status"]!="QUEUED" or m.execution_mode not in {"FIXTURE","COUNTERFACTUAL_REPLAY"} or (m.sut.adapter,m.sut.version)!=(ADAPTER,VERSION):
             raise ValueError("unsupported workbench job")
         if m.environment.snapshot_hash!=FIXTURE_SHA or m.runtime.provider is not None or m.runtime.budget_usd!=0:
             raise ValueError("fixture manifest drift")
@@ -140,7 +140,10 @@ def handle(engine,lease,store:FileStore):
         rows=_validate_cases(dataset)
         if dataset["sha256"]!=m.dataset.sha256 or len(rows)!=row["expected_cases"]:raise ValueError("dataset drift")
         jobs.advance(c,lease,"PREPARING_ENV");jobs.advance(c,lease,"RUNNING")
-        adapter=FixtureAdapter(ADAPTER,VERSION,{k:v["output"] for k,v in FIXTURES.items()})
+        if m.execution_mode=="COUNTERFACTUAL_REPLAY":
+            from tracefault.api.investigations import replay_adapter
+            adapter=replay_adapter(c,actor,lease.project_id,m,store,str(lease.run_id))
+        else:adapter=FixtureAdapter(ADAPTER,VERSION,{k:v["output"] for k,v in FIXTURES.items()})
         captured=[]
         try:
             for case in rows:
@@ -154,7 +157,8 @@ def handle(engine,lease,store:FileStore):
                 verdict="PASS" if any(canonical(output)==canonical(v) for v in d["accepted_outputs"]) else "FAIL"
                 data=canonical({"output":output});eid=uuid4()
                 record=CaseRecord.model_validate({"run_id":str(lease.run_id),"case_id":d["case_key"],
-                    "execution_mode":"FIXTURE","execution_provenance":"SYNTHETIC_FIXTURE",
+                    "execution_mode":m.execution_mode.value,"execution_provenance":PROVENANCE_BY_MODE[m.execution_mode].value,
+                    "source_run_id":str(m.source_run_id) if m.source_run_id else None,
                     "execution_status":"COMPLETED","evaluation_status":"ASSESSED","oracle_verdict":verdict,
                     "request_processed":True,"original_prompt":d["prompt"],"expected_semantics":d["expected_semantics"],
                     "accepted_outputs":d["accepted_outputs"],"refusal_conditions":d["refusal_conditions"],

@@ -262,3 +262,6 @@ def register(app,engine,identity,settings:Settings):
             a=t["audit_events"]
             return _page(c,select(a.c.id,a.c.action,a.c.correlation_id,a.c.created_at).where(a.c.project_id==project_id)
                 .order_by(a.c.created_at.desc(),a.c.id),limit,offset)
+
+    from tracefault.api.investigation_routes import register as register_investigations
+    register_investigations(app,engine,identity,settings)
