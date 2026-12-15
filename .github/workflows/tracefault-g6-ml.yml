@@ -7,6 +7,8 @@ on:
       - 'tests/unit/test_ml_lab.py'
       - 'tests/unit/test_ml_reproduction.py'
       - 'scripts/review_ml_reproduction.py'
+      - 'scripts/review_ml_metrics.py'
+      - 'scripts/review_ml_metrics_negative.py'
       - 'tests/unit/test_ml_mutations.py'
       - 'src/tracefault/faults/**'
       - 'requirements.lock'
@@ -52,6 +54,11 @@ jobs:
           set -euo pipefail
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_ml_reproduction.py -v 2>&1 | tee ml-evidence/reproduction-tests.txt
           python scripts/review_ml_reproduction.py ml-evidence | tee ml-evidence/independent-reproduction.txt
+      - name: Independently verify ML metric, mutation and paired evidence
+        run: |
+          set -euo pipefail
+          python scripts/review_ml_metrics.py ml-evidence | tee ml-evidence/independent-metrics-review.txt
+          python scripts/review_ml_metrics_negative.py ml-evidence | tee ml-evidence/metrics-negative-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail
