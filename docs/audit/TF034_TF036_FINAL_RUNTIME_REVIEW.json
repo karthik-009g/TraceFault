@@ -1,0 +1,77 @@
+{
+  "schema": "tf-calibration-adequacy-runtime-review-v1",
+  "tested_sha": "4eb293e72c2db9579980167798d65a2a52a252d8",
+  "run_id": 49564878485,
+  "job_id": 152614222648,
+  "conclusion": "success",
+  "artifact_id": 16893032349,
+  "archive_sha256": "810b1932dfad48e9b3ac6d92816bad67058f1a30f75639e984e155d554c614da",
+  "member_sha256": "44f713c1b343b4dca3f0b7bb68491d241cb5f70883842da10e031607fbc424d2",
+  "calibration_test_log_sha256": "9a45e1b73d31f5bacdce49993e0cc98bc4035a92d0bbe356becc91b27341d541",
+  "statistical_test_log_sha256": "9856145d99fc88c68307530ebdc1210d9ceb636bb8a2e659276ee572afdab163",
+  "tests": {
+    "calibration": 4,
+    "adequacy_paired": 9
+  },
+  "official": {
+    "verified_tasks": 33,
+    "verified_weight": 116,
+    "total_weight": 342,
+    "weighted_percent": 33.918129,
+    "accepted_gates": [
+      "G0",
+      "G1",
+      "G2"
+    ]
+  },
+  "synthetic_calibration": {
+    "cases": 8,
+    "calibration": 4,
+    "holdout": 4,
+    "initial_agreements": 7,
+    "disagreements": 1,
+    "threshold": "0.7",
+    "holdout_confusion": {
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "TN": 2
+    },
+    "actual_human_labels": false,
+    "actual_provider_repeats": false
+  },
+  "sql_runtime_review": {
+    "tested_sha": "ebe559d024a5ebad4e9644d42c609e1aa61d2bbe",
+    "run_id": 48765711709,
+    "job_id": 149916774077,
+    "artifact_id": 16512112736,
+    "archive_sha256": "e818935fcd8a411894252c88a8e0c180e633134ffded3424bdc021b5ff9fbef7",
+    "report_member_sha256": "30d0826cd0d981834c2e1e538aa2bfea5d8af7ab9fb10c927347e9c59b30137c",
+    "eligible": 169,
+    "excluded": 62,
+    "ast": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 127,
+      "TN": 42
+    },
+    "oracle": {
+      "TP": 127,
+      "FP": 0,
+      "FN": 0,
+      "TN": 42
+    },
+    "paired_difference": 0.7514792899408284,
+    "clusters": 99,
+    "strata": 15,
+    "confidence_interval": null,
+    "mcnemar_p": null,
+    "stochastic_uncertainty": "NOT_ESTIMATED_NO_REPEAT_RUNS"
+  },
+  "review_basis": "Downloaded archive hashes independently matched; parsed exact test identity, class balances, threshold and holdout counts; recomputed SQL confusion from all 231 label/prediction rows. Tests verify failure abstention, identity/split drift, duplicate review/repeat rejection, guarded inference.",
+  "limitations": [
+    "Synthetic reviewer identities and controlled scores do not prove independent human review or stochastic provider behavior. TF034 not accepted.",
+    "TF035 and TF036 runtime verified in scope; not indexed because frozen dependencies require TF034 first. SQL AST policy is not designed as a semantic oracle; retrospective selected mutation evidence does not prove heldout generalization.",
+    "No external release approval or deployment."
+  ]
+}
