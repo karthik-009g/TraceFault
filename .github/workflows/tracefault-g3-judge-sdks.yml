@@ -31,17 +31,17 @@ jobs:
           mkdir -p sdk-evidence
           git rev-parse HEAD | tee sdk-evidence/tested-sha.txt
           python -m venv /tmp/tf-sdk
-          /tmp/tf-sdk/bin/pip install --only-binary=:all: -r requirements.lock
-          /tmp/tf-sdk/bin/pip wheel --no-deps --no-build-isolation . -w /tmp/tf-sdk-wheels
-          /tmp/tf-sdk/bin/pip install --no-deps /tmp/tf-sdk-wheels/tracefault-*.whl
-          /tmp/tf-sdk/bin/pip install deepeval==3.7.7 groq==0.31.1
+          # SDKs require an incompatible OpenTelemetry dependency graph.
+          # Do not install the TraceFault runtime distribution into this venv.
+          # Import the exact checked-out evaluator/contract source only.
+          /tmp/tf-sdk/bin/pip install deepeval==3.7.7 groq==0.31.1 pydantic==2.11.10 httpx==0.28.1
           /tmp/tf-sdk/bin/pip check
           /tmp/tf-sdk/bin/pip freeze > sdk-evidence/optional-environment.txt
       - name: Verify SDK execution in a network namespace with loopback only
         run: |
           set -euo pipefail
           # No external network, provider key or account can be used by the test.
-          sudo unshare --net bash -c 'set -e; ip link set lo up; exec runuser -u "$1" -- env HOME="$2" DEEPEVAL_TELEMETRY_OPT_OUT=YES DEEPEVAL_DISABLE_TELEMETRY=YES DEEPEVAL_UPDATE_WARNING_OPT_OUT=YES TRACEFAULT_SDK_EVIDENCE="$3/sdk-evidence/sdk-records.json" GITHUB_SHA="$4" /tmp/tf-sdk/bin/python -I -m unittest discover -s "$3/tests/optional" -p test_judge_sdks.py -v' _ "$(id -un)" "$HOME" "$GITHUB_WORKSPACE" "$GITHUB_SHA" 2>&1 | tee sdk-evidence/sdk-tests.txt
+          sudo unshare --net bash -c 'set -e; ip link set lo up; exec runuser -u "$1" -- env HOME="$2" DEEPEVAL_TELEMETRY_OPT_OUT=YES DEEPEVAL_DISABLE_TELEMETRY=YES DEEPEVAL_UPDATE_WARNING_OPT_OUT=YES TRACEFAULT_SDK_EVIDENCE="$3/sdk-evidence/sdk-records.json" GITHUB_SHA="$4" PYTHONPATH="$3/src" PYTHONNOUSERSITE=1 /tmp/tf-sdk/bin/python -P -m unittest discover -s "$3/tests/optional" -p test_judge_sdks.py -v' _ "$(id -un)" "$HOME" "$GITHUB_WORKSPACE" "$GITHUB_SHA" 2>&1 | tee sdk-evidence/sdk-tests.txt
       - name: Verify frozen ledger
         run: python scripts/verify_blueprint_ledger.py --output sdk-evidence/progress.json | tee sdk-evidence/progress.txt
       - uses: actions/upload-artifact@v4

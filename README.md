@@ -1,6 +1,6 @@
 # TraceFault V3 — AI-system reliability engineering
 
-**Development candidate, locally reproducible; public release BLOCKED.**
+**Development candidate, locally reproducible. Not deployment ready; public release BLOCKED.**
 The frozen ledger currently accepts 27/86 checkpoints (93/342 weighted points).
 See [status](docs/STATUS.md) and [release handoff](docs/release/FINAL_SPRINT_HANDOFF.md).
 Local runtime verification is broader than formal blueprint acceptance.

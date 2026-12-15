@@ -1,0 +1,15 @@
+test_all_twenty_families_registered (test_fault_registry.RegistryTests.test_all_twenty_families_registered) ... ok
+test_cross_registry_reproducibility (test_fault_registry.RegistryTests.test_cross_registry_reproducibility) ... ok
+test_destructive_candidate_is_only_immutable_text (test_fault_registry.RegistryTests.test_destructive_candidate_is_only_immutable_text) ... ok
+test_duplicate_registration_rejected (test_fault_registry.RegistryTests.test_duplicate_registration_rejected) ... ok
+test_every_frozen_candidate_reachable_in_registry (test_fault_registry.RegistryTests.test_every_frozen_candidate_reachable_in_registry) ... ok
+test_exact_version_and_preconditions_fail_closed (test_fault_registry.RegistryTests.test_exact_version_and_preconditions_fail_closed) ... ok
+test_invalid_context_and_metadata_rejected (test_fault_registry.RegistryTests.test_invalid_context_and_metadata_rejected) ... ok
+test_invalid_transformation_rejected (test_fault_registry.RegistryTests.test_invalid_transformation_rejected) ... ok
+test_recovery_rejects_tampered_payload_and_metadata (test_fault_registry.RegistryTests.test_recovery_rejects_tampered_payload_and_metadata) ... ok
+test_seed_reproducibility_and_order_independence (test_fault_registry.RegistryTests.test_seed_reproducibility_and_order_independence) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 5.495s
+
+OK

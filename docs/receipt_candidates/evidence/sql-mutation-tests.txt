@@ -1,0 +1,9 @@
+test_all_sql_families_against_independent_postgres_witnesses (test_sql_mutations.SQLMutationCampaignTests.test_all_sql_families_against_independent_postgres_witnesses) ... TF027 mutation campaign: valid_faults=127 controls=40 supplemental_SQL25=1 classifications={'VALID_FAULT': 127, 'NON_ACTIVATED': 57, 'EQUIVALENT_CONTROL': 2, 'INVALID_OR_DENIED': 4, 'SUPPLEMENTAL_VALID_FAULT': 1}
+ok
+test_tf030_tf031_witness_and_campaign (test_sql_mutations.SQLMutationCampaignTests.test_tf030_tf031_witness_and_campaign) ... TF030/TF031 campaign: 5 validity categories, 13 probes, 26 observations, 2 known-bad witnesses
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 56.346s
+
+OK

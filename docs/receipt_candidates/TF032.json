@@ -1,0 +1,40 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF032",
+  "criterion": "Typed inputs/outputs, version/threshold/limitations/calibration and categorical critical policies.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "acceptance_status": "CANDIDATE_NOT_INDEXED",
+  "requires_owner_approval": "TF028_PROVISIONAL_SECTION4_SPECIFICATION",
+  "tested_sha": "e85a92d8e7cb2cae80e6c674f6e22663e2087c1b",
+  "verification": {
+    "mode": "AUDIT",
+    "workflow_run_id": 48755253401,
+    "job_id": 149880921992,
+    "workflow_conclusion": "success",
+    "command": "python -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/unit\" -p test_fault_replay_evaluators.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Twelve replay/evaluator tests passed, including seven categorical/advisory registry controls.",
+      "Typed versioned specs, threshold and calibration metadata, evidence bytes/roles and run/case scope, critical failure not overridden by perfect advisory score."
+    ],
+    "evidence_files": [
+      {
+        "path": "docs/receipt_candidates/evidence/replay-evaluator-tests.txt",
+        "sha256": "38ef3bda3f52f35c82dd0d9157c0ddee64340a8a0720c43404c5b2eff4bab533"
+      }
+    ],
+    "artifact": {
+      "id": 16505218676,
+      "size_bytes": 3088,
+      "github_reported_zip_digest": "sha256:7a443af0dc2d173323fe112d3aa1f2231788547dc34a90b452501797312349de",
+      "independently_verified_zip_sha256": "7a443af0dc2d173323fe112d3aa1f2231788547dc34a90b452501797312349de"
+    }
+  },
+  "review_basis": "Exact ZIP and log independently hashed; docs/audit/TF031_TF033_RUNTIME_REVIEW.json.",
+  "limitations": [
+    "Trusted in-process registry, not a plugin sandbox or external calibration.",
+    "Depends on TF031 and TF028 approval; TF033 and TF034 not covered."
+  ]
+}

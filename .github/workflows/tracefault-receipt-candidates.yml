@@ -1,0 +1,32 @@
+name: TraceFault — pending receipt integrity dry run
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'docs/receipt_candidates/**'
+      - 'scripts/verify_candidate_receipts.py'
+      - '.github/workflows/tracefault-receipt-candidates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  receipt-dry-run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Verify exact receipt logs and dependency chain without accepting
+        run: |
+          set -euo pipefail
+          mkdir -p candidate-evidence
+          python scripts/verify_candidate_receipts.py --output candidate-evidence/dry-run.json | tee candidate-evidence/dry-run.txt
+          git diff --exit-code -- docs/TASK_LEDGER.json docs/receipts/INDEX.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-pending-receipt-dry-run
+          path: candidate-evidence/
+          if-no-files-found: error
