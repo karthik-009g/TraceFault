@@ -1,0 +1,51 @@
+{
+  "schema": "tf040-042-final-runtime-review-v1",
+  "tested_sha": "ded4c28cc8e822e09fa9e16e7da0c9fb2eb0d4ca",
+  "run_id": 49572453130,
+  "job_id": 152641378499,
+  "conclusion": "success",
+  "artifact_id": 16893484872,
+  "archive_sha256": "4c85984f220635cf5e340264419ef3f76878f305a79e12d4e201d91dc0d03a80",
+  "member_sha256": {
+    "rag-annotation-controls.json": "28b2071956347f19cc018d931f9ab8a3b8842dc4f89a0037444db90298802a0a",
+    "rag-evaluation-independent-review.json": "44d8ad57a42816df7ec750fa141ed17f265a3a43894d421a822e9c96e8336462",
+    "rag-evaluation-negative-controls.json": "dab5291ce7e3eb1fa32f3cd47bc87db9c3f2eebe39338a910e1fc39495148379",
+    "rag-evaluation.json": "037a32e0196422c7cf728656fdbdd10caba42bc34ebb28f027fa72dc8dcb54c6",
+    "rag-mutation-campaign.json": "055cbd726a6821db7abe97445402d3e8fa0751739f00a40bf0c255963dcc7d90",
+    "progress.json": "fa0fee5e0d4a551026c5ffaa616af9f898ea0a9301dbca55665702cb467a46f8"
+  },
+  "tests": 30,
+  "negative_controls": 3,
+  "annotations": {
+    "cases": 200,
+    "synthetic_initial_agreements": 199,
+    "synthetic_adjudications": 1,
+    "independent_human_review_verified": false
+  },
+  "retrieval": {
+    "answerable": 120,
+    "excluded": 80,
+    "recall_at_1": 0.025,
+    "recall_at_3": 1,
+    "mrr_at_8": 0.4097222222222225,
+    "ndcg_at_8": 0.5594164950297723,
+    "median_latency_ns": 460971,
+    "p95_latency_ns": 535322
+  },
+  "generation": {
+    "exact_supported_answers": 120,
+    "correct_abstentions": 80,
+    "mutation_faults": 90,
+    "mutation_controls": 30,
+    "retrieval_misses": 30,
+    "generation_failures": 60,
+    "false_alarms": 0
+  },
+  "review_basis": "Verified downloaded archive digest, ZIP CRC, all 160 document hashes, exact label digests, 200 opaque annotation-to-label bindings, independently recomputed all 120 answer citations, 80 abstentions, rank counts and latency quantiles, and all 120 mutation/control diagnoses. CI standalone audit rejects three deliberately corrupted evidence copies.",
+  "limitations": [
+    "Synthetic reviewers and public fixtures do not establish independent human ground truth; TF040 remains unaccepted. Raw private reviewer mapping and individual annotations not exported; only final records and hashes.",
+    "Extractive single-rule support, full-document span availability and synthetic controlled mutation diagnosis only; not general natural-language entailment, independent performance or external provider evidence.",
+    "TF041/042 runtime criteria verified in local scope; sequential TF034/040 dependencies block indexing.",
+    "No change to frozen ledger, no deployment or release approval."
+  ]
+}
