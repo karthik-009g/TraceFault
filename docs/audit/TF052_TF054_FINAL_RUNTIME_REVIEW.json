@@ -1,0 +1,70 @@
+{
+  "schema": "tf052-054-final-runtime-review-v1",
+  "tested_sha": "ad4d5e6a4e789963bab46004acb3ba5e32072a8b",
+  "run_id": 49612614940,
+  "job_id": 152785782439,
+  "conclusion": "success",
+  "artifact_id": 16914099387,
+  "github_reported_archive_sha256": "061a4cee7604602f279496d6e8537821bd9da4daf6322ae7e80007c9c62419f2",
+  "archive_downloaded": true,
+  "archive_independently_rehashed": false,
+  "tests": 11,
+  "independent_reproduction": {
+    "rows": 720,
+    "groups": {
+      "train": 40,
+      "validation": 10,
+      "test": 10
+    },
+    "splits": {
+      "train": 480,
+      "validation": 120,
+      "test": 120
+    },
+    "epochs": 250,
+    "threshold": 0.25,
+    "http_predictions_checked": 120,
+    "quality_controls_rejected": 13,
+    "artifact_sha256": "74f91dcfa02975928d65f06bdc1294f0c71361ecc4c15c22b9853df612e3a301",
+    "pipeline_sha256": "599e7c301c2badab3ec298fca8bd23968c9dfac047de27cac3d066c05e43fd33",
+    "dataset_sha256": "93c4b20b9bfd9e1800879b086877ae18d086b7da079757f718e15becd843316e",
+    "null_counts": {
+      "monthly_sessions": 28,
+      "monthly_spend": 27,
+      "tenure_months": 0,
+      "support_tickets": 0,
+      "late_payments": 0
+    }
+  },
+  "regression": {
+    "valid_faults": 60,
+    "controls": 30,
+    "invalid_data_rejected": 20,
+    "detected": 60,
+    "control_passes": 30
+  },
+  "metrics": {
+    "accuracy": 0.5,
+    "roc_auc": 0.6636274829045914,
+    "average_precision": 0.5033785833143555,
+    "confusion": {
+      "TP": 26,
+      "FP": 49,
+      "FN": 11,
+      "TN": 34
+    }
+  },
+  "review_basis": "Checked actual successful job and artifact metadata and runtime log. Separate standard-library CI audit recomputed dataset, partition and pipeline digest bindings, all preprocessing and fitted coefficients, validation-only threshold and all 120 HTTP results without importing the fitted implementation. ZIP downloaded; local archive digest not independently recomputed.",
+  "limitations": [
+    "Public synthetic dataset; no externally hidden data or production performance claim.",
+    "Actual HTTP requests through in-process ASGI TestClient, not deployed network inference.",
+    "Quality control evidence records rejected outcomes; not complete standalone raw malformed datasets.",
+    "TF034 prior dependency prevents formal indexing."
+  ],
+  "official": {
+    "accepted_tasks": 33,
+    "accepted_weight": 116,
+    "total_weight": 342,
+    "weighted_percent": 33.918129
+  }
+}

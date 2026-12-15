@@ -1,6 +1,6 @@
 {
   "schema": "tf-blueprint-tracker-v1",
-  "evidence_snapshot_sha": "e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d",
+  "evidence_snapshot_sha": "ad4d5e6a4e789963bab46004acb3ba5e32072a8b",
   "ledger_blob": "8b86d2bf967679db0bdd8afae381a1327416f51e",
   "official": {
     "accepted_tasks": 33,
@@ -1242,8 +1242,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49228723225,
-      "remaining": "720 synthetic observations, actual deterministic training and inference service."
+      "run_id": 49612614940,
+      "remaining": "720 synthetic rows; independent 250-epoch retraining and preprocessing reconstruction, exact digest-pinned JSON reload and 120 ASGI prediction comparisons; no deployed inference claim.",
+      "tested_sha": "ad4d5e6a4e789963bab46004acb3ba5e32072a8b"
     },
     {
       "id": "TF053",
@@ -1261,8 +1262,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49228723225,
-      "remaining": "Temporal/group isolation and train-only preprocessing checks; public synthetic data."
+      "run_id": 49612614940,
+      "remaining": "480/120/120 temporal partitions, 40/10/10 disjoint accounts, 30-day future labels and feature availability independently checked; validation-only threshold 0.25 and heldout perturbation isolation passed. Public synthetic data.",
+      "tested_sha": "ad4d5e6a4e789963bab46004acb3ba5e32072a8b"
     },
     {
       "id": "TF054",
@@ -1280,8 +1282,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49228723225,
-      "remaining": "Local schema, leakage, quality and provenance controls; no production data claim."
+      "run_id": 49612614940,
+      "remaining": "Independent dataset schema, join, null/range and provenance checks; 13 additional malformed/contamination controls rejected by quality and training, plus eight original controls. No production-data or independent hidden dataset claim.",
+      "tested_sha": "ad4d5e6a4e789963bab46004acb3ba5e32072a8b"
     },
     {
       "id": "TF055",

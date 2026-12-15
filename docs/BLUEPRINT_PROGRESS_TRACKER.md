@@ -1,6 +1,6 @@
 # TraceFault V3 — frozen blueprint progress tracker
 
-Evidence snapshot: e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d, branch `engineering/tracefault-v3`. Frozen ledger blob `8b86d2bf967679db0bdd8afae381a1327416f51e`. This is a derived review tracker, not a replacement ledger or release approval.
+Evidence snapshot: ad4d5e6a4e789963bab46004acb3ba5e32072a8b, branch `engineering/tracefault-v3`. Frozen ledger blob `8b86d2bf967679db0bdd8afae381a1327416f51e`. This is a derived review tracker, not a replacement ledger or release approval.
 
 ## Official acceptance
 
@@ -8,7 +8,7 @@ Evidence snapshot: e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d, branch `engineering
 - G0–G2 accepted; TF034 is the first open dependency.
 - 45 further checkpoints have scoped runtime evidence; this is evidence coverage, NOT additional accepted credit or a claim that their full criteria pass.
 - 2 documentation drafts; 5 external/staging checkpoints pending; 1 final release blocked.
-- Official verifier in [G4 run](https://github.com/karthik-009g/TraceFault/actions/runs/49576463468) and [G5 run](https://github.com/karthik-009g/TraceFault/actions/runs/49576463626) confirms unchanged acceptance. Latest [G5 contract run](https://github.com/karthik-009g/TraceFault/actions/runs/49582013697) independently confirms the same ledger totals. Latest [G5 safety run](https://github.com/karthik-009g/TraceFault/actions/runs/49594510799) also confirms 116/342.
+- Official verifier in [G4 run](https://github.com/karthik-009g/TraceFault/actions/runs/49576463468) and [G5 run](https://github.com/karthik-009g/TraceFault/actions/runs/49576463626) confirms unchanged acceptance. Latest [G5 contract run](https://github.com/karthik-009g/TraceFault/actions/runs/49582013697) independently confirms the same ledger totals. Latest [G5 safety run](https://github.com/karthik-009g/TraceFault/actions/runs/49594510799) also confirms 116/342. Latest [G6 reproduction run](https://github.com/karthik-009g/TraceFault/actions/runs/49612614940) confirms unchanged acceptance.
 
 ## Gate breakdown
 
@@ -114,9 +114,9 @@ ACCEPTED = indexed receipt; SCOPED_RUNTIME_EVIDENCE = relevant passing local run
 
 | ID | Original criterion (unchanged) | Weight | Status | Evidence | Remaining scope |
 |---|---|---:|---|---|---|
-| TF052 Versioned ML pipeline | Reproducible data, preprocessing, training baseline and inference adapter/service; provenance. | 4 | SCOPED_RUNTIME_EVIDENCE | [Run 49228723225](https://github.com/karthik-009g/TraceFault/actions/runs/49228723225) | 720 synthetic observations, actual deterministic training and inference service. |
-| TF053 Split isolation | Temporal/group train/validation/test isolation, label/feature availability and contamination checks. | 4 | SCOPED_RUNTIME_EVIDENCE | [Run 49228723225](https://github.com/karthik-009g/TraceFault/actions/runs/49228723225) | Temporal/group isolation and train-only preprocessing checks; public synthetic data. |
-| TF054 Data quality oracles | Schema/range/null/unique/join/referential integrity/leakage/provenance checks. | 4 | SCOPED_RUNTIME_EVIDENCE | [Run 49228723225](https://github.com/karthik-009g/TraceFault/actions/runs/49228723225) | Local schema, leakage, quality and provenance controls; no production data claim. |
+| TF052 Versioned ML pipeline | Reproducible data, preprocessing, training baseline and inference adapter/service; provenance. | 4 | SCOPED_RUNTIME_EVIDENCE | [Run 49612614940](https://github.com/karthik-009g/TraceFault/actions/runs/49612614940) | 720 synthetic rows; independent 250-epoch retraining and preprocessing reconstruction, exact digest-pinned JSON reload and 120 ASGI prediction comparisons; no deployed inference claim. |
+| TF053 Split isolation | Temporal/group train/validation/test isolation, label/feature availability and contamination checks. | 4 | SCOPED_RUNTIME_EVIDENCE | [Run 49612614940](https://github.com/karthik-009g/TraceFault/actions/runs/49612614940) | 480/120/120 temporal partitions, 40/10/10 disjoint accounts, 30-day future labels and feature availability independently checked; validation-only threshold 0.25 and heldout perturbation isolation passed. Public synthetic data. |
+| TF054 Data quality oracles | Schema/range/null/unique/join/referential integrity/leakage/provenance checks. | 4 | SCOPED_RUNTIME_EVIDENCE | [Run 49612614940](https://github.com/karthik-009g/TraceFault/actions/runs/49612614940) | Independent dataset schema, join, null/range and provenance checks; 13 additional malformed/contamination controls rejected by quality and training, plus eight original controls. No production-data or independent hidden dataset claim. |
 | TF055 Model metrics and slices | Positive class, PR/ROC, calibration, threshold, latency, slices/drift and uncertainty. | 4 | SCOPED_RUNTIME_EVIDENCE | [Run 49228723225](https://github.com/karthik-009g/TraceFault/actions/runs/49228723225) | Heldout scores and metrics independently recomputed; conditional uncertainty, not population inference. |
 | TF056 ML perturbations and controls | ML01–15, >=50 labeled perturbations and >=30 clean controls; actual witnesses. | 5 | SCOPED_RUNTIME_EVIDENCE | [Run 49229203785](https://github.com/karthik-009g/TraceFault/actions/runs/49229203785) | 60 valid inference faults, 30 clean controls, 20 invalid data rejections; provisional taxonomy. |
 | TF057 ML benchmark | Reproducible baseline/candidate heldout comparison, false alarms and degradation distinguished. | 4 | SCOPED_RUNTIME_EVIDENCE | [Run 49229203785](https://github.com/karthik-009g/TraceFault/actions/runs/49229203785) | 120 public test rows baseline/candidate comparison; no independently hidden challenge. |

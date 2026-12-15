@@ -275,3 +275,7 @@ G5 run 49594510799 at e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d passed 11 tests p
 ## TF052–054 model artifact and independent training reproduction candidate
 
 Adds digest-pinned canonical JSON model export/reload, 120 actual ASGI predictions after reload, independent standard-library dataset/split/preprocessing/250-epoch coefficient and validation-threshold reproduction, 13 quality negative controls, and fail-closed handling of unhashable malformed identity/date/label inputs. No pickle or production inference claim. CI pending; ledger unchanged.
+
+## TF052–054 verified ML artifact and independent training reproduction
+
+G6 run 49612614940 at ad4d5e6a4e789963bab46004acb3ba5e32072a8b passed 11 tests and standalone standard-library audit. Reconstructed 720 rows/60 accounts, disjoint 480/120/120 partitions, train-only medians/means/scales and 250-epoch logistic coefficients, validation threshold 0.25, canonical digest-pinned model reload and 120 actual ASGI predictions. Thirteen new quality rejection controls passed; malformed unhashable IDs/dates/labels now fail the data gate. Existing 60 valid inference faults/30 equivalent controls/20 invalid data rejections reran successfully. Artifact 16914099387 downloaded; reported archive SHA recorded (not locally rehashed). Exact audit docs/audit/TF052_TF054_FINAL_RUNTIME_REVIEW.json. Tracker updated; official 116/342, 33 accepted, no deployment or merge.
