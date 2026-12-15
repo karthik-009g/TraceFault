@@ -255,3 +255,7 @@ TF043 adds actual retrieved untrusted advisory document and ambiguous approved-s
 ## TF043–045 verified and full blueprint tracker
 
 Both G4 49576463468 and G5 49576463626 passed at 845a9e6818f301d396e6c0554c49633965c4dd22. Verified both ZIP digests, full 240 trace/output bindings and 720 unique spans, 90 qualifying RAG faults/30 controls, actual untrusted retrieved document and two abstention controls; all 108 actual PostgreSQL scenario rollback snapshots and 192 calls, 24 updates/12 escalations. Exact audit docs/audit/TF043_TF045_FINAL_RUNTIME_REVIEW.json. Added docs/BLUEPRINT_PROGRESS_TRACKER.md and JSON with all 86 original criteria, indexed acceptance, scoped runtime evidence and missing requirements. Official 116/342, 33 tasks, G0–G2. Tracker not an acceptance mechanism. No merge/deploy.
+
+## TF046–048 bounded proposal contract candidate
+
+Adds real loopback HTTP proposal execution via trusted Host with exact task/target/key binding, lookup-first order, server-only approval, bounded attempts, no redirects/fallback/retry, explicit failure statuses and savepoint rollback of already executed effects. Actual PostgreSQL concurrency drill checks two simultaneously committed same-key escalation calls produce exactly one effect. Existing independent state oracle evaluates successful contract executions; failed executions carry no verdict. No genuine provider or durable platform orchestration claim. CI pending; frozen ledger unchanged.

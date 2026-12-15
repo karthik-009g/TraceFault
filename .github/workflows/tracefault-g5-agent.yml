@@ -5,6 +5,7 @@ on:
     paths:
       - 'src/tracefault/agent_lab/**'
       - 'tests/integration/test_agent_lab.py'
+      - 'tests/integration/test_agent_proposal_contract.py'
       - 'scripts/review_agent_sandbox.py'
       - 'tests/integration/test_agent_mutations.py'
       - 'src/tracefault/faults/**'
@@ -60,6 +61,12 @@ jobs:
         run: |
           set -euo pipefail
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_agent_mutations.py -v 2>&1 | tee agent-evidence/mutation-tests.txt
+      - name: Verify actual HTTP proposal contract and concurrent idempotency
+        env:
+          TRACEFAULT_AGENT_EVIDENCE: agent-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/integration" -p test_agent_proposal_contract.py -v 2>&1 | tee agent-evidence/proposal-contract-tests.txt
       - name: Independently recompute goal labels, state and rollback evidence
         run: |
           set -euo pipefail
