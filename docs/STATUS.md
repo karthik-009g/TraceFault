@@ -239,3 +239,7 @@ Rechecked original corpus and reference archives: 160 document revisions/120 log
 ## TF037–039 runtime review
 
 G4 workflow 49568318825 at 09169fb16507b839e15be052de11d833397f7c51 passed 27 tests and the RAG lineage audit. Independently checked artifact 16894051088 and heldout plan hash: healthy PASS and known-bad FAIL from actual public synthetic reference executions, tamper and unavailable controls rejected. 160 revisions, 120 logical documents, 120 reference executions, 960 ranks, 32 trace roots and 96 spans confirmed. Exact audit: docs/audit/TF037_TF039_FINAL_RUNTIME_REVIEW.json. No independent hidden dataset or external provider trace claim. Official ledger remains 116/342, 33 checkpoints; TF034 remains next acceptance dependency. No release or deployment approval.
+
+## TF040–042 stronger evidence verification candidate
+
+Adds nonce-based opaque reviewer IDs, two-reviewer annotation ingestion with retained disagreement hashes and a separate adjudicator, and exact applicability/freshness/span validation before accepting a final annotation record. Tests exercise all 200 public cases with synthetic role identities only. Standalone standard-library audit independently resolves labels from corpus metadata, recomputes retrieval and latency metrics, exact answer/citation support and stage diagnoses for 200 baseline and 120 mutation/control records, and rejects altered answers, inflated recall and latency drift. No human independence or provider claim; formal acceptance blocked by upstream TF034. Runtime pending.

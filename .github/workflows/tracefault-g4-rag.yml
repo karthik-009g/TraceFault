@@ -8,6 +8,9 @@ on:
       - 'tests/unit/test_heldout_execution.py'
       - 'src/tracefault/evaluators/heldout_execution.py'
       - 'scripts/review_rag_lineage.py'
+      - 'scripts/review_rag_evaluation.py'
+      - 'scripts/review_rag_evaluation_negative.py'
+      - 'tests/unit/test_rag_annotation.py'
       - 'tests/unit/test_rag_reference.py'
       - 'tests/unit/test_rag_evaluation.py'
       - 'tests/unit/test_rag_mutations.py'
@@ -76,6 +79,14 @@ jobs:
           set -euo pipefail
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_heldout_execution.py -v 2>&1 | tee rag-evidence/heldout-execution-tests.txt
           python scripts/review_rag_lineage.py rag-evidence | tee rag-evidence/rag-lineage-review.txt
+      - name: Verify review-role controls and independently recompute metrics and diagnoses
+        env:
+          TRACEFAULT_RAG_EVIDENCE: rag-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_rag_annotation.py -v 2>&1 | tee rag-evidence/annotation-tests.txt
+          python scripts/review_rag_evaluation.py rag-evidence | tee rag-evidence/evaluation-independent-review.txt
+          python scripts/review_rag_evaluation_negative.py rag-evidence | tee rag-evidence/evaluation-negative-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail
