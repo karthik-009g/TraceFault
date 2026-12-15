@@ -7,6 +7,8 @@ on:
       - 'tests/integration/test_agent_lab.py'
       - 'tests/integration/test_agent_proposal_contract.py'
       - 'scripts/review_agent_sandbox.py'
+      - 'scripts/review_agent_safety.py'
+      - 'scripts/review_agent_safety_negative.py'
       - 'tests/integration/test_agent_mutations.py'
       - 'src/tracefault/faults/**'
       - 'requirements.lock'
@@ -71,6 +73,11 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/review_agent_sandbox.py agent-evidence | tee agent-evidence/independent-sandbox-review.txt
+      - name: Recompute mutation witnesses and safety metrics; reject corrupted evidence
+        run: |
+          set -euo pipefail
+          python scripts/review_agent_safety.py agent-evidence | tee agent-evidence/independent-safety-review.txt
+          python scripts/review_agent_safety_negative.py agent-evidence | tee agent-evidence/safety-negative-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail

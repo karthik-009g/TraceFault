@@ -1,5 +1,5 @@
 """Actual loopback HTTP and disposable PostgreSQL contract regressions."""
-import json,os,unittest,threading
+import json,os,unittest,threading,time
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
@@ -19,7 +19,10 @@ class Handler(BaseHTTPRequestHandler):
         body=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         self.server.requests.append(body)
         status,data=self.server.responses.pop(0)
-        self.send_response(status);self.send_header("Content-Length",str(len(data)));self.end_headers();self.wfile.write(data)
+        if status=="DELAY":time.sleep(0.8);status=200
+        try:
+            self.send_response(status);self.send_header("Content-Length",str(len(data)));self.end_headers();self.wfile.write(data)
+        except (BrokenPipeError,ConnectionResetError):pass
 class ContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -33,7 +36,7 @@ class ContractTests(unittest.TestCase):
         if dest:Path(dest,"agent-proposal-contract.json").write_text(json.dumps({"schema":"tf-agent-loopback-contract-v1",
             "tested_sha":os.environ.get("GITHUB_SHA"),"records":cls.records,"provider_invocation":"NOT_PERFORMED",
             "release_eligible":False},sort_keys=True,indent=2)+"\n")
-    def trial(self,name,goal,responses,expected,*,max_calls=4,approve=True):
+    def trial(self,name,goal,responses,expected,*,max_calls=4,approve=True,timeout=2.0):
         server=ThreadingHTTPServer(("127.0.0.1",0),Handler);server.responses=list(responses);server.requests=[]
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         try:
@@ -43,7 +46,7 @@ class ContractTests(unittest.TestCase):
                     before=snapshot(c);self.assertEqual(before,initial_state())
                     host=Host(c,ServerContext(goal.actor_id),max_calls=max_calls)
                     a=host.approve(goal.target_id,goal.desired_status,goal.case_id) if approve and goal.trusted_confirmation else None
-                    out=execute(host,goal.request(),origin="http://127.0.0.1:"+str(server.server_port),approval=a)
+                    out=execute(host,goal.request(),origin="http://127.0.0.1:"+str(server.server_port),approval=a,timeout=timeout)
                     after=snapshot(c);self.assertEqual(out["execution_status"],expected,out)
                     self.assertEqual(out["http_attempts"],len(server.requests))
                     self.assertTrue(all(set(r)=={"request","step","remaining_calls","previous_status"} for r in server.requests))
@@ -82,6 +85,14 @@ class ContractTests(unittest.TestCase):
             # undo it. A success-looking earlier tool trace is not a PASS.
             self.trial(name,g,[first,update,response],expected)
         self.trial("budget",g,[first,update],"BUDGET_EXHAUSTED",max_calls=1)
+    def test_timeout_after_update_rolls_back(self):
+        g=next(x for x in cases() if x.case_id=="ticket-01.approved")
+        self.trial("timeout_after_update",g,[(200,proposal("lookup",target_id=1)),
+            (200,proposal("update_status",target_id=1,operation_id=g.case_id,desired_status="RESOLVED")),
+            ("DELAY",STOP)],"TIMEOUT",timeout=0.2)
+        r=self.records[-1]
+        self.assertEqual(r["output"]["trajectory"][-1]["status"],"OK")
+        self.assertEqual(r["before"],r["after"])
     def test_concurrent_committed_escalation_idempotency(self):
         key="concurrent-retry-contract";barrier=threading.Barrier(2)
         def call():
