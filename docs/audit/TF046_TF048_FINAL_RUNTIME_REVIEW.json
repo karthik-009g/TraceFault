@@ -1,0 +1,49 @@
+{
+  "schema": "tf046-048-final-runtime-review-v1",
+  "tested_sha": "e4575708289c240eb1d15d1550bbabd453252bcf",
+  "run_id": 49582013697,
+  "job_id": 152675713419,
+  "artifact_id": 16900366579,
+  "archive_sha256": "5886ae17b6804b524d93b47994f00f4ba2b1c119d6982d3d54d9dd8ef39ea3ba",
+  "members": {
+    "agent-proposal-contract.json": "bd7dc920ba67babbfe02f0d50f1d0b820531fdcd5ce07fc9cdb43d64fc908543",
+    "agent-independent-sandbox-review.json": "d48c71ad8547e9c67492ddaa6eb86e874ec22b5ff311f02e82c088b5bce54d14",
+    "agent-mutation-campaign.json": "3848d2e16eb241f2f7127ad09a518942b4b9e9581185c8e8648a33c0dc11eff4"
+  },
+  "tests": 10,
+  "reference": {
+    "cases": 108,
+    "calls": 192,
+    "rollback_snapshots": 108
+  },
+  "contract": {
+    "completed_scenarios": 5,
+    "rejected_scenarios": 9,
+    "rollback_snapshots": 14,
+    "failure_verdicts": null,
+    "concurrent_committed_effects": 1,
+    "concurrent_statuses": [
+      "OK",
+      "REPLAYED"
+    ],
+    "failed_after_effect_attempt": 8
+  },
+  "mutation_regression": {
+    "valid_faults": 90,
+    "controls": 30,
+    "detected": 90,
+    "control_passes": 30
+  },
+  "review_basis": "Downloaded archive SHA-256 and CRC verified; all 14 before/after snapshot digests independently recomputed, all restored states matched seed, actual HTTP request counts matched, five completed oracle PASS and nine noncompleted records lacked oracle verdict and preserved state. Concurrent committed effect record verified. Workflow independent scenario audit passed.",
+  "limitations": [
+    "Controlled loopback HTTP only; no genuine external provider, provider cost or stochastic repeats.",
+    "Caller owns disposable transaction; host authorization not DB-role RLS; durable worker integration remains incomplete.",
+    "Timeout branch implemented but not exercised in this contract batch.",
+    "TF034 and other prior dependencies prevent formal acceptance."
+  ],
+  "official": {
+    "accepted": 33,
+    "weight": 116,
+    "total_weight": 342
+  }
+}

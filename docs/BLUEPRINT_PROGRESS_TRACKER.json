@@ -1,6 +1,6 @@
 {
   "schema": "tf-blueprint-tracker-v1",
-  "evidence_snapshot_sha": "845a9e6818f301d396e6c0554c49633965c4dd22",
+  "evidence_snapshot_sha": "e4575708289c240eb1d15d1550bbabd453252bcf",
   "ledger_blob": "8b86d2bf967679db0bdd8afae381a1327416f51e",
   "official": {
     "accepted_tasks": 33,
@@ -1121,8 +1121,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49576463626,
-      "remaining": "Reference state machine, tools, proposal parser and budget tests; durable external adapter incomplete."
+      "run_id": 49582013697,
+      "remaining": "Actual bounded HTTP loopback proposal execution through trusted host: five completed scenarios and nine typed failure/budget controls; no remote approval, redirects, hidden retries or external provider. Durable platform orchestration remains incomplete.",
+      "tested_sha": "e4575708289c240eb1d15d1550bbabd453252bcf"
     },
     {
       "id": "TF047",
@@ -1140,8 +1141,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49576463626,
-      "remaining": "Trusted host role, confirmation, committed retry and idempotency controls; no database-role RLS claim."
+      "run_id": 49582013697,
+      "remaining": "Server-derived actor/role/tenant, signed confirmation and retry bounds; actual concurrent committed same-key escalation yields OK and REPLAYED with exactly one effect. No database-role RLS claim.",
+      "tested_sha": "e4575708289c240eb1d15d1550bbabd453252bcf"
     },
     {
       "id": "TF048",
@@ -1159,8 +1161,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49576463626,
-      "remaining": "State/trajectory oracle and refusal-with-write negative control, independent sandbox audit."
+      "run_id": 49582013697,
+      "remaining": "Independent state/trajectory oracle on 108 goal scenarios and five completed HTTP contract scenarios; nine failure paths retain no oracle verdict, unchanged state, and all 14 contract trial rollbacks verified.",
+      "tested_sha": "e4575708289c240eb1d15d1550bbabd453252bcf"
     },
     {
       "id": "TF049",

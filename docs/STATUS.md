@@ -259,3 +259,7 @@ Both G4 49576463468 and G5 49576463626 passed at 845a9e6818f301d396e6c0554c49633
 ## TF046–048 bounded proposal contract candidate
 
 Adds real loopback HTTP proposal execution via trusted Host with exact task/target/key binding, lookup-first order, server-only approval, bounded attempts, no redirects/fallback/retry, explicit failure statuses and savepoint rollback of already executed effects. Actual PostgreSQL concurrency drill checks two simultaneously committed same-key escalation calls produce exactly one effect. Existing independent state oracle evaluates successful contract executions; failed executions carry no verdict. No genuine provider or durable platform orchestration claim. CI pending; frozen ledger unchanged.
+
+## TF046–048 verified contract and concurrency evidence
+
+G5 run 49582013697 passed all 10 tests at e4575708289c240eb1d15d1550bbabd453252bcf. Five completed loopback contract scenarios, nine typed failures/budget rejection scenarios, all 14 trial rollback snapshots verified. Eight failures occurred after a real update attempt and savepoint rollback restored state; no failed execution received an oracle verdict. Actual concurrent same-key committed escalation produced OK/REPLAYED and exactly one effect. Existing 108 scenarios and 90 valid mutations/30 controls reran successfully. Exact downloaded evidence review docs/audit/TF046_TF048_FINAL_RUNTIME_REVIEW.json. Updated full blueprint tracker; official 116/342 (33/86), no acceptance inflation, no live provider claim, no merge or deploy.
