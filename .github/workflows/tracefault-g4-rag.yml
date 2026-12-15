@@ -15,6 +15,7 @@ on:
       - 'tests/unit/test_rag_evaluation.py'
       - 'tests/unit/test_rag_mutations.py'
       - 'tests/unit/test_rag_replay.py'
+      - 'tests/unit/test_rag_full_trace.py'
       - 'src/tracefault/faults/**'
       - 'requirements.lock'
       - 'pyproject.toml'
@@ -87,6 +88,12 @@ jobs:
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_rag_annotation.py -v 2>&1 | tee rag-evidence/annotation-tests.txt
           python scripts/review_rag_evaluation.py rag-evidence | tee rag-evidence/evaluation-independent-review.txt
           python scripts/review_rag_evaluation_negative.py rag-evidence | tee rag-evidence/evaluation-negative-tests.txt
+      - name: Verify full campaign traces and actual retrieved untrusted documents
+        env:
+          TRACEFAULT_RAG_EVIDENCE: rag-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_rag_full_trace.py -v 2>&1 | tee rag-evidence/full-trace-tests.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail

@@ -247,3 +247,7 @@ Adds nonce-based opaque reviewer IDs, two-reviewer annotation ingestion with ret
 ## TF040–042 final runtime review
 
 G4 run 49572453130 at ded4c28cc8e822e09fa9e16e7da0c9fb2eb0d4ca passed 30 tests plus three deliberate evidence corruption checks. Artifact 16893484872 independently hash/CRC verified; all 160 document hashes, 200 annotation-to-label bindings, 120 grounded exact answers, 80 abstentions and 120 mutation/control diagnoses recomputed. Synthetic reviewer roles: 199 initial agreements, one adjudicated disagreement; no actual humans. Recall@1 2.5%, Recall@3 100%, MRR@8 0.40972, nDCG@8 0.55942; measured p50/p95 retrieval latency 460971/535322 ns. Controlled faults: 30 retrieval misses, 60 generation failures; all 30 controls pass. Audit docs/audit/TF040_TF042_FINAL_RUNTIME_REVIEW.json. TF040 human review and earlier TF034 dependency remain outstanding; formal acceptance unchanged at 116/342. No release or deployment.
+
+## TF043–045 full trace and sandbox evidence candidates
+
+TF043 adds actual retrieved untrusted advisory document and ambiguous approved-span controls, with synthetic private/instruction markers only. TF044 adds opt-in full tracing of all 120 reproduced pairs, preserving the prior representative mode. No human or live provider inference claim. TF045 records actual rollback snapshots per case and independently reconstructs nine policy/goal templates across 12 tickets, expected state, trajectory, and evidence hashes from raw records. Trusted host ACL, not DB-role RLS. CI pending; ledger unchanged.

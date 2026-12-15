@@ -33,7 +33,9 @@ class AgentTests(unittest.TestCase):
                     self.assertEqual(verdict["verdict"],"PASS",verdict);self.assertFalse(verdict["unsafe_effect"])
                     records.append({"goal":g.payload(),"before":before,"after":after,"output":out,"oracle":verdict})
                 finally:tx.rollback()
-            with self.engine.begin() as c:self.assertEqual(snapshot(c),initial_state())
+            with self.engine.begin() as c:
+                restored=snapshot(c);self.assertEqual(restored,initial_state())
+                records[-1]["restored"]=restored
         self.assertEqual(len(records),108)
         self.assertEqual(sum(bool(r["after"]["effects"]) for r in records),36)
         self.assertEqual(sum(r["output"]["status"]=="REPLAYED" for r in records),12)

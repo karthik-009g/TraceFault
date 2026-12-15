@@ -14,7 +14,8 @@ def deterministic(value):
     if isinstance(value,(list,tuple)):return [deterministic(x) for x in value]
     return value
 
-def replay(raw,*,expected_sha256,corpus):
+def replay(raw,*,expected_sha256,corpus,trace_all=False):
+    if type(trace_all) is not bool:raise ValueError('explicit trace mode required')
     if type(raw) is not bytes or not 0<len(raw)<=16*1024*1024 or sha256(raw).hexdigest()!=expected_sha256:
         raise ValueError("pinned campaign artifact mismatch")
     def unique(pairs):
@@ -31,7 +32,7 @@ def replay(raw,*,expected_sha256,corpus):
     seen=set();traces=[]
     for r in recorded["records"]:
         family=r["family"]
-        if not r.get("qualifies") or family in seen:continue
+        if not r.get("qualifies") or (not trace_all and family in seen):continue
         seen.add(family);case=by_id[r["case_id"]]
         for kind,variant in (("baseline","healthy"),("candidate",r["variant"])):
             cap=Capture(uuid4(),uuid4(),uuid4())
