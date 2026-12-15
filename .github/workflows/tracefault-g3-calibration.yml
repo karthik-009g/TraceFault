@@ -1,0 +1,40 @@
+name: TraceFault G3 — calibration and acceptance controls
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'docs/receipts/**'
+      - 'src/tracefault/evaluators/calibration.py'
+      - 'tests/unit/test_human_calibration.py'
+      - '.github/workflows/tracefault-g3-calibration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calibration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Verify official frozen ledger
+        run: |
+          set -euo pipefail
+          mkdir -p calibration-evidence
+          git rev-parse HEAD > calibration-evidence/tested-sha.txt
+          python scripts/verify_blueprint_ledger.py --output calibration-evidence/progress.json | tee calibration-evidence/progress.txt
+      - name: Verify blind calibration and statistical controls
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/src"
+          export TF_CALIBRATION_EVIDENCE=calibration-evidence/calibration-controls.json
+          python -P -m unittest discover -s tests/unit -p test_human_calibration.py -v 2>&1 | tee calibration-evidence/calibration-tests.txt
+          python -P -m unittest discover -s tests/unit -p test_adequacy_paired.py -v 2>&1 | tee calibration-evidence/adequacy-paired-tests.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-g3-calibration-evidence
+          path: calibration-evidence/
+          if-no-files-found: error

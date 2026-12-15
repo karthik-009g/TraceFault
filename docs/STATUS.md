@@ -223,3 +223,7 @@ TF033 run 49553104836 at 8b72c01333300f66bdd55a638db3bd7348beabae passed two act
 ## Owner-approved TF028–033 receipt indexing
 
 Owner explicitly approved the seven reconstructed TF028 operational proof groups without historical equivalence claim; recorded docs/audit/TF028_OWNER_APPROVAL.json with exact specification blob. Six successful workflow/artifact identities rechecked and validated receipt chain indexed under docs/receipts/TF028–033; official verifier pending (expected 116/342, 33 checkpoints). TF034 human calibration is next; TF035/036 verified runtime evidence remains non-indexed until that dependency is satisfied. Frozen ledger unchanged. No release or deployment approval.
+
+## TF034–036 verification batch
+
+TF034 adds blind packet export, group/split leakage checks, two independent-role labels plus adjudication, balanced split gates, calibration-only threshold freeze and heldout repeat metrics with failure abstention. Synthetic controls only; external authenticated reviewer, score evidence and temporal custody remain required. TF035/036 existing actual PostgreSQL archive 16512112736 rechecked; acceptance remains dependency-blocked by TF034. New workflow verifies official ledger and all calibration/adequacy/paired controls. CI pending.
