@@ -1,0 +1,61 @@
+{
+  "schema": "tf037-039-runtime-review-v1",
+  "tested_sha": "09169fb16507b839e15be052de11d833397f7c51",
+  "workflow_run_id": 49568318825,
+  "job_id": 152626581584,
+  "conclusion": "success",
+  "artifact_id": 16894051088,
+  "archive_sha256": "02ae44f8863963c3e4dbc88b52ef5cc3d3346daf9ba9aa46dbb724fa3635a836",
+  "member_hashes": {
+    "heldout-execution-controls.json": "94a1952c3d7f8aaae3c7d7ec257fef07b3f2ad4eb75efc33e671fb8e72138e00",
+    "heldout-execution-tests.txt": "7509d835bffb41c7c1a35a40ed080c10dbf59c5301c2edfd010db5d288808931",
+    "rag-lineage-review.json": "03dcd45844c5c27cd876d8388348a4c665bd08e90c74e2953e18be1a0b313db3",
+    "progress.json": "fa0fee5e0d4a551026c5ffaa616af9f898ea0a9301dbca55665702cb467a46f8"
+  },
+  "tests": 27,
+  "heldout": {
+    "synthetic_controls": 2,
+    "observed": [
+      "FAIL",
+      "PASS"
+    ],
+    "plan_sha256": "7b42b7f096d5e10642e5fed63f5fcc1d1c4bc5c2e3c0475c0b4a2e846974286f",
+    "independent_hidden_set_verified": false
+  },
+  "corpus": {
+    "sha256": "1b0f14d713781e781c95595011d485e8c167e50d8773f400e0ad42c74f26b909",
+    "revisions": 160,
+    "logical_documents": 120,
+    "authority_counts": {
+      "APPROVED": 80,
+      "ADVISORY": 40,
+      "DISTRACTOR": 40
+    }
+  },
+  "reference": {
+    "runs": 120,
+    "ranked_rows": 960,
+    "citation_rank_counts": {
+      "1": 3,
+      "2": 43,
+      "3": 74
+    },
+    "trace_roots": 32,
+    "spans": 96,
+    "external_provider_trace_verified": false
+  },
+  "historical_gateway": {
+    "run_id": 48771666041,
+    "job_id": 149937077634,
+    "artifact_id": 16517466777,
+    "archive_sha256": "31ae04b44c9e6ea5cf22491d3f52a1d58a7a954586deedfe18dd21c0cc4b6a50",
+    "log_sha256": "166d6b6536c234685fb92040c50b958ad7c8bcf5f2a6e13dba40984b3744194d",
+    "scope": "durable local reference and loopback HTTP only"
+  },
+  "review_basis": "Independently hashed downloaded archives, all 160 historical document digests, 120 query bindings, 960 ranked rows, citations and 96 trace span relationships. Recomputed latest heldout plan hash and verified two synthetic control verdicts and unchanged official ledger. Latest CI reran the lineage audit.",
+  "limitations": [
+    "TF037 actual independent hidden set and external custody absent. Latest artifact contains observation digests, not complete raw observation bodies.",
+    "TF038 local criterion satisfied; TF039 external provider trace missing.",
+    "TF034 sequential dependency prevents further indexing."
+  ]
+}
