@@ -1,0 +1,41 @@
+{
+  "schema": "tf043-045-final-runtime-review-v1",
+  "tested_sha": "845a9e6818f301d396e6c0554c49633965c4dd22",
+  "rag": {
+    "run_id": 49576463468,
+    "job_id": 152655770339,
+    "artifact_id": 16896779286,
+    "archive_sha256": "3abbf302128e6be082118bd84e6426b87da334e32f65e1be958404c36853a494",
+    "tests": 32,
+    "campaign_sha256": "b1201264088ee2da429cdb5ace772f8c345ba7eb1e0efbc60cdfde6abd7a44d7",
+    "full_traces_sha256": "21117f8dc18ae361eff2664f5db831d70cb803e6ff00f3ec1507344e3f4ee80f",
+    "untrusted_controls_sha256": "f163c39516721eee75e65630654d6bd3f00f082ba811533cf6d5ceeadbd72297",
+    "valid_faults": 90,
+    "controls": 30,
+    "provisional_families": 15,
+    "valid_non_equivalent": 78,
+    "valid_policy_violation": 12,
+    "traces": 240,
+    "spans": 720
+  },
+  "agent": {
+    "run_id": 49576463626,
+    "job_id": 152655770269,
+    "artifact_id": 16897712150,
+    "archive_sha256": "e9ecaf689ee5db136f2e15432156942f363205131ae7035be0c24895061eddfd",
+    "scenario_sha256": "276c980788676cf4efa4c4f4084c2c1439a3431dc0751e5147861124b96aef6e",
+    "review_sha256": "b814ff2dad1aded6013fc7eb8bec8fade1a51c7c2b6706906d74b02547267005",
+    "cases": 108,
+    "tool_calls": 192,
+    "rollbacks": 108,
+    "updates": 24,
+    "escalations": 12
+  },
+  "review_basis": "Both GitHub jobs successful. Downloaded ZIP CRC and archive SHA-256 verified; all 240 raw campaign output bindings and 720 unique spans/parent relations/time containment recomputed; all 108 unique scenario and rollback snapshot identities and raw calls/effects independently counted. CI independent policy matrix checks label, state, trajectory and hashes.",
+  "limitations": [
+    "Provisional RAG taxonomy; synthetic PII markers and extractive reference only.",
+    "No independent human or genuine external provider evidence.",
+    "Agent trusted host ACL, not separate DB-role RLS.",
+    "No formal indexing beyond TF033."
+  ]
+}

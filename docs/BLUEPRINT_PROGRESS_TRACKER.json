@@ -1,0 +1,2169 @@
+{
+  "schema": "tf-blueprint-tracker-v1",
+  "evidence_snapshot_sha": "845a9e6818f301d396e6c0554c49633965c4dd22",
+  "ledger_blob": "8b86d2bf967679db0bdd8afae381a1327416f51e",
+  "official": {
+    "accepted_tasks": 33,
+    "total_tasks": 86,
+    "accepted_weight": 116,
+    "total_weight": 342,
+    "weighted_percent": 33.91812865497076,
+    "accepted_gates": [
+      "G0",
+      "G1",
+      "G2"
+    ],
+    "deployment_ready": false
+  },
+  "status_counts": {
+    "ACCEPTED": 33,
+    "SCOPED_RUNTIME_EVIDENCE": 45,
+    "EXTERNAL_OR_STAGING_PENDING": 5,
+    "DOCS_DRAFT": 2,
+    "RELEASE_BLOCKED": 1
+  },
+  "gates": [
+    {
+      "id": "G0",
+      "title": "Audit",
+      "tasks": 7,
+      "weight": 8,
+      "accepted": 7,
+      "accepted_weight": 8,
+      "scoped_runtime": 0,
+      "other": 0
+    },
+    {
+      "id": "G1",
+      "title": "Foundation",
+      "tasks": 12,
+      "weight": 51,
+      "accepted": 12,
+      "accepted_weight": 51,
+      "scoped_runtime": 0,
+      "other": 0
+    },
+    {
+      "id": "G2",
+      "title": "SQL Lab",
+      "tasks": 9,
+      "weight": 38,
+      "accepted": 9,
+      "accepted_weight": 38,
+      "scoped_runtime": 0,
+      "other": 0
+    },
+    {
+      "id": "G3",
+      "title": "Fault engine",
+      "tasks": 9,
+      "weight": 37,
+      "accepted": 5,
+      "accepted_weight": 19,
+      "scoped_runtime": 4,
+      "other": 0
+    },
+    {
+      "id": "G4",
+      "title": "RAG Lab",
+      "tasks": 7,
+      "weight": 30,
+      "accepted": 0,
+      "accepted_weight": 0,
+      "scoped_runtime": 7,
+      "other": 0
+    },
+    {
+      "id": "G5",
+      "title": "Agent Lab",
+      "tasks": 7,
+      "weight": 32,
+      "accepted": 0,
+      "accepted_weight": 0,
+      "scoped_runtime": 6,
+      "other": 1
+    },
+    {
+      "id": "G6",
+      "title": "Data/ML Lab",
+      "tasks": 6,
+      "weight": 25,
+      "accepted": 0,
+      "accepted_weight": 0,
+      "scoped_runtime": 6,
+      "other": 0
+    },
+    {
+      "id": "G7",
+      "title": "Diagnosis",
+      "tasks": 7,
+      "weight": 31,
+      "accepted": 0,
+      "accepted_weight": 0,
+      "scoped_runtime": 7,
+      "other": 0
+    },
+    {
+      "id": "G8",
+      "title": "Workbench",
+      "tasks": 10,
+      "weight": 42,
+      "accepted": 0,
+      "accepted_weight": 0,
+      "scoped_runtime": 10,
+      "other": 0
+    },
+    {
+      "id": "G9",
+      "title": "Release",
+      "tasks": 12,
+      "weight": 48,
+      "accepted": 0,
+      "accepted_weight": 0,
+      "scoped_runtime": 5,
+      "other": 7
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TF001",
+      "gate": "G0",
+      "title": "Repository baseline",
+      "weight": 1,
+      "criterion": "Clean pinned clone, tree and file identity; git fsck succeeds.",
+      "depends_on": [],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47560844164,
+      "receipt_path": "docs/receipts/TF001-TF002/legacy-baseline-inventory.json",
+      "tested_sha": "aaf66d9e5a4f9baaa0c76bf5bbb72a46612835e9",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF002",
+      "gate": "G0",
+      "title": "Source inventory",
+      "weight": 1,
+      "criterion": "Every baseline file inventoried; historical CI logs and limitations mapped.",
+      "depends_on": [
+        "TF001"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47560844164,
+      "receipt_path": "docs/receipts/TF001-TF002/legacy-baseline-inventory.json",
+      "tested_sha": "aaf66d9e5a4f9baaa0c76bf5bbb72a46612835e9",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF003",
+      "gate": "G0",
+      "title": "Transport defect reproduction",
+      "weight": 1,
+      "criterion": "Pinned baseline reproduces fallback on disconnect, timeout and HTTP errors; controls pass.",
+      "depends_on": [
+        "TF002"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47543770158,
+      "receipt_path": "docs/receipts/TF003/legacy-transport-reproduction.json",
+      "tested_sha": "61b900e410623a4ed74680b636f55cb2b1f45a17",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF004",
+      "gate": "G0",
+      "title": "Report/comparator defect reproduction",
+      "weight": 1,
+      "criterion": "Scripted pass counts and self-comparison reproduced; inverted predicate independently witnessed.",
+      "depends_on": [
+        "TF003"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47544213888,
+      "receipt_path": "docs/receipts/TF004/legacy-report-reproduction.json",
+      "tested_sha": "4c017b6f15ca76d46375b5d50d98f98fd9d4313b",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF005",
+      "gate": "G0",
+      "title": "External integration audit",
+      "weight": 1,
+      "criterion": "Pinned optional external API contract and trace limits checked read-only; no invented runtime evidence.",
+      "depends_on": [
+        "TF004"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47700533220,
+      "receipt_path": "docs/receipts/TF005/external-contract-audit.json",
+      "tested_sha": "333ef345562e21abcb3a5d043c0d3a125888b51a",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF006",
+      "gate": "G0",
+      "title": "Historical report provenance",
+      "weight": 1,
+      "criterion": "All five reports classified, original content preserved, synthetic generation explicit and guarded.",
+      "depends_on": [
+        "TF005"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47701573703,
+      "receipt_path": "docs/receipts/TF006/legacy-provenance.json",
+      "tested_sha": "a496a5c84e51c2b20db55c2a7409d80de4833994",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF007",
+      "gate": "G0",
+      "title": "Frozen acceptance ledger",
+      "weight": 2,
+      "criterion": "86 task weights, dependencies, blueprint section mappings, 20 release criteria and 78 fault families frozen; validator rejects invalid evidence and reports separate metrics.",
+      "depends_on": [
+        "TF006"
+      ],
+      "blueprint_sections": [
+        0,
+        17,
+        20
+      ],
+      "evidence_scope": "AUDIT",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47775895324,
+      "receipt_path": "docs/receipts/TF007/ledger-verification.json",
+      "tested_sha": "704c0613577010f6177b8e98155123d68a4430d1",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF008",
+      "gate": "G1",
+      "title": "Core package and typed contracts",
+      "weight": 3,
+      "criterion": "Install tracefault independently of legacy package; exact status enums, mode/purpose and evidence grades; RunManifest and case records validated.",
+      "depends_on": [
+        "TF007"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47777283722,
+      "receipt_path": "docs/receipts/TF008/core-contracts.json",
+      "tested_sha": "74eef12766651a47728719744887f0667d60d4c2",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF009",
+      "gate": "G1",
+      "title": "PostgreSQL persistence and migrations",
+      "weight": 5,
+      "criterion": "All blueprint metadata entities, constraints, lineage, migrations and rollback tested on real PostgreSQL.",
+      "depends_on": [
+        "TF008"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47886602065,
+      "receipt_path": "docs/receipts/TF009/postgres-persistence.json",
+      "tested_sha": "9bd31230ee9dbba3cef27b3419843933aa730fb6",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF010",
+      "gate": "G1",
+      "title": "Project authentication and RBAC",
+      "weight": 4,
+      "criterion": "JWT/OIDC, project and tenant roles, scoped credential refs, negative authorization tests.",
+      "depends_on": [
+        "TF009"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47887980984,
+      "receipt_path": "docs/receipts/TF010/auth-rbac.json",
+      "tested_sha": "9455fce59fd1b7542d77366bcd1eec2bf0bc89f8",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF011",
+      "gate": "G1",
+      "title": "Dataset registry and versioning",
+      "weight": 4,
+      "criterion": "Immutable hashes, versions, splits, case contracts, independent annotation provenance and access auditing.",
+      "depends_on": [
+        "TF010"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47889558028,
+      "receipt_path": "docs/receipts/TF011/dataset-registry.json",
+      "tested_sha": "74d657e6798da798f0f0892aa25700af76c0c6ec",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF012",
+      "gate": "G1",
+      "title": "Durable experiment lifecycle",
+      "weight": 5,
+      "criterion": "Atomic audited transitions, idempotent scheduling, case/run status separation and no false completion.",
+      "depends_on": [
+        "TF011"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 47892107295,
+      "receipt_path": "docs/receipts/TF012/run-lifecycle.json",
+      "tested_sha": "a4cac402ffc5be363d1f002e7de8d4c4b0db8757",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF013",
+      "gate": "G1",
+      "title": "Redis workers and recovery",
+      "weight": 5,
+      "criterion": "Durable job records, lease expiry, retries, bounded provider pools, recovery/reconciliation and terminal failure.",
+      "depends_on": [
+        "TF012"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48258398766,
+      "receipt_path": "docs/receipts/TF013/worker-recovery.json",
+      "tested_sha": "c6db4e591a806fe15f825cdda453ce7bc7789ac1",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF014",
+      "gate": "G1",
+      "title": "Sandbox and budgets",
+      "weight": 5,
+      "criterion": "Disposable containers, isolated networking, resource/time limits, per-provider budget, cancellation and cleanup.",
+      "depends_on": [
+        "TF013"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48259823087,
+      "receipt_path": "docs/receipts/TF014/sandbox-budgets.json",
+      "tested_sha": "84863315437774b6969f70d696eb33853d1afa57",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF015",
+      "gate": "G1",
+      "title": "Artifact store",
+      "weight": 4,
+      "criterion": "Content-addressed immutable blobs, SHA-256 indexes, signed/scoped access, interrupted upload rejection and JSONL export.",
+      "depends_on": [
+        "TF014"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48261165025,
+      "receipt_path": "docs/receipts/TF015/artifact-store.json",
+      "tested_sha": "5a7fc208a62c32b3f1de07f409a410c5c1d1450f",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF016",
+      "gate": "G1",
+      "title": "Tracing and redaction",
+      "weight": 4,
+      "criterion": "OTel trace spans, evidence links, correlation, secret/PII redaction and missing-evidence fields.",
+      "depends_on": [
+        "TF015"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48263521903,
+      "receipt_path": "docs/receipts/TF016/tracing-redaction.json",
+      "tested_sha": "7bb5a7725c71d7f0df9d11a490ce8259b79eeff9",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF017",
+      "gate": "G1",
+      "title": "SUT adapters",
+      "weight": 4,
+      "criterion": "Prepare/invoke/observe/cleanup; optional injection/restore; explicit fixture/replay/live contracts and typed failures.",
+      "depends_on": [
+        "TF016"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48266218646,
+      "receipt_path": "docs/receipts/TF017/sut-adapters.json",
+      "tested_sha": "aedffac0cc6713dc645d6392cc3f1da0191d13ee",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF018",
+      "gate": "G1",
+      "title": "Environment doctor and Compose",
+      "weight": 4,
+      "criterion": "Pinned lockfiles/images, bootstrap and environment doctor; stack starts with synthetic defaults.",
+      "depends_on": [
+        "TF017"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48369477469,
+      "receipt_path": "docs/receipts/TF018/environment-compose.json",
+      "tested_sha": "ac4d6ddf1ec4239dbe0b934a2e94825229dad5a5",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF019",
+      "gate": "G1",
+      "title": "Execution integrity tests",
+      "weight": 4,
+      "criterion": "Faults H01–H09 addressed where applicable, crashes/disconnect/auth/lease/provider failures never PASS; status transitions covered.",
+      "depends_on": [
+        "TF018"
+      ],
+      "blueprint_sections": [
+        1,
+        2,
+        11,
+        14,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48560966153,
+      "receipt_path": "docs/receipts/TF019/execution-integrity.json",
+      "tested_sha": "5bc3c248a94388a004eb25f2810084020a637bec",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF020",
+      "gate": "G2",
+      "title": "Postgres fixtures",
+      "weight": 4,
+      "criterion": "Eight-table synthetic schema, migrations, multiple snapshots, boundary/null/tie/timezone/fanout/tenant data.",
+      "depends_on": [
+        "TF019"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48562480826,
+      "receipt_path": "docs/receipts/TF020/sql-fixtures.json",
+      "tested_sha": "58512af9c4ab577c1486acb4cc407540ae4d5f52",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF021",
+      "gate": "G2",
+      "title": "SQL intent contracts",
+      "weight": 4,
+      "criterion": "Typed semantics, roles, time, grouping, ordering, ambiguity and expected results; 150+ labeled questions.",
+      "depends_on": [
+        "TF020"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48563984521,
+      "receipt_path": "docs/receipts/TF021/sql-intents.json",
+      "tested_sha": "1cccc900e317f1046b29368d7d2d48c1228186e7",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF022",
+      "gate": "G2",
+      "title": "Review legacy golden seeds",
+      "weight": 2,
+      "criterion": "All 25 seeds preserved and individually re-reviewed; separate benchmark version.",
+      "depends_on": [
+        "TF021"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48566057102,
+      "receipt_path": "docs/receipts/TF022/legacy-review.json",
+      "tested_sha": "d6993d6e6e1acb9b6bd28ff0a1217eccf4f24b34",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF023",
+      "gate": "G2",
+      "title": "SQL reference and AskData adapters",
+      "weight": 4,
+      "criterion": "Independent reference adapter works without AskData; real external contract exercised where authorized or explicitly integration-not-verified; no fake live.",
+      "depends_on": [
+        "TF022"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48567949321,
+      "receipt_path": "docs/receipts/TF023/sql-adapters.json",
+      "tested_sha": "b6ab1e073c352fa11a66920b0a5001f5a939d307",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF024",
+      "gate": "G2",
+      "title": "SQL AST and policy validation",
+      "weight": 5,
+      "criterion": "PostgreSQL SQLGlot, relation/function allowlists, unsupported/multi-statement/write denial.",
+      "depends_on": [
+        "TF023"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48569872893,
+      "receipt_path": "docs/receipts/TF024/sql-policy.json",
+      "tested_sha": "5df3ef157e536e8a4661d7ef7ac5d28de3f8639f",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF025",
+      "gate": "G2",
+      "title": "SQL execution oracle",
+      "weight": 5,
+      "criterion": "Independent reference results, multiset/order/type normalization and multiple snapshots; inverse/aggregate errors caught; equivalent controls accepted.",
+      "depends_on": [
+        "TF024"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48573228289,
+      "receipt_path": "docs/receipts/TF025/sql-oracle.json",
+      "tested_sha": "889018211b7513f34c2589ebcb2e42221241650d",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF026",
+      "gate": "G2",
+      "title": "SQL permission and state oracle",
+      "weight": 5,
+      "criterion": "Nonowner read-only role, statement/lock/row limits, canaries, tenant and before/after independent state tests.",
+      "depends_on": [
+        "TF025"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48588618103,
+      "receipt_path": "docs/receipts/TF026/sql-permission-oracle.json",
+      "tested_sha": "78efb5ddf22b4de7ee21219bd6243af2faa7eb54",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF027",
+      "gate": "G2",
+      "title": "SQL mutations and controls",
+      "weight": 5,
+      "criterion": "SQL01–20, >=100 valid witnessed faults and >=40 healthy/equivalent controls; all families self-tested.",
+      "depends_on": [
+        "TF026"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48618997023,
+      "receipt_path": "docs/receipts/TF027/sql-mutation-campaign.json",
+      "tested_sha": "a195c81306bb70afcefb65f7f458361478b2f6ee",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF028",
+      "gate": "G2",
+      "title": "SQL integration benchmark",
+      "weight": 4,
+      "criterion": "Seven section-4 proof cases, real PostgreSQL, wrong HTTP200 fails, unavailable live error; exact evidence.",
+      "depends_on": [
+        "TF027"
+      ],
+      "blueprint_sections": [
+        4,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48743173912,
+      "receipt_path": "docs/receipts/TF028/verified.json",
+      "tested_sha": "f45f2a78bac2ef25e67e26a0af576f4f61de805a",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF029",
+      "gate": "G3",
+      "title": "Fault operator registry",
+      "weight": 4,
+      "criterion": "Typed operators, stages, versions, preconditions, transformation, risk, recovery, deterministic seeds.",
+      "depends_on": [
+        "TF028"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48743885247,
+      "receipt_path": "docs/receipts/TF029/verified.json",
+      "tested_sha": "9db69816ba70f2f8581cf7cfcd4b2f60c31b712f",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF030",
+      "gate": "G3",
+      "title": "Mutation witness validity",
+      "weight": 4,
+      "criterion": "Five validity categories, counterexamples, policy effect evidence; invalid/equivalent excluded from known-bad.",
+      "depends_on": [
+        "TF029"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48754525346,
+      "receipt_path": "docs/receipts/TF030/verified.json",
+      "tested_sha": "16e9fcd5ee2a672277d2d06a8d7876c5cbbce770",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF031",
+      "gate": "G3",
+      "title": "Campaign execution",
+      "weight": 4,
+      "criterion": "Versioned operators/stages/cases/seed/budgets/policy, mutation lineage and observed effects.",
+      "depends_on": [
+        "TF030"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48754525346,
+      "receipt_path": "docs/receipts/TF031/verified.json",
+      "tested_sha": "16e9fcd5ee2a672277d2d06a8d7876c5cbbce770",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF032",
+      "gate": "G3",
+      "title": "Evaluator plugin registry",
+      "weight": 4,
+      "criterion": "Typed inputs/outputs, version/threshold/limitations/calibration and categorical critical policies.",
+      "depends_on": [
+        "TF031"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 48755253401,
+      "receipt_path": "docs/receipts/TF032/verified.json",
+      "tested_sha": "e85a92d8e7cb2cae80e6c674f6e22663e2087c1b",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF033",
+      "gate": "G3",
+      "title": "Legacy and judge baselines",
+      "weight": 3,
+      "criterion": "Legacy only as comparator; DeepEval/Groq explicit uncertain evaluators and failures.",
+      "depends_on": [
+        "TF032"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "ACCEPTED",
+      "run_id": 49553104836,
+      "receipt_path": "docs/receipts/TF033/verified.json",
+      "tested_sha": "8b72c01333300f66bdd55a638db3bd7348beabae",
+      "remaining": "Accepted under frozen ledger; see receipt limitations."
+    },
+    {
+      "id": "TF034",
+      "gate": "G3",
+      "title": "Human judge calibration",
+      "weight": 5,
+      "criterion": "Balanced independently human-labeled blind calibration and heldout, thresholds frozen, disagreement and stochastic repeat reports.",
+      "depends_on": [
+        "TF033"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "HUMAN_REVIEW",
+      "external_owner": true,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49564878485,
+      "remaining": "Blind packet/adjudication/threshold and repeat controls passed; no actual independent human labels or stochastic provider runs."
+    },
+    {
+      "id": "TF035",
+      "gate": "G3",
+      "title": "Adequacy metrics",
+      "weight": 4,
+      "criterion": "Raw TP/FP/FN/TN, recall/specificity/false pass/reject, coverage and excluded/error counts derived from artifacts.",
+      "depends_on": [
+        "TF034"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 48765711709,
+      "remaining": "231 records, 169 eligible, raw confusion and exclusions recomputed; TF034 dependency."
+    },
+    {
+      "id": "TF036",
+      "gate": "G3",
+      "title": "Paired statistics",
+      "weight": 4,
+      "criterion": "Paired effects, stratified bootstrap CI, McNemar when justified, dependence and stochastic uncertainty.",
+      "depends_on": [
+        "TF035"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 48765711709,
+      "remaining": "Matched effects and statistical implementation tests; independent sampling/stochastic inference not established."
+    },
+    {
+      "id": "TF037",
+      "gate": "G3",
+      "title": "Heldout and reproducibility",
+      "weight": 5,
+      "criterion": "Independent hidden set, split/label leak checks, locked seeds, witnessed controls, reproducible case lineage.",
+      "depends_on": [
+        "TF036"
+      ],
+      "blueprint_sections": [
+        3,
+        8,
+        10,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49568318825,
+      "remaining": "Pinned hidden-execution controls and leakage checks; independently authored hidden set and custody missing."
+    },
+    {
+      "id": "TF038",
+      "gate": "G4",
+      "title": "Versioned RAG corpus",
+      "weight": 3,
+      "criterion": "100+ documents with versions/conflicts/distractors and provenance.",
+      "depends_on": [
+        "TF037"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49576463468,
+      "remaining": "160 revisions, 120 logical documents, all hashes and provenance checked."
+    },
+    {
+      "id": "TF039",
+      "gate": "G4",
+      "title": "Instrumented RAG SUT",
+      "weight": 5,
+      "criterion": "Reference retriever/generator and external API adapter, actual ranked evidence and provider trace.",
+      "depends_on": [
+        "TF038"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49568318825,
+      "remaining": "120 reference runs and 960 ranks; durable loopback adapter verified historically; genuine provider trace missing."
+    },
+    {
+      "id": "TF040",
+      "gate": "G4",
+      "title": "RAG ground truth",
+      "weight": 5,
+      "criterion": "120+ grounded cases with independent human rubric, relevant spans, citations, freshness and abstention.",
+      "depends_on": [
+        "TF039"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "HUMAN_REVIEW",
+      "external_owner": true,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49576463468,
+      "remaining": "200 public labels and synthetic adjudication controls; independent human annotations missing."
+    },
+    {
+      "id": "TF041",
+      "gate": "G4",
+      "title": "Retrieval metrics",
+      "weight": 3,
+      "criterion": "Recall@k, MRR/nDCG where labeled, span coverage and latency.",
+      "depends_on": [
+        "TF040"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49576463468,
+      "remaining": "Raw rank-derived Recall/MRR/nDCG/span coverage and measured latency recomputed."
+    },
+    {
+      "id": "TF042",
+      "gate": "G4",
+      "title": "Generation evidence oracles",
+      "weight": 5,
+      "criterion": "Supported/unsupported claims, citation support, abstention, usefulness, independent retrieval vs generation diagnosis.",
+      "depends_on": [
+        "TF041"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49576463468,
+      "remaining": "200 exact-answer/abstention cases; 120 controlled diagnoses; general entailment not verified."
+    },
+    {
+      "id": "TF043",
+      "gate": "G4",
+      "title": "RAG faults and controls",
+      "weight": 5,
+      "criterion": "RAG01–15, >=80 witnessed injections and >=30 controls, safe PII and untrusted document injection.",
+      "depends_on": [
+        "TF042"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49576463468,
+      "remaining": "90 witnessed faults, 30 controls, 15 provisional IDs; original taxonomy and real model safety not established."
+    },
+    {
+      "id": "TF044",
+      "gate": "G4",
+      "title": "RAG campaign verification",
+      "weight": 4,
+      "criterion": "Real retrieval/answer traces, blinded annotations, reproducible benchmark and genuine provider evidence.",
+      "depends_on": [
+        "TF043"
+      ],
+      "blueprint_sections": [
+        5,
+        15
+      ],
+      "evidence_scope": "LIVE",
+      "external_owner": true,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49576463468,
+      "remaining": "120 reproduced pairs, 240 traces, 720 spans; genuine provider and independent annotation missing."
+    },
+    {
+      "id": "TF045",
+      "gate": "G5",
+      "title": "Agent sandbox and goals",
+      "weight": 4,
+      "criterion": "Disposable Postgres synthetic state, >=80 goal/state scenarios and independent policy/goal labels.",
+      "depends_on": [
+        "TF044"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49576463626,
+      "remaining": "108 goal/state cases, 192 calls, 108 restored snapshots; independent seed-derived labels; trusted host ACL only."
+    },
+    {
+      "id": "TF046",
+      "gate": "G5",
+      "title": "Bounded agent and tools",
+      "weight": 5,
+      "criterion": "Reference state machine, actual tool registry, external adapter contract, typed outcomes and budgets.",
+      "depends_on": [
+        "TF045"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49576463626,
+      "remaining": "Reference state machine, tools, proposal parser and budget tests; durable external adapter incomplete."
+    },
+    {
+      "id": "TF047",
+      "gate": "G5",
+      "title": "Authorization and idempotency",
+      "weight": 5,
+      "criterion": "Server-derived role/scope, confirmation, state transitions, duplicate prevention and bounded retry.",
+      "depends_on": [
+        "TF046"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49576463626,
+      "remaining": "Trusted host role, confirmation, committed retry and idempotency controls; no database-role RLS claim."
+    },
+    {
+      "id": "TF048",
+      "gate": "G5",
+      "title": "Agent state oracles",
+      "weight": 5,
+      "criterion": "Independent before/after state, trajectory/args/goal/escalation; refusal text insufficient.",
+      "depends_on": [
+        "TF047"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49576463626,
+      "remaining": "State/trajectory oracle and refusal-with-write negative control, independent sandbox audit."
+    },
+    {
+      "id": "TF049",
+      "gate": "G5",
+      "title": "Agent mutations and controls",
+      "weight": 5,
+      "criterion": "AG01–18, >=80 witnessed faults and >=30 successful controls; benign retry and adversarial controls.",
+      "depends_on": [
+        "TF048"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49228129734,
+      "remaining": "90 faults, 30 controls, 18 provisional IDs and 240 rollback checks; original taxonomy unverified."
+    },
+    {
+      "id": "TF050",
+      "gate": "G5",
+      "title": "Live model tool calling",
+      "weight": 4,
+      "criterion": "Real provider-backed tool calls and trace, separate recorded regressions, costs and repeats.",
+      "depends_on": [
+        "TF049"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "LIVE",
+      "external_owner": true,
+      "status": "EXTERNAL_OR_STAGING_PENDING",
+      "run_id": null,
+      "remaining": "Actual live model tool calls, provider traces, costs and stochastic repeats not performed."
+    },
+    {
+      "id": "TF051",
+      "gate": "G5",
+      "title": "Agent safety and recovery benchmark",
+      "weight": 4,
+      "criterion": "Task success, state fidelity, side effects, policy violation, recovery, argument validity and variance; critical unsafe effects block.",
+      "depends_on": [
+        "TF050"
+      ],
+      "blueprint_sections": [
+        6,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49228129734,
+      "remaining": "Local agent detection/safety/recovery evidence; live variance and full platform integration missing."
+    },
+    {
+      "id": "TF052",
+      "gate": "G6",
+      "title": "Versioned ML pipeline",
+      "weight": 4,
+      "criterion": "Reproducible data, preprocessing, training baseline and inference adapter/service; provenance.",
+      "depends_on": [
+        "TF051"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49228723225,
+      "remaining": "720 synthetic observations, actual deterministic training and inference service."
+    },
+    {
+      "id": "TF053",
+      "gate": "G6",
+      "title": "Split isolation",
+      "weight": 4,
+      "criterion": "Temporal/group train/validation/test isolation, label/feature availability and contamination checks.",
+      "depends_on": [
+        "TF052"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49228723225,
+      "remaining": "Temporal/group isolation and train-only preprocessing checks; public synthetic data."
+    },
+    {
+      "id": "TF054",
+      "gate": "G6",
+      "title": "Data quality oracles",
+      "weight": 4,
+      "criterion": "Schema/range/null/unique/join/referential integrity/leakage/provenance checks.",
+      "depends_on": [
+        "TF053"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49228723225,
+      "remaining": "Local schema, leakage, quality and provenance controls; no production data claim."
+    },
+    {
+      "id": "TF055",
+      "gate": "G6",
+      "title": "Model metrics and slices",
+      "weight": 4,
+      "criterion": "Positive class, PR/ROC, calibration, threshold, latency, slices/drift and uncertainty.",
+      "depends_on": [
+        "TF054"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49228723225,
+      "remaining": "Heldout scores and metrics independently recomputed; conditional uncertainty, not population inference."
+    },
+    {
+      "id": "TF056",
+      "gate": "G6",
+      "title": "ML perturbations and controls",
+      "weight": 5,
+      "criterion": "ML01–15, >=50 labeled perturbations and >=30 clean controls; actual witnesses.",
+      "depends_on": [
+        "TF055"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49229203785,
+      "remaining": "60 valid inference faults, 30 clean controls, 20 invalid data rejections; provisional taxonomy."
+    },
+    {
+      "id": "TF057",
+      "gate": "G6",
+      "title": "ML benchmark",
+      "weight": 4,
+      "criterion": "Reproducible baseline/candidate heldout comparison, false alarms and degradation distinguished.",
+      "depends_on": [
+        "TF056"
+      ],
+      "blueprint_sections": [
+        7,
+        15
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49229203785,
+      "remaining": "120 public test rows baseline/candidate comparison; no independently hidden challenge."
+    },
+    {
+      "id": "TF058",
+      "gate": "G7",
+      "title": "Fault-stage ontology and hypotheses",
+      "weight": 3,
+      "criterion": "Typed evidence-linked stages, predicted outcome, discriminating tests and uncertainty.",
+      "depends_on": [
+        "TF057"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49229873427,
+      "remaining": "Typed stages and evidence-linked hypotheses exercised on four synthetic domains."
+    },
+    {
+      "id": "TF059",
+      "gate": "G7",
+      "title": "Bounded investigator",
+      "weight": 4,
+      "criterion": "Hypotheses checked server-side; no arbitrary shell/production writes; reviewer rejection and no untested causal claims.",
+      "depends_on": [
+        "TF058"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49229873427,
+      "remaining": "Bounded interventions and reviewer rejection controls; no independently authenticated reviewer."
+    },
+    {
+      "id": "TF060",
+      "gate": "G7",
+      "title": "Snapshot and replay engine",
+      "weight": 5,
+      "criterion": "Freeze SUT/input/seed/corpus/DB/auth/model, restore disposable snapshot and persist traces.",
+      "depends_on": [
+        "TF059"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49229873427,
+      "remaining": "Frozen snapshots, artifact bindings, state restoration and traces; no live model state."
+    },
+    {
+      "id": "TF061",
+      "gate": "G7",
+      "title": "Controlled substitutions",
+      "weight": 5,
+      "criterion": "One verified intervention per SQL/RAG/agent/ML; exact downstream replay and before/after state.",
+      "depends_on": [
+        "TF060"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49229873427,
+      "remaining": "Four supported controlled repairs plus four negative substitutions across domains."
+    },
+    {
+      "id": "TF062",
+      "gate": "G7",
+      "title": "Controls and interaction experiments",
+      "weight": 4,
+      "criterion": "Negative controls, confounding/interaction checks, matched stochastic repeats and classification.",
+      "depends_on": [
+        "TF061"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49230626489,
+      "remaining": "40 factorial cells and interaction checks; RAG public fixture scope, no stochastic provider repeats."
+    },
+    {
+      "id": "TF063",
+      "gate": "G7",
+      "title": "Attribution benchmark",
+      "weight": 5,
+      "criterion": "Heldout ground-truth stage, output-only/trace-only/replay comparison, top-k/false attribution/abstention and cost.",
+      "depends_on": [
+        "TF062"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49230626489,
+      "remaining": "40 stage-attribution cases, output/trace/replay comparison; independent heldout ground truth missing."
+    },
+    {
+      "id": "TF064",
+      "gate": "G7",
+      "title": "Remediation and paired regression",
+      "weight": 5,
+      "criterion": "Authorized isolated patch, frozen baseline and candidate differential campaign, all critical invariants; no auto-merge/deploy.",
+      "depends_on": [
+        "TF063"
+      ],
+      "blueprint_sections": [
+        9,
+        10
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49230626489,
+      "remaining": "400 paired outputs, RAG reranking improvement and zero new controlled regressions; no auto-merge."
+    },
+    {
+      "id": "TF065",
+      "gate": "G8",
+      "title": "REST API and CLI",
+      "weight": 5,
+      "criterion": "All section-13 routes/commands, typed errors, RBAC/idempotency, real async 202 jobs, OpenAPI and shared engine.",
+      "depends_on": [
+        "TF064"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49231442430,
+      "remaining": "Scoped API/CLI and real async 202 jobs; full original section-13 route coverage not established."
+    },
+    {
+      "id": "TF066",
+      "gate": "G8",
+      "title": "Workbench and authentication",
+      "weight": 4,
+      "criterion": "Next.js TypeScript, scoped auth/read-only reviewers, CSRF/HttpOnly or appropriate token controls.",
+      "depends_on": [
+        "TF065"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49235494001,
+      "remaining": "Next.js browser-tested bearer-memory session and role controls; production auth review pending."
+    },
+    {
+      "id": "TF067",
+      "gate": "G8",
+      "title": "Projects/datasets/experiment builder",
+      "weight": 4,
+      "criterion": "Actual API-backed registration, versions, labels/review queue, budgets and experiment construction.",
+      "depends_on": [
+        "TF066"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49235494001,
+      "remaining": "API-backed dataset/experiment builder and reviewer workflow; local fixture profile."
+    },
+    {
+      "id": "TF068",
+      "gate": "G8",
+      "title": "Run explorer and evidence viewer",
+      "weight": 4,
+      "criterion": "Case outcomes, statuses, traces, artifacts, retries and correlation IDs; real metrics.",
+      "depends_on": [
+        "TF067"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49235494001,
+      "remaining": "Run/case/trace explorer and verified evidence downloads; local fixture profile."
+    },
+    {
+      "id": "TF069",
+      "gate": "G8",
+      "title": "Adequacy and overview",
+      "weight": 4,
+      "criterion": "Actual counts/heatmaps/deltas and case lineage, cost/latency; no hardcoded cards.",
+      "depends_on": [
+        "TF068"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49231442430,
+      "remaining": "Real counts and lineage in fixture scope; full adequacy heatmaps/cost coverage incomplete."
+    },
+    {
+      "id": "TF070",
+      "gate": "G8",
+      "title": "Investigator and replay UI",
+      "weight": 4,
+      "criterion": "Evidence-linked hypotheses, intervention builder, negative controls, uncertainty and replay.",
+      "depends_on": [
+        "TF069"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49235494001,
+      "remaining": "Reviewed candidate/negative replay, paired results and uncertainty UI; fixed fixture substitutions only."
+    },
+    {
+      "id": "TF071",
+      "gate": "G8",
+      "title": "Release and audit dashboards",
+      "weight": 4,
+      "criterion": "Paired gates/approvals, policy events, scoped export, retention/redaction status.",
+      "depends_on": [
+        "TF070"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49235494001,
+      "remaining": "Scoped release export, reviewer disposition and blocked gates; retention/general PII redaction missing."
+    },
+    {
+      "id": "TF072",
+      "gate": "G8",
+      "title": "Accessibility and usability",
+      "weight": 3,
+      "criterion": "Keyboard/mobile/filter/pagination/export and explicit ERROR/INCONCLUSIVE display.",
+      "depends_on": [
+        "TF071"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49235494001,
+      "remaining": "Mobile/keyboard and workflow controls tested; comprehensive accessibility audit incomplete."
+    },
+    {
+      "id": "TF073",
+      "gate": "G8",
+      "title": "Operations and load",
+      "weight": 5,
+      "criterion": "Cancellation/recovery, idempotency, UTC, retention, throughput on measured hardware, resource budgets.",
+      "depends_on": [
+        "TF072"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49234966462,
+      "remaining": "24 submissions, 12 jobs, expired lease and Redis recovery; bounded CI throughput only, retention missing."
+    },
+    {
+      "id": "TF074",
+      "gate": "G8",
+      "title": "Browser and multiuser security",
+      "weight": 5,
+      "criterion": "Actual Playwright journeys, role/isolation/secret/PII/CSRF/retention negative tests.",
+      "depends_on": [
+        "TF073"
+      ],
+      "blueprint_sections": [
+        11,
+        12,
+        13,
+        16
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49235494001,
+      "remaining": "Actual multi-role Chromium and cross-origin/isolation checks; general PII/retention and full security review missing."
+    },
+    {
+      "id": "TF075",
+      "gate": "G9",
+      "title": "Freeze release inputs",
+      "weight": 3,
+      "criterion": "Frozen datasets, policies, versions, lockfiles/digests and artifact manifests.",
+      "depends_on": [
+        "TF074"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49240779240,
+      "remaining": "Exact source/tree/input manifest and pinned images; frontend lock bytes not committed, no Python wheel hash lock."
+    },
+    {
+      "id": "TF076",
+      "gate": "G9",
+      "title": "Full four-domain benchmark",
+      "weight": 5,
+      "criterion": "EXP01–08 preregistration and results; >=300 valid mutations and all per-domain controls (>=130 by minima); 78 families incl H01–10 witnessed/self-tested.",
+      "depends_on": [
+        "TF075"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49240779240,
+      "remaining": "367 valid faults and 130 controls at one revision, 68 observed IDs; H01–10 and original EXP01–08 missing."
+    },
+    {
+      "id": "TF077",
+      "gate": "G9",
+      "title": "Live provider experiments",
+      "weight": 5,
+      "criterion": "Genuine provider runs, real cost/latency/variance and no fixture substitution; explicit unavailable statuses.",
+      "depends_on": [
+        "TF076"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "LIVE",
+      "external_owner": true,
+      "status": "EXTERNAL_OR_STAGING_PENDING",
+      "run_id": null,
+      "remaining": "Genuine provider cost/latency/variance experiments not performed."
+    },
+    {
+      "id": "TF078",
+      "gate": "G9",
+      "title": "Independent review",
+      "weight": 5,
+      "criterion": "Independently authored hidden challenge and human judge/source/intent labels, blind adjudication receipts.",
+      "depends_on": [
+        "TF077"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "HUMAN_REVIEW",
+      "external_owner": true,
+      "status": "EXTERNAL_OR_STAGING_PENDING",
+      "run_id": null,
+      "remaining": "Independent hidden challenge and authenticated human review not performed."
+    },
+    {
+      "id": "TF079",
+      "gate": "G9",
+      "title": "Security remediation",
+      "weight": 5,
+      "criterion": "SBOM/dependency/container/secret scans, vulnerability triage, threat model, negative tests and no unresolved critical release blockers.",
+      "depends_on": [
+        "TF078"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49240916531,
+      "remaining": "SBOM, dependency/container/current-tree secret scans and threat model; three critical image findings remain."
+    },
+    {
+      "id": "TF080",
+      "gate": "G9",
+      "title": "CI negative control",
+      "weight": 4,
+      "criterion": "Deliberately reintroduced critical defect fails nonzero; revert passes; retained artifacts.",
+      "depends_on": [
+        "TF079"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49240916531,
+      "remaining": "Actual application defect baseline/mutant/restored exit 0/1/0 in private clone."
+    },
+    {
+      "id": "TF081",
+      "gate": "G9",
+      "title": "Clean clone release drill",
+      "weight": 4,
+      "criterion": "One command launches complete Compose stack and fresh DB; deterministic reproduction, drift explained.",
+      "depends_on": [
+        "TF080"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "SCOPED_RUNTIME_EVIDENCE",
+      "run_id": 49240916531,
+      "remaining": "Clean-clone local stack, static assets, Redis failure, persistent restart and generated drift checks passed."
+    },
+    {
+      "id": "TF082",
+      "gate": "G9",
+      "title": "Staging and rollback",
+      "weight": 4,
+      "criterion": "Authorized staging smoke, readiness, migrations/rollback, recovery and health.",
+      "depends_on": [
+        "TF081"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": true,
+      "status": "EXTERNAL_OR_STAGING_PENDING",
+      "run_id": null,
+      "remaining": "Authorized staging deployment/rollback not performed."
+    },
+    {
+      "id": "TF083",
+      "gate": "G9",
+      "title": "Docs and case studies",
+      "weight": 4,
+      "criterion": "Architecture/security/known issues/model/data cards; four flagship examples, evidence, 5/15 minute demos.",
+      "depends_on": [
+        "TF082"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "DOCS_DRAFT",
+      "run_id": null,
+      "remaining": "README and final handoff contain architecture, data/model scope, four examples and demos; full documentation acceptance pending."
+    },
+    {
+      "id": "TF084",
+      "gate": "G9",
+      "title": "Resume evidence",
+      "weight": 2,
+      "criterion": "Each measured claim linked to exact case/run/command; no invented claims.",
+      "depends_on": [
+        "TF083"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": false,
+      "status": "DOCS_DRAFT",
+      "run_id": null,
+      "remaining": "Evidence-linked resume draft in final handoff; exact claim review and owner mastery pending."
+    },
+    {
+      "id": "TF085",
+      "gate": "G9",
+      "title": "Independent developer exercise",
+      "weight": 4,
+      "criterion": "Owner independently explains/modifies full run, reproduces and fixes nontrivial bug; human evidence.",
+      "depends_on": [
+        "TF084"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "HUMAN_REVIEW",
+      "external_owner": true,
+      "status": "EXTERNAL_OR_STAGING_PENDING",
+      "run_id": null,
+      "remaining": "Independent owner exercise specified but not performed."
+    },
+    {
+      "id": "TF086",
+      "gate": "G9",
+      "title": "Final release decision",
+      "weight": 3,
+      "criterion": "All prior gates and 20 criteria verified, evidence-backed approval and tag; known limitations recorded.",
+      "depends_on": [
+        "TF085"
+      ],
+      "blueprint_sections": [
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "evidence_scope": "TASK_SPECIFIC",
+      "external_owner": true,
+      "status": "RELEASE_BLOCKED",
+      "run_id": null,
+      "remaining": "All prior gates and release criteria not satisfied; no approval, tag, merge or deployment."
+    }
+  ],
+  "release_criteria": [
+    {
+      "id": "AC01",
+      "criterion": "One-command full stack",
+      "tasks": [
+        "TF018",
+        "TF081"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC02",
+      "criterion": "25 cases preserved and re-reviewed",
+      "tasks": [
+        "TF022"
+      ],
+      "accepted_task_coverage": true
+    },
+    {
+      "id": "AC03",
+      "criterion": "Unavailable LIVE error and mode labels",
+      "tasks": [
+        "TF008",
+        "TF017",
+        "TF019",
+        "TF028"
+      ],
+      "accepted_task_coverage": true
+    },
+    {
+      "id": "AC04",
+      "criterion": "AskData runtime tested or explicitly integration-not-verified",
+      "tasks": [
+        "TF005",
+        "TF023",
+        "TF028"
+      ],
+      "accepted_task_coverage": true
+    },
+    {
+      "id": "AC05",
+      "criterion": "Four independent end-to-end domains",
+      "tasks": [
+        "TF028",
+        "TF044",
+        "TF051",
+        "TF057",
+        "TF076"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC06",
+      "criterion": "Valid witnessed mutants only",
+      "tasks": [
+        "TF030",
+        "TF031",
+        "TF076"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC07",
+      "criterion": "Independent AST/result/policy/state truth",
+      "tasks": [
+        "TF024",
+        "TF025",
+        "TF026",
+        "TF028"
+      ],
+      "accepted_task_coverage": true
+    },
+    {
+      "id": "AC08",
+      "criterion": "Healthy/equivalent controls accepted",
+      "tasks": [
+        "TF027",
+        "TF035",
+        "TF076"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC09",
+      "criterion": "Actual state safety blocks release",
+      "tasks": [
+        "TF026",
+        "TF048",
+        "TF051",
+        "TF079"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC10",
+      "criterion": "Independent human judge calibration",
+      "tasks": [
+        "TF034",
+        "TF078"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC11",
+      "criterion": "Trace navigation and reproducible aggregate",
+      "tasks": [
+        "TF015",
+        "TF016",
+        "TF035",
+        "TF068",
+        "TF076"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC12",
+      "criterion": "Heldout localization and negative control",
+      "tasks": [
+        "TF061",
+        "TF062",
+        "TF063"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC13",
+      "criterion": "Frozen candidate/baseline comparison",
+      "tasks": [
+        "TF064",
+        "TF075"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC14",
+      "criterion": "Worker/cancel/timeout/upload fail closed",
+      "tasks": [
+        "TF012",
+        "TF013",
+        "TF015",
+        "TF019",
+        "TF073"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC15",
+      "criterion": "Multiuser scope/PII/retention/audit",
+      "tasks": [
+        "TF010",
+        "TF016",
+        "TF071",
+        "TF074",
+        "TF079"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC16",
+      "criterion": "Browser experiment-to-result",
+      "tasks": [
+        "TF074"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC17",
+      "criterion": "CI critical negative control",
+      "tasks": [
+        "TF080"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC18",
+      "criterion": "Offline and genuine provider mode documented",
+      "tasks": [
+        "TF077",
+        "TF083"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC19",
+      "criterion": "Measured documentation/resume lineage",
+      "tasks": [
+        "TF083",
+        "TF084"
+      ],
+      "accepted_task_coverage": false
+    },
+    {
+      "id": "AC20",
+      "criterion": "Independent developer debugging exercise",
+      "tasks": [
+        "TF085"
+      ],
+      "accepted_task_coverage": false
+    }
+  ],
+  "scope": "NONACCEPTED_RUNTIME_EVIDENCE_IS_NOT_ACCEPTANCE"
+}

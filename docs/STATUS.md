@@ -251,3 +251,7 @@ G4 run 49572453130 at ded4c28cc8e822e09fa9e16e7da0c9fb2eb0d4ca passed 30 tests p
 ## TF043–045 full trace and sandbox evidence candidates
 
 TF043 adds actual retrieved untrusted advisory document and ambiguous approved-span controls, with synthetic private/instruction markers only. TF044 adds opt-in full tracing of all 120 reproduced pairs, preserving the prior representative mode. No human or live provider inference claim. TF045 records actual rollback snapshots per case and independently reconstructs nine policy/goal templates across 12 tickets, expected state, trajectory, and evidence hashes from raw records. Trusted host ACL, not DB-role RLS. CI pending; ledger unchanged.
+
+## TF043–045 verified and full blueprint tracker
+
+Both G4 49576463468 and G5 49576463626 passed at 845a9e6818f301d396e6c0554c49633965c4dd22. Verified both ZIP digests, full 240 trace/output bindings and 720 unique spans, 90 qualifying RAG faults/30 controls, actual untrusted retrieved document and two abstention controls; all 108 actual PostgreSQL scenario rollback snapshots and 192 calls, 24 updates/12 escalations. Exact audit docs/audit/TF043_TF045_FINAL_RUNTIME_REVIEW.json. Added docs/BLUEPRINT_PROGRESS_TRACKER.md and JSON with all 86 original criteria, indexed acceptance, scoped runtime evidence and missing requirements. Official 116/342, 33 tasks, G0–G2. Tracker not an acceptance mechanism. No merge/deploy.
