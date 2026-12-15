@@ -117,10 +117,11 @@ def quality(dataset):
         key=r.row_id
         if key in ids:add("DUPLICATE_ROW",key)
         ids.add(key)
-        if r.account_id not in accounts:add("REFERENTIAL_INTEGRITY",key)
+        if type(r.account_id) is not str or r.account_id not in accounts:add("REFERENTIAL_INTEGRITY",key)
         if type(r.account_id) is not str or not key.startswith(r.account_id+"-"):add("JOIN_IDENTITY",key)
-        if (r.account_id,r.observed_at) in observations:add("DUPLICATE_ACCOUNT_OBSERVATION",key)
-        observations.add((r.account_id,r.observed_at))
+        if type(r.account_id) is str and type(r.observed_at) is str:
+            if (r.account_id,r.observed_at) in observations:add("DUPLICATE_ACCOUNT_OBSERVATION",key)
+            observations.add((r.account_id,r.observed_at))
         if type(r.label) is not int or r.label not in (0,1):add("LABEL_DOMAIN",key)
         for issue in feature_errors(r.features):add(issue,key)
         if type(r.features) is tuple and len(r.features)==len(FEATURES):
@@ -130,7 +131,7 @@ def quality(dataset):
             if f>d:add("FUTURE_FEATURE",key)
             if l!=d+timedelta(days=30):add("LABEL_AVAILABILITY",key)
             split=split_name(r.observed_at)
-            if groups.setdefault(r.account_id,split)!=split:add("GROUP_SPLIT_LEAKAGE",key)
+            if type(r.account_id) is str and groups.setdefault(r.account_id,split)!=split:add("GROUP_SPLIT_LEAKAGE",key)
             partitions[split].append(r)
         except (ValueError,TypeError):add("DATE_SCHEMA",key)
     if not dataset.rows:add("EMPTY_DATASET","dataset")
@@ -138,7 +139,7 @@ def quality(dataset):
         if dataset.rows and n/len(dataset.rows)>.2:add("NULL_RATE:"+FEATURES[i],"dataset")
     for name,rs in partitions.items():
         if not rs:add("EMPTY_SPLIT",name)
-        elif {r.label for r in rs}!={0,1}:add("MISSING_CLASS",name)
+        elif {r.label for r in rs if type(r.label) is int}!={0,1}:add("MISSING_CLASS",name)
     for first,second in (("train","validation"),("validation","test")):
         a,b=partitions[first],partitions[second]
         if a and b and max(day(r.label_available_at) for r in a)>=min(day(r.observed_at) for r in b):

@@ -5,6 +5,8 @@ on:
     paths:
       - 'src/tracefault/ml_lab/**'
       - 'tests/unit/test_ml_lab.py'
+      - 'tests/unit/test_ml_reproduction.py'
+      - 'scripts/review_ml_reproduction.py'
       - 'tests/unit/test_ml_mutations.py'
       - 'src/tracefault/faults/**'
       - 'requirements.lock'
@@ -43,6 +45,13 @@ jobs:
         run: |
           set -euo pipefail
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_ml_mutations.py -v 2>&1 | tee ml-evidence/mutation-tests.txt
+      - name: Verify serialized inference and independently reproduce training
+        env:
+          TRACEFAULT_ML_EVIDENCE: ml-evidence
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_ml_reproduction.py -v 2>&1 | tee ml-evidence/reproduction-tests.txt
+          python scripts/review_ml_reproduction.py ml-evidence | tee ml-evidence/independent-reproduction.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail

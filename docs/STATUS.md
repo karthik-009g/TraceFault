@@ -271,3 +271,7 @@ Standalone standard-library verifier recomputes all 120 campaign pairs from vali
 ## TF049–051 verified safety and timeout recovery
 
 G5 run 49594510799 at e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d passed 11 tests plus three evidence-corruption controls. Standalone witness/safety audit: 120 pairs/240 executions, 90 witnessed faults/30 controls, 18 provisional families, 50 policy violations and 40 other non-equivalent faults. Independent downloaded archive SHA/CRC, all 120 counting identities and 240 rollback digest bindings verified. Healthy baselines 120/120 and controls 30/30 satisfy all audited contract metrics; all 50 policy-violation candidates blocked. Actual timeout after successful update (three HTTP attempts, two tool calls) restored full prior state and remained unevaluated. TF050 live protocol documented; no actual provider, cost or stochastic repeat evidence. Exact audit docs/audit/TF049_TF051_FINAL_RUNTIME_REVIEW.json. Tracker updated, frozen ledger unchanged, 116/342, 33 accepted. No merge or deployment.
+
+## TF052–054 model artifact and independent training reproduction candidate
+
+Adds digest-pinned canonical JSON model export/reload, 120 actual ASGI predictions after reload, independent standard-library dataset/split/preprocessing/250-epoch coefficient and validation-threshold reproduction, 13 quality negative controls, and fail-closed handling of unhashable malformed identity/date/label inputs. No pickle or production inference claim. CI pending; ledger unchanged.
