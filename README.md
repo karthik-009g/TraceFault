@@ -1,24 +1,68 @@
 # TraceFault V3 — AI-system reliability engineering
 
-**Status: development / G1 foundation. Not deployment ready.**
+**Development candidate, locally reproducible; public release BLOCKED.**
+The frozen ledger currently accepts 27/86 checkpoints (93/342 weighted points).
+See [status](docs/STATUS.md) and [release handoff](docs/release/FINAL_SPRINT_HANDOFF.md).
+Local runtime verification is broader than formal blueprint acceptance.
 
-TraceFault is being redesigned into an application-independent platform for evaluation, tracing, controlled fault injection, evaluator adequacy, diagnosis, replay and release regression across SQL, RAG, agents and Data/ML systems. The original AskData-specific AI Quality Suite is a historical migration baseline, not the architecture of the new core.
+TraceFault separates SUT execution, independent behavioral oracles, evaluator
+adequacy and controlled fault diagnosis. It contains four disposable synthetic
+reference labs (SQL, RAG, agents and Data/ML), a durable PostgreSQL/Redis control
+plane, a Next.js workbench and evidence-linked counterfactual replay.
 
-## Evidence integrity
+## Run locally
 
-The previous repository's report generator emitted scripted values and compared expected SQL to itself. Its client could also silently synthesize successful responses after transport failures. These defects were reproduced in the pinned legacy audit; they are not yet repaired by a V3 implementation.
+Prerequisites: Docker with Compose, Python 3.11, Node 22 and npm.
+Use a clean checkout of the engineering branch, not a production environment.
 
-- [Legacy report provenance](reports/PROVENANCE.json): four scripted JSON/HTML reports are LEGACY_SYNTHETIC; the historical pytest HTML artifact is LEGACY_RUNTIME_UNVERIFIED. None qualifies for V3 acceptance.
-- [Baseline audit](docs/audit/G0_BASELINE.md)
-- [Optional external integration audit](docs/audit/TF005_EXTERNAL_INTEGRATION.md)
-- [Original README and historical context](https://github.com/karthik-009g/TraceFault/blob/11ab67fefc43df537fd43de9f78e8fd97a5fed74/README.md) — historical claims, not verified V3 capabilities.
+    cd workbench
+    npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+    npm ci --ignore-scripts --no-audit --no-fund
+    npm run typecheck
+    npm run build
+    cd ..
+    python scripts/bootstrap_env.py
+    docker compose -f compose.yaml -f compose.workbench.yaml up --build -d --wait
+    docker compose exec api python -m tracefault.runtime doctor
+    docker compose exec api python -m tracefault.runtime demo-token
 
-Original report bytes remain accessible at the pinned historical revision and are linked by blob identity in the provenance manifest. No claim of measured model quality, complete safety, production defects or deployment readiness is made from these historical files.
+Open the configured loopback URL (default http://127.0.0.1:8000/workbench/).
+Paste the short-lived demo token. The workbench only dispatches a bounded
+two-case synthetic fixture profile; the four reference labs run separately.
+The API is bound to localhost; PostgreSQL, Redis and worker remain on the
+internal bridge. Do not expose this configuration publicly.
 
-The new core package is independently installable and does not depend on AskData. PostgreSQL metadata persistence and its initial migration are implemented; local JWT authentication and scoped project/tenant RBAC are implemented. Durable execution workers and explicit fixture/replay/live adapter contracts are implemented; domain labs and full application orchestration remain pending. No V3 release until all original blueprint gates have verified receipts.
+Reproduction drill (Linux, Docker and Node/Python prerequisites; uses disposable
+clone and Compose volumes): bash scripts/release_clean_clone.sh /tmp/tf-reproduction
 
-Dataset registry: sealed version and case records, canonical hashes, split checks, scoped reads and independent annotation provenance implemented at service level; see [TF011 design](docs/audit/TF011_DATASETS.md). Full UI and runtime integration remain pending.
+## Architecture and scope
 
-## Synthetic local startup
+- Core contracts, scoped JWT/RBAC, sealed datasets, fenced worker leases,
+  durable case records, traces, content-addressed artifacts.
+- SQL: disposable PostgreSQL, restricted readers, RLS, independent semantic
+  comparisons over three snapshots, witnessed mutation campaign.
+- RAG: versioned synthetic corpus, reference retrieval/generation, citation and
+  freshness checks, controlled mutation and candidate reranking.
+- Agent: disposable PostgreSQL tools, server-authorized effects, state/trajectory
+  oracle, confirmation and idempotency controls.
+- Data/ML: synthetic temporal/account-group isolation, train-only preprocessing,
+  logistic regression, validation threshold, metrics and perturbations.
+- Diagnosis: frozen stage artifacts, controlled substitutions, paired regression;
+  workbench reviewer-authorized fixture replays with release permanently blocked
+  for the local profile.
 
-Run `python scripts/bootstrap_env.py`, then `docker compose up --build -d --wait`. Check `docker compose exec api python -m tracefault.runtime doctor` and `docker compose exec api python -m tracefault.runtime status`. This is a foundation-only synthetic smoke run, not a production release. See [TF018 environment notes](docs/audit/TF018_ENVIRONMENT.md).
+## Verified evidence and limitations
+
+[Unified benchmark run](https://github.com/karthik-009g/TraceFault/actions/runs/49240779240):
+367 valid witnessed controlled faults and 130 healthy/equivalent controls,
+same revision. Not natural model accuracy or an independently hidden benchmark.
+68 domain family IDs have observed cases; original H01–10 and EXP01–08 remain
+unverified. [Clean-clone/security run](https://github.com/karthik-009g/TraceFault/actions/runs/49240916531):
+local reproduction and actual false-green defect/revert passed; remaining
+vulnerability findings block release. [Threat model](docs/release/THREAT_MODEL.md).
+
+No production deployment, provider billing/variance, independent human labels,
+complete PII/retention enforcement or release approval is established.
+The historical AskData-specific comparator and reports are retained as legacy
+evidence only, never as V3 ground truth. See [legacy provenance](reports/PROVENANCE.json)
+and [baseline audit](docs/audit/G0_BASELINE.md).

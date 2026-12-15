@@ -1,0 +1,42 @@
+{
+  "tested_sha": "5d350cc6194e95a6bc9ab7a6c734410ff7052360",
+  "run_id": 49240916531,
+  "security": {
+    "job_id": 151486947320,
+    "artifact_id": 16728768236,
+    "zip_sha256": "2e6f0dccc9b3fdb367dce598361f7c85e51e201e003ff3116eda0b0ac444b43a",
+    "summary_sha256": "0c8738e05abcf4bac8bdf0889f3794274dfa21d13cc10d05f82927ac8fb9b001",
+    "critical_records": 3,
+    "high_records": 190,
+    "app_critical": 0,
+    "source_critical": 0,
+    "source_secret_findings": 0,
+    "npm_audit_total": 0,
+    "release_status": "BLOCKED"
+  },
+  "reproduction": {
+    "job_id": 151486947641,
+    "artifact_id": 16729053920,
+    "zip_sha256": "f5d27662d5511cb3b3462e785fab67cb3fc69123773a0c8e27e7d1350035a1d3",
+    "defect_member_sha256": "717206cb3f528c0893c47f31ada991f84c82e8f2a0c4c466f6b0a2c03499d97c",
+    "baseline_exit": 0,
+    "mutant_exit": 1,
+    "restored_exit": 0,
+    "host_port": "127.0.0.1:18081",
+    "drift_paths": [
+      "workbench/next-env.d.ts",
+      "workbench/tsconfig.json"
+    ],
+    "conclusion": "success"
+  },
+  "ledger": {
+    "accepted": 27,
+    "weight": 93,
+    "total_weight": 342
+  },
+  "limitations": [
+    "Security scan completed, unresolved critical PostgreSQL/Redis findings remain.",
+    "Local disposable stack only; no staging or production approval.",
+    "No acceptance receipt added; sequential TF028 approval dependency remains."
+  ]
+}

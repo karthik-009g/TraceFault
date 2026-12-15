@@ -1,0 +1,52 @@
+name: TraceFault G3 — optional actual judge SDK contracts
+on:
+  push:
+    branches: [engineering/tracefault-v3]
+    paths:
+      - 'src/tracefault/evaluators/sdk_baselines.py'
+      - 'tests/optional/test_judge_sdks.py'
+      - '.github/workflows/tracefault-g3-judge-sdks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+      DEEPEVAL_DISABLE_TELEMETRY: "YES"
+      DEEPEVAL_UPDATE_WARNING_OPT_OUT: "YES"
+      CONFIDENT_API_KEY: ""
+      GROQ_API_KEY: ""
+      OPENAI_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Install separately pinned optional SDKs
+        run: |
+          set -euo pipefail
+          mkdir -p sdk-evidence
+          git rev-parse HEAD | tee sdk-evidence/tested-sha.txt
+          python -m venv /tmp/tf-sdk
+          /tmp/tf-sdk/bin/pip install --only-binary=:all: -r requirements.lock
+          /tmp/tf-sdk/bin/pip wheel --no-deps --no-build-isolation . -w /tmp/tf-sdk-wheels
+          /tmp/tf-sdk/bin/pip install --no-deps /tmp/tf-sdk-wheels/tracefault-*.whl
+          /tmp/tf-sdk/bin/pip install deepeval==3.7.7 groq==0.31.1
+          /tmp/tf-sdk/bin/pip check
+          /tmp/tf-sdk/bin/pip freeze > sdk-evidence/optional-environment.txt
+      - name: Verify SDK execution in a network namespace with loopback only
+        run: |
+          set -euo pipefail
+          # No external network, provider key or account can be used by the test.
+          sudo unshare --net bash -c 'set -e; ip link set lo up; exec runuser -u "$1" -- env HOME="$2" DEEPEVAL_TELEMETRY_OPT_OUT=YES DEEPEVAL_DISABLE_TELEMETRY=YES DEEPEVAL_UPDATE_WARNING_OPT_OUT=YES TRACEFAULT_SDK_EVIDENCE="$3/sdk-evidence/sdk-records.json" GITHUB_SHA="$4" /tmp/tf-sdk/bin/python -I -m unittest discover -s "$3/tests/optional" -p test_judge_sdks.py -v' _ "$(id -un)" "$HOME" "$GITHUB_WORKSPACE" "$GITHUB_SHA" 2>&1 | tee sdk-evidence/sdk-tests.txt
+      - name: Verify frozen ledger
+        run: python scripts/verify_blueprint_ledger.py --output sdk-evidence/progress.json | tee sdk-evidence/progress.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracefault-tf033-sdk-evidence
+          path: sdk-evidence/
+          if-no-files-found: error
