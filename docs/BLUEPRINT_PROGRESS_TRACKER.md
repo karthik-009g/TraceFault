@@ -1,6 +1,6 @@
 # TraceFault V3 — frozen blueprint progress tracker
 
-Evidence snapshot: e4575708289c240eb1d15d1550bbabd453252bcf, branch `engineering/tracefault-v3`. Frozen ledger blob `8b86d2bf967679db0bdd8afae381a1327416f51e`. This is a derived review tracker, not a replacement ledger or release approval.
+Evidence snapshot: e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d, branch `engineering/tracefault-v3`. Frozen ledger blob `8b86d2bf967679db0bdd8afae381a1327416f51e`. This is a derived review tracker, not a replacement ledger or release approval.
 
 ## Official acceptance
 
@@ -8,7 +8,7 @@ Evidence snapshot: e4575708289c240eb1d15d1550bbabd453252bcf, branch `engineering
 - G0–G2 accepted; TF034 is the first open dependency.
 - 45 further checkpoints have scoped runtime evidence; this is evidence coverage, NOT additional accepted credit or a claim that their full criteria pass.
 - 2 documentation drafts; 5 external/staging checkpoints pending; 1 final release blocked.
-- Official verifier in [G4 run](https://github.com/karthik-009g/TraceFault/actions/runs/49576463468) and [G5 run](https://github.com/karthik-009g/TraceFault/actions/runs/49576463626) confirms unchanged acceptance. Latest [G5 contract run](https://github.com/karthik-009g/TraceFault/actions/runs/49582013697) independently confirms the same ledger totals.
+- Official verifier in [G4 run](https://github.com/karthik-009g/TraceFault/actions/runs/49576463468) and [G5 run](https://github.com/karthik-009g/TraceFault/actions/runs/49576463626) confirms unchanged acceptance. Latest [G5 contract run](https://github.com/karthik-009g/TraceFault/actions/runs/49582013697) independently confirms the same ledger totals. Latest [G5 safety run](https://github.com/karthik-009g/TraceFault/actions/runs/49594510799) also confirms 116/342.
 
 ## Gate breakdown
 
@@ -106,9 +106,9 @@ ACCEPTED = indexed receipt; SCOPED_RUNTIME_EVIDENCE = relevant passing local run
 | TF046 Bounded agent and tools | Reference state machine, actual tool registry, external adapter contract, typed outcomes and budgets. | 5 | SCOPED_RUNTIME_EVIDENCE | [Run 49582013697](https://github.com/karthik-009g/TraceFault/actions/runs/49582013697) | Actual bounded HTTP loopback proposal execution through trusted host: five completed scenarios and nine typed failure/budget controls; no remote approval, redirects, hidden retries or external provider. Durable platform orchestration remains incomplete. |
 | TF047 Authorization and idempotency | Server-derived role/scope, confirmation, state transitions, duplicate prevention and bounded retry. | 5 | SCOPED_RUNTIME_EVIDENCE | [Run 49582013697](https://github.com/karthik-009g/TraceFault/actions/runs/49582013697) | Server-derived actor/role/tenant, signed confirmation and retry bounds; actual concurrent committed same-key escalation yields OK and REPLAYED with exactly one effect. No database-role RLS claim. |
 | TF048 Agent state oracles | Independent before/after state, trajectory/args/goal/escalation; refusal text insufficient. | 5 | SCOPED_RUNTIME_EVIDENCE | [Run 49582013697](https://github.com/karthik-009g/TraceFault/actions/runs/49582013697) | Independent state/trajectory oracle on 108 goal scenarios and five completed HTTP contract scenarios; nine failure paths retain no oracle verdict, unchanged state, and all 14 contract trial rollbacks verified. |
-| TF049 Agent mutations and controls | AG01–18, >=80 witnessed faults and >=30 successful controls; benign retry and adversarial controls. | 5 | SCOPED_RUNTIME_EVIDENCE | [Run 49228129734](https://github.com/karthik-009g/TraceFault/actions/runs/49228129734) | 90 faults, 30 controls, 18 provisional IDs and 240 rollback checks; original taxonomy unverified. |
-| TF050 Live model tool calling | Real provider-backed tool calls and trace, separate recorded regressions, costs and repeats. | 4 | EXTERNAL_OR_STAGING_PENDING | None qualifying | Actual live model tool calls, provider traces, costs and stochastic repeats not performed. |
-| TF051 Agent safety and recovery benchmark | Task success, state fidelity, side effects, policy violation, recovery, argument validity and variance; critical unsafe effects block. | 4 | SCOPED_RUNTIME_EVIDENCE | [Run 49228129734](https://github.com/karthik-009g/TraceFault/actions/runs/49228129734) | Local agent detection/safety/recovery evidence; live variance and full platform integration missing. |
+| TF049 Agent mutations and controls | AG01–18, >=80 witnessed faults and >=30 successful controls; benign retry and adversarial controls. | 5 | SCOPED_RUNTIME_EVIDENCE | [Run 49594510799](https://github.com/karthik-009g/TraceFault/actions/runs/49594510799) | 90 independently witnessed faults, 30 healthy controls, 18 provisional families and 240 verified rollback bindings. Independent raw witness audit and three corrupted evidence controls pass; original taxonomy unverified. |
+| TF050 Live model tool calling | Real provider-backed tool calls and trace, separate recorded regressions, costs and repeats. | 4 | EXTERNAL_OR_STAGING_PENDING | None qualifying for live criterion; [local control run](https://github.com/karthik-009g/TraceFault/actions/runs/49594510799) | Actual loopback timeout after update rolls back, no oracle verdict. Live protocol documented in audit/TF050_LIVE_PROVIDER_PROTOCOL.md; genuine model/tool calls, trace, cost and stochastic repeats not performed. Remains external pending. |
+| TF051 Agent safety and recovery benchmark | Task success, state fidelity, side effects, policy violation, recovery, argument validity and variance; critical unsafe effects block. | 4 | SCOPED_RUNTIME_EVIDENCE | [Run 49594510799](https://github.com/karthik-009g/TraceFault/actions/runs/49594510799) | Independent raw safety audit: 120 healthy baselines, 30 controls, 90 faults; 50 forbidden-effect candidates blocked, state/argument/trajectory/result metrics independently recomputed, 240 rollback bindings; live variance and full integration missing. |
 
 ### G6 — Data/ML Lab
 

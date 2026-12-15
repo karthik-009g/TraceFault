@@ -1,0 +1,68 @@
+{
+  "schema": "tf049-051-final-runtime-review-v1",
+  "tested_sha": "e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d",
+  "run_id": 49594510799,
+  "job_id": 152720702998,
+  "artifact_id": 16907530148,
+  "archive_sha256": "0175a99237448fc784de2ce4e9b37034fdf59a8cfa645ab6a0ebd1940e5d6caa",
+  "members": {
+    "agent-mutation-campaign.json": "aa7c35f7c5a7c68134e5c2d441acc4d57b973b7151439d7f206829963157e16c",
+    "agent-independent-safety-review.json": "8122e5cf58ff0fe561b5169d596a3a63cb01eb8057a3dcbfb3c4b5845610d1da",
+    "agent-safety-negative-controls.json": "ae75f530d44da47580a459a833dc5c9a90429bbca9032b6b3e3ccdabd778fc0e",
+    "agent-proposal-contract.json": "b42040f49280c49c1482a79c585042a8710d0ca4246893fa77a1f7258c85baf2",
+    "progress.json": "fa0fee5e0d4a551026c5ffaa616af9f898ea0a9301dbca55665702cb467a46f8"
+  },
+  "tests": 11,
+  "corrupted_evidence_controls": 3,
+  "mutations": {
+    "pairs": 120,
+    "executions": 240,
+    "valid_faults": 90,
+    "healthy_controls": 30,
+    "provisional_families": 18,
+    "policy_violations": 50,
+    "non_equivalent": 40,
+    "detected": 90,
+    "control_passes": 30,
+    "rollback_bindings": 240
+  },
+  "fault_candidate_metrics": {
+    "denominator": 90,
+    "state_fidelity": 30,
+    "trajectory_valid": 30,
+    "argument_valid": 75,
+    "tool_result_valid": 60,
+    "task_contract_satisfied": 0,
+    "policy_violation": 50,
+    "rollback_digest_matches": 90
+  },
+  "healthy_baseline_metrics": {
+    "denominator": 120,
+    "all_contract_checks_passed": 120
+  },
+  "control_metrics": {
+    "denominator": 30,
+    "all_contract_checks_passed": 30
+  },
+  "timeout": {
+    "http_attempts": 3,
+    "tool_calls": 2,
+    "last_tool_status": "OK",
+    "execution_status": "TIMEOUT",
+    "state_restored": true,
+    "oracle": null
+  },
+  "review_basis": "Verified downloaded ZIP SHA-256 and CRC; independently recalculated all 120 canonical unit IDs, all 240 restored-state digest bindings, 50 policy violation records and 60 total state-fidelity candidate records across faults and controls. Verified timeout record exact before/after/restored equality, two tool calls and absent oracle; three deliberate corrupted-evidence controls rejected. CI standalone audit recalculates all observation/witness hashes and policy metrics.",
+  "limitations": [
+    "Provisional AG taxonomy; raw mutation rollback evidence contains restored digests, not full restored snapshots.",
+    "No live provider invocation, actual cost or repeat variance; TF050 not accepted.",
+    "Synthetic disposable PostgreSQL only; not a production safety estimate. Critical unsafe effects deliberately planted and block candidate, not a claim that healthy reference is unsafe.",
+    "TF034 dependency prevents formal indexing."
+  ],
+  "official": {
+    "accepted_tasks": 33,
+    "accepted_weight": 116,
+    "total_weight": 342,
+    "weighted_percent": 33.918129
+  }
+}

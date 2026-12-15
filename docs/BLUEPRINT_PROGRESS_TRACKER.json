@@ -1,6 +1,6 @@
 {
   "schema": "tf-blueprint-tracker-v1",
-  "evidence_snapshot_sha": "e4575708289c240eb1d15d1550bbabd453252bcf",
+  "evidence_snapshot_sha": "e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d",
   "ledger_blob": "8b86d2bf967679db0bdd8afae381a1327416f51e",
   "official": {
     "accepted_tasks": 33,
@@ -1181,8 +1181,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49228129734,
-      "remaining": "90 faults, 30 controls, 18 provisional IDs and 240 rollback checks; original taxonomy unverified."
+      "run_id": 49594510799,
+      "remaining": "90 independently witnessed faults, 30 healthy controls, 18 provisional families and 240 verified rollback bindings. Independent raw witness audit and three corrupted evidence controls pass; original taxonomy unverified.",
+      "tested_sha": "e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d"
     },
     {
       "id": "TF050",
@@ -1201,7 +1202,9 @@
       "external_owner": true,
       "status": "EXTERNAL_OR_STAGING_PENDING",
       "run_id": null,
-      "remaining": "Actual live model tool calls, provider traces, costs and stochastic repeats not performed."
+      "remaining": "Actual loopback timeout after update rolls back, no oracle verdict. Live protocol documented in audit/TF050_LIVE_PROVIDER_PROTOCOL.md; genuine model/tool calls, trace, cost and stochastic repeats not performed. Remains external pending.",
+      "supporting_control_run_id": 49594510799,
+      "supporting_control_tested_sha": "e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d"
     },
     {
       "id": "TF051",
@@ -1219,8 +1222,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49228129734,
-      "remaining": "Local agent detection/safety/recovery evidence; live variance and full platform integration missing."
+      "run_id": 49594510799,
+      "remaining": "Independent raw safety audit: 120 healthy baselines, 30 controls, 90 faults; 50 forbidden-effect candidates blocked, state/argument/trajectory/result metrics independently recomputed, 240 rollback bindings; live variance and full integration missing.",
+      "tested_sha": "e758d6d20cd7cadad5c341c87debe0b8fdaf4e8d"
     },
     {
       "id": "TF052",
