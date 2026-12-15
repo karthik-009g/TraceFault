@@ -1,0 +1,12 @@
+test_actual_historical_comparator_misses_inverted_operator (test_advisory_baselines.BaselineTests.test_actual_historical_comparator_misses_inverted_operator) ... legacy_comparator_inverted_operator_score=1.0 advisory_only=true
+ok
+test_deepeval_failed_metric_cannot_be_green (test_advisory_baselines.BaselineTests.test_deepeval_failed_metric_cannot_be_green) ... ok
+test_groq_and_deepeval_scores_remain_uncertain (test_advisory_baselines.BaselineTests.test_groq_and_deepeval_scores_remain_uncertain) ... ok
+test_judge_version_includes_model_and_rubric (test_advisory_baselines.BaselineTests.test_judge_version_includes_model_and_rubric) ... ok
+test_malformed_wrong_model_truncated_and_duplicate_json_fail_closed (test_advisory_baselines.BaselineTests.test_malformed_wrong_model_truncated_and_duplicate_json_fail_closed) ... ok
+test_provider_and_dependency_failures_explicit (test_advisory_baselines.BaselineTests.test_provider_and_dependency_failures_explicit) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.023s
+
+OK

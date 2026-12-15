@@ -1,0 +1,46 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF033",
+  "criterion": "Legacy only as comparator; DeepEval/Groq explicit uncertain evaluators and failures.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "acceptance_status": "CANDIDATE_NOT_INDEXED",
+  "requires_owner_approval": "TF028_PROVISIONAL_SECTION4_SPECIFICATION",
+  "tested_sha": "8b72c01333300f66bdd55a638db3bd7348beabae",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 49553104836,
+    "job_id": 152572378586,
+    "workflow_conclusion": "success",
+    "command": "sudo unshare --net bash -c (loopback-only, unprivileged runuser) /tmp/tf-sdk/bin/python -P -m unittest discover -s \"$GITHUB_WORKSPACE/tests/optional\" -p test_judge_sdks.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Actual DeepEval 3.7.7 GEval with controlled custom model and actual Groq 0.31.1 SDK HTTP loopback requests; two completed scores 0.8 remained INCONCLUSIVE.",
+      "Six failure observations (timeout, authentication, rate limit, unavailable twice, malformed/truncated response) remained ERROR/NOT_EVALUATED with no metric; all eight case digests match.",
+      "Separate pinned historical comparator test at e85a92d, run 48755253401/job 149880921992, actual inverted-operator structural score 1.0 remained INCONCLUSIVE; comparator never gates semantic truth."
+    ],
+    "evidence_files": [
+      {
+        "path": "docs/receipt_candidates/evidence/sdk-tests.txt",
+        "sha256": "beb77993334cd4ac614d0831117f044b7d15d16675149361c67c865a9b106f28"
+      },
+      {
+        "path": "docs/receipt_candidates/evidence/advisory-baseline-tests.txt",
+        "sha256": "3c85e39cce1d0af62fdd51e12d33e06ba86fe896ffe23ecd6f25e0eaeced21f3"
+      }
+    ],
+    "artifact": {
+      "id": 16883824562,
+      "size_bytes": 4201,
+      "github_reported_zip_digest": "sha256:57ff2d283a0d3e1a0b515eb0fafd8e7f11b99d57e2aaa21fa1ebc48eb1d2aaba",
+      "independently_verified_zip_sha256": "57ff2d283a0d3e1a0b515eb0fafd8e7f11b99d57e2aaa21fa1ebc48eb1d2aaba"
+    }
+  },
+  "review_basis": "Independently hashed downloaded SDK ZIP and its raw members, recomputed case SHA-256, checked all eight actual assessment records and explicit no-provider provenance. Historical comparator verified in run 48755253401 and reviewed in docs/audit/TF031_TF033_RUNTIME_REVIEW.json.",
+  "limitations": [
+    "Actual SDK/library execution with controlled model and HTTP loopback only; genuine Groq provider calls, provider cost/variance and human calibration explicitly not performed (TF034/TF077).",
+    "Separate source-level optional environment due incompatible OpenTelemetry dependency graph; production lock unchanged.",
+    "Depends on TF028–032 chain; owner approval of provisional TF028 mapping and receipt review required before indexing."
+  ]
+}

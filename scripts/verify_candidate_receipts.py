@@ -12,7 +12,7 @@ def main():
     verified=verify_receipts(ROOT,ledger,index)
     hypothetical=copy.deepcopy(index)
     pending=[]
-    for tid in ("TF028","TF029","TF030","TF031","TF032"):
+    for tid in ("TF028","TF029","TF030","TF031","TF032","TF033"):
         path="docs/receipt_candidates/"+tid+".json";raw=(ROOT/path).read_bytes();r=json.loads(raw)
         require(r["checkpoint"]==tid and r["acceptance_status"]=="CANDIDATE_NOT_INDEXED","not a candidate")
         require(r["requires_owner_approval"]=="TF028_PROVISIONAL_SECTION4_SPECIFICATION","approval barrier missing")

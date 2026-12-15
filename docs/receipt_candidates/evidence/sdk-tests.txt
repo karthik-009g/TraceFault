@@ -1,0 +1,9 @@
+test_actual_deepeval_metric_controlled_model (test_judge_sdks.SDKTests.test_actual_deepeval_metric_controlled_model) ... 
+
+ok
+test_actual_groq_sdk_loopback (test_judge_sdks.SDKTests.test_actual_groq_sdk_loopback) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.647s
+
+OK

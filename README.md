@@ -64,5 +64,6 @@ vulnerability findings block release. [Threat model](docs/release/THREAT_MODEL.m
 No production deployment, provider billing/variance, independent human labels,
 complete PII/retention enforcement or release approval is established.
 The historical AskData-specific comparator and reports are retained as legacy
-evidence only, never as V3 ground truth. See [legacy provenance](reports/PROVENANCE.json)
+evidence only, never as V3 ground truth. Four scripted reports are
+`LEGACY_SYNTHETIC`; the historical pytest HTML is `LEGACY_RUNTIME_UNVERIFIED`. See [legacy provenance](reports/PROVENANCE.json)
 and [baseline audit](docs/audit/G0_BASELINE.md).

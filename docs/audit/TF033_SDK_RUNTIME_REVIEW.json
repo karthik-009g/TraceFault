@@ -1,0 +1,23 @@
+{
+  "checkpoint": "TF033",
+  "tested_sha": "8b72c01333300f66bdd55a638db3bd7348beabae",
+  "run_id": 49553104836,
+  "job_id": 152572378586,
+  "conclusion": "success",
+  "artifact_id": 16883824562,
+  "zip_sha256": "57ff2d283a0d3e1a0b515eb0fafd8e7f11b99d57e2aaa21fa1ebc48eb1d2aaba",
+  "sdk_records_sha256": "b6a11e9409a7b349308a440ef51119eaf0d8a2ec1e5958770fbcf924ebe3781d",
+  "environment_sha256": "49e07cfb20065d91a6f6a7d7d0ec0189894c33d622d69a5c73d63b7269ab4e1a",
+  "tests_sha256": "beb77993334cd4ac614d0831117f044b7d15d16675149361c67c865a9b106f28",
+  "versions": {
+    "deepeval": "3.7.7",
+    "groq": "0.31.1"
+  },
+  "tests": 2,
+  "records": 8,
+  "completed_advisory": 2,
+  "explicit_failures": 6,
+  "case_sha256": "89755014fc1b37ca4feb6c079892938c214695920ba9e72fdd72c1b75330092e",
+  "review_basis": "Actual installed optional SDKs invoked in isolated loopback-only namespace, controlled custom model and real local HTTP. Independently recomputed archive/member/case hashes and all eight assessment statuses. Two 0.8 scores stayed INCONCLUSIVE and six errors carried no score. No live provider invocation or human calibration.",
+  "acceptance": "CANDIDATE_NOT_INDEXED"
+}
