@@ -1,0 +1,41 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF028",
+  "criterion": "Seven section-4 proof cases, real PostgreSQL, wrong HTTP200 fails, unavailable live error; exact evidence.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "acceptance_status": "REVIEWED_AND_INDEXED",
+  "tested_sha": "f45f2a78bac2ef25e67e26a0af576f4f61de805a",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48743173912,
+    "job_id": 149840183063,
+    "workflow_conclusion": "success",
+    "command": "\"$SQL_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sql_adapters.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Ten adapter tests; seven proposed proof groups, 19 records, 16 HTTP 200 responses.",
+      "Two wrong HTTP 200 controls failed; two actual restricted writes denied SQLSTATE 25006; connection refusal SUT_UNAVAILABLE, oracle not called; protected state unchanged."
+    ],
+    "evidence_files": [
+      {
+        "path": "docs/receipt_candidates/evidence/sql-adapter-tests.txt",
+        "sha256": "cfd58c65337999481b5b76349511caf5eeda33a44c2f75656955e6bf593d1ada"
+      }
+    ],
+    "artifact": {
+      "id": 16500023526,
+      "size_bytes": 163151,
+      "github_reported_zip_digest": "sha256:9d367f689a0ccffd45760a8ecb8eb5fcb9909502ee514501751e7a8a72e4dd3d",
+      "independently_verified_zip_sha256": "9d367f689a0ccffd45760a8ecb8eb5fcb9909502ee514501751e7a8a72e4dd3d"
+    }
+  },
+  "review_basis": "Independent ZIP/member hash review and 19 raw records inspected, docs/audit/TF028_RUNTIME_REVIEW.json.",
+  "limitations": [
+    "Exact original section-4 proof wording unavailable; owner approved the reconstructed operational specification; historical equivalence not claimed.",
+    "Controlled HTTP simulator and real disposable PostgreSQL; no external AskData/provider claim.",
+    "Raw archive finite Actions retention; exact test log preserved."
+  ],
+  "owner_approval_reference": "docs/audit/TF028_OWNER_APPROVAL.json"
+}

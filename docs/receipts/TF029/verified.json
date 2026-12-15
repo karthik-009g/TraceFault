@@ -1,0 +1,40 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF029",
+  "criterion": "Typed operators, stages, versions, preconditions, transformation, risk, recovery, deterministic seeds.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "acceptance_status": "REVIEWED_AND_INDEXED",
+  "tested_sha": "9db69816ba70f2f8581cf7cfcd4b2f60c31b712f",
+  "verification": {
+    "mode": "AUDIT",
+    "workflow_run_id": 48743885247,
+    "job_id": 149842580816,
+    "workflow_conclusion": "success",
+    "command": "python -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/unit\" -p test_fault_registry.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Ten actual registry tests passed.",
+      "20 registered SQL family operators, deterministic selection independent of registration order; exact versions/preconditions, immutable transformations, risk/recovery and tamper rejection."
+    ],
+    "evidence_files": [
+      {
+        "path": "docs/receipt_candidates/evidence/registry-tests.txt",
+        "sha256": "3273d0c29ddeadfdefeb0412465086be09de19f09045f3dcccdca8eb10cf472e"
+      }
+    ],
+    "artifact": {
+      "id": 16500395937,
+      "size_bytes": 1485,
+      "github_reported_zip_digest": "sha256:bf14f59aa4108a246cc2ef8f8b2e86527a9baf6da350b0facf1848f9bac39c23",
+      "independently_verified_zip_sha256": "bf14f59aa4108a246cc2ef8f8b2e86527a9baf6da350b0facf1848f9bac39c23"
+    }
+  },
+  "review_basis": "Exact downloaded ZIP and log independently hashed, docs/audit/TF029_RUNTIME_REVIEW.json.",
+  "limitations": [
+    "TF028 dependency satisfied through owner-approved reconstruction.",
+    "Planning is not execution or validity proof; later domain registrations separately tested."
+  ],
+  "owner_approval_reference": "docs/audit/TF028_OWNER_APPROVAL.json"
+}

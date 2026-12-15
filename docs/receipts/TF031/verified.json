@@ -1,0 +1,44 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF031",
+  "criterion": "Versioned operators/stages/cases/seed/budgets/policy, mutation lineage and observed effects.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "acceptance_status": "REVIEWED_AND_INDEXED",
+  "tested_sha": "16e9fcd5ee2a672277d2d06a8d7876c5cbbce770",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48754525346,
+    "job_id": 149878447692,
+    "workflow_conclusion": "success",
+    "command": "\"$SQL_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sql_mutations.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Versioned manifest/plan and required label/allowed-effect policy replay; five plan identities, 13 probes, 26 raw observations independently reconstructed.",
+      "Pinned replay bundle digest 9529380c3cc6110d99cc92548b0b069baaa972d4f3ab0d636808e0ad462b796e; manifest and witness digests verified."
+    ],
+    "evidence_files": [
+      {
+        "path": "docs/receipt_candidates/evidence/sql-mutation-tests.txt",
+        "sha256": "8795e89edbe82d3d4c85d2de49260752f82f83a32fd982ba6cfa25b4192c8126"
+      },
+      {
+        "path": "docs/receipt_candidates/evidence/fault-campaign-replay.sha256",
+        "sha256": "3bc6af0d5c877c805ae30bffd72a58c00bdd30a9e9d19905ea0d90819211e197"
+      }
+    ],
+    "artifact": {
+      "id": 16505520028,
+      "size_bytes": 171516,
+      "github_reported_zip_digest": "sha256:ded70b456ad1954d4329c99031b95a78462855d692aa316b258785d2b9dd1373",
+      "independently_verified_zip_sha256": "ded70b456ad1954d4329c99031b95a78462855d692aa316b258785d2b9dd1373"
+    }
+  },
+  "review_basis": "Independent standard-library replay review, docs/audit/TF031_TF033_RUNTIME_REVIEW.json.",
+  "limitations": [
+    "Cooperative elapsed budget, trusted observer and scope-limited evidence; no historical registry source equivalence beyond recorded plan lineage.",
+    "Preceding dependency chain accepted; raw archive finite retention."
+  ],
+  "owner_approval_reference": "docs/audit/TF028_OWNER_APPROVAL.json"
+}

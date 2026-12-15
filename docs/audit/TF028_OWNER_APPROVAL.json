@@ -1,0 +1,18 @@
+{
+  "schema": "tf-owner-proof-approval-v1",
+  "approval_text": "I approve the seven reconstructed TF028 proof groups as the operational specification, without claiming original historical equivalence. Preserve the frozen ledger, review and accept TF028–TF033 where all criteria are satisfied, and continue maximizing verified blueprint completion.",
+  "specification_path": "docs/audit/TF028_PROOF_RECOVERY.md",
+  "specification_git_blob": "4ca125c942467565764a589c286255443e8f5253",
+  "approved_groups": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07"
+  ],
+  "historical_equivalence_claimed": false,
+  "scope": "OWNER_APPROVAL_IN_CURRENT_CHAT; NOT INDEPENDENT_HUMAN_CALIBRATION_OR_RELEASE_APPROVAL",
+  "ledger_blob": "8b86d2bf967679db0bdd8afae381a1327416f51e"
+}

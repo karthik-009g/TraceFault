@@ -339,6 +339,84 @@
       "format": "v1",
       "decision": "VERIFIED",
       "review_basis": "Exact successful PostgreSQL run and tested SHA; independently downloaded and hashed ZIP and reviewed 191 candidate records, 127 unique witnessed valid faults, 40 healthy controls, 20 family self-tests, 1407 identity records and unchanged protected state; RLS both tenants, denials excluded. Raw ZIP Actions retention limitation recorded."
+    },
+    {
+      "path": "docs/receipts/TF028/verified.json",
+      "blob": "fd8a9762deb99586398053ad99ed798c24c51298",
+      "tasks": [
+        "TF028"
+      ],
+      "sha": "f45f2a78bac2ef25e67e26a0af576f4f61de805a",
+      "run": 48743173912,
+      "job": 149840183063,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "19 raw records and seven proof groups. Actual successful job and matching artifact identity/digest rechecked; six-receipt integrity dry-run 49553512604 passed. Explicit owner-approved TF028 operational specification recorded; no historical equivalence or external calibration claimed."
+    },
+    {
+      "path": "docs/receipts/TF029/verified.json",
+      "blob": "5d33a534f7c0f988377ae740cb62e116897f87f1",
+      "tasks": [
+        "TF029"
+      ],
+      "sha": "9db69816ba70f2f8581cf7cfcd4b2f60c31b712f",
+      "run": 48743885247,
+      "job": 149842580816,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "10 registry tests. Actual successful job and matching artifact identity/digest rechecked; six-receipt integrity dry-run 49553512604 passed. Explicit owner-approved TF028 operational specification recorded; no historical equivalence or external calibration claimed."
+    },
+    {
+      "path": "docs/receipts/TF030/verified.json",
+      "blob": "dd4373fff4929181b285eae8c0f2e75e97246fcb",
+      "tasks": [
+        "TF030"
+      ],
+      "sha": "16e9fcd5ee2a672277d2d06a8d7876c5cbbce770",
+      "run": 48754525346,
+      "job": 149878447692,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "five witnessed validity categories. Actual successful job and matching artifact identity/digest rechecked; six-receipt integrity dry-run 49553512604 passed. Explicit owner-approved TF028 operational specification recorded; no historical equivalence or external calibration claimed."
+    },
+    {
+      "path": "docs/receipts/TF031/verified.json",
+      "blob": "64da3d6e99b85708573bb7b67621a969887cd6ab",
+      "tasks": [
+        "TF031"
+      ],
+      "sha": "16e9fcd5ee2a672277d2d06a8d7876c5cbbce770",
+      "run": 48754525346,
+      "job": 149878447692,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "five plans and 26 replay observations. Actual successful job and matching artifact identity/digest rechecked; six-receipt integrity dry-run 49553512604 passed. Explicit owner-approved TF028 operational specification recorded; no historical equivalence or external calibration claimed."
+    },
+    {
+      "path": "docs/receipts/TF032/verified.json",
+      "blob": "8e2704af8c0af50e37a1258b28b8caea1503970f",
+      "tasks": [
+        "TF032"
+      ],
+      "sha": "e85a92d8e7cb2cae80e6c674f6e22663e2087c1b",
+      "run": 48755253401,
+      "job": 149880921992,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "12 replay/evaluator tests and later stale-evidence fix. Actual successful job and matching artifact identity/digest rechecked; six-receipt integrity dry-run 49553512604 passed. Explicit owner-approved TF028 operational specification recorded; no historical equivalence or external calibration claimed."
+    },
+    {
+      "path": "docs/receipts/TF033/verified.json",
+      "blob": "3aa085c9d276d1bc75eb0c4e74013a6120670dc1",
+      "tasks": [
+        "TF033"
+      ],
+      "sha": "8b72c01333300f66bdd55a638db3bd7348beabae",
+      "run": 49553104836,
+      "job": 152572378586,
+      "format": "v1",
+      "decision": "VERIFIED",
+      "review_basis": "actual optional SDK loopback and historical comparator evidence. Actual successful job and matching artifact identity/digest rechecked; six-receipt integrity dry-run 49553512604 passed. Explicit owner-approved TF028 operational specification recorded; no historical equivalence or external calibration claimed."
     }
   ],
   "note": "TF027 mutation campaign evidence independently reviewed; frozen ledger derives progress. Raw campaign ZIP still requires durable archive."

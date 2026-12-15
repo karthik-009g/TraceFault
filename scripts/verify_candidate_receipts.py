@@ -25,7 +25,7 @@ def main():
     candidate=verify_receipts(ROOT,ledger,hypothetical)
     require(official_path.read_bytes()==before,"official index changed")
     report={"official":progress(ledger,verified),"hypothetical_if_owner_approves_and_reviews_index":progress(ledger,candidate),
-            "pending":pending,"owner_approval_recorded":False,"index_mutated":False,
+            "pending":pending,"owner_approval_recorded":(ROOT/"docs/audit/TF028_OWNER_APPROVAL.json").is_file(),"index_mutated":False,
             "scope":"INTEGRITY_DRY_RUN_NOT_ACCEPTANCE","release_eligible":False}
     print(json.dumps(report,sort_keys=True))
     if a.output:a.output.write_text(json.dumps(report,indent=2)+"\n")

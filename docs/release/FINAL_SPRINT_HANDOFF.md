@@ -110,3 +110,7 @@ main, tag or publicly deploy from this handoff.
 ## Final-sprint acceptance candidates
 
 TF028–033 exact runtime receipt candidates are preserved under docs/receipt_candidates/. Run `python scripts/verify_candidate_receipts.py` for a hypothetical integrity dry-run. It does not update the official index. The six candidates represent 23 weighted points; if the owner explicitly approves the reconstructed TF028 proof mapping and the receipts are reviewed/indexed, the contiguous chain can reach TF033 (116/342, 33.918129%). TF034 independently human-labeled blind calibration remains the next external blocker. Actual optional DeepEval/Groq integration evidence: run 49553104836 / artifact 16883824562, controlled model/loopback only; real provider calls remain TF077.
+
+## Owner approval and acceptance update
+
+The owner approved the seven reconstructed TF028 groups, without claiming historical equivalence. See docs/audit/TF028_OWNER_APPROVAL.json. TF028–033 indexed after runtime and dry-run review. Expected official ledger 116/342, 33 checkpoints; verify via scripts/verify_blueprint_ledger.py. TF034 actual independent human calibration remains the next sequential dependency.

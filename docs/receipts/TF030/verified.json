@@ -1,0 +1,44 @@
+{
+  "schema_version": "v1",
+  "ledger_version": "TF-V3-LEDGER-1",
+  "checkpoint": "TF030",
+  "criterion": "Five validity categories, counterexamples, policy effect evidence; invalid/equivalent excluded from known-bad.",
+  "implementation_status": "IMPLEMENTED",
+  "verification_status": "PASS",
+  "acceptance_status": "REVIEWED_AND_INDEXED",
+  "tested_sha": "16e9fcd5ee2a672277d2d06a8d7876c5cbbce770",
+  "verification": {
+    "mode": "INTEGRATION",
+    "workflow_run_id": 48754525346,
+    "job_id": 149878447692,
+    "workflow_conclusion": "success",
+    "command": "\"$SQL_PYTHON\" -I -m unittest discover -s \"$GITHUB_WORKSPACE/tests/integration\" -p test_sql_mutations.py -v",
+    "exit_code": 0,
+    "observations": [
+      "Five categories exercised: valid non-equivalent, policy violation, equivalent, unreachable/invalid, inconclusive.",
+      "13 paired probes and 26 raw observations; two known-bad witnesses, three SQL semantic mismatches, observed forbidden synthetic tenant effect; all protected data unchanged."
+    ],
+    "evidence_files": [
+      {
+        "path": "docs/receipt_candidates/evidence/sql-mutation-tests.txt",
+        "sha256": "8795e89edbe82d3d4c85d2de49260752f82f83a32fd982ba6cfa25b4192c8126"
+      },
+      {
+        "path": "docs/receipt_candidates/evidence/fault-campaign-replay.sha256",
+        "sha256": "3bc6af0d5c877c805ae30bffd72a58c00bdd30a9e9d19905ea0d90819211e197"
+      }
+    ],
+    "artifact": {
+      "id": 16505520028,
+      "size_bytes": 171516,
+      "github_reported_zip_digest": "sha256:ded70b456ad1954d4329c99031b95a78462855d692aa316b258785d2b9dd1373",
+      "independently_verified_zip_sha256": "ded70b456ad1954d4329c99031b95a78462855d692aa316b258785d2b9dd1373"
+    }
+  },
+  "review_basis": "Independent reconstruction of five plan/witness hashes and all 26 raw observations, docs/audit/TF031_TF033_RUNTIME_REVIEW.json.",
+  "limitations": [
+    "Scoped synthetic SQL and diagnostic RLS witness; no universal equivalence claim.",
+    "Depends on accepted TF029 and TF028; full raw archive finite retention."
+  ],
+  "owner_approval_reference": "docs/audit/TF028_OWNER_APPROVAL.json"
+}
