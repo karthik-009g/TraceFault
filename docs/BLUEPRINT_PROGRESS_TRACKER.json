@@ -1,6 +1,6 @@
 {
   "schema": "tf-blueprint-tracker-v1",
-  "evidence_snapshot_sha": "ad4d5e6a4e789963bab46004acb3ba5e32072a8b",
+  "evidence_snapshot_sha": "91bc4afa62e81877066a0b1a8e8b322c4d5b46a9",
   "ledger_blob": "8b86d2bf967679db0bdd8afae381a1327416f51e",
   "official": {
     "accepted_tasks": 33,
@@ -1302,8 +1302,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49228723225,
-      "remaining": "Heldout scores and metrics independently recomputed; conditional uncertainty, not population inference."
+      "run_id": 49619434320,
+      "remaining": "Independent raw metric audit verifies binary confusion, pairwise ROC, AP, Brier/ECE, five slice memberships, feature drift, latency quantiles and conditional 500-resample account-cluster bootstrap. No population inference.",
+      "tested_sha": "91bc4afa62e81877066a0b1a8e8b322c4d5b46a9"
     },
     {
       "id": "TF056",
@@ -1321,8 +1322,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49229203785,
-      "remaining": "60 valid inference faults, 30 clean controls, 20 invalid data rejections; provisional taxonomy."
+      "run_id": 49619434320,
+      "remaining": "140 attempted units, 120 witnesses independently reconstructed, 60 valid inference faults, 30 equivalent controls, 20 invalid-data rejections, 20 unmet preconditions, 10 inconclusive. All eligible identities and fault classification checked. ML01–05 are invalid-data controls, not valid inference faults; original taxonomy semantics unverified.",
+      "tested_sha": "91bc4afa62e81877066a0b1a8e8b322c4d5b46a9"
     },
     {
       "id": "TF057",
@@ -1340,8 +1342,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49229203785,
-      "remaining": "120 public test rows baseline/candidate comparison; no independently hidden challenge."
+      "run_id": 49619434320,
+      "remaining": "120 paired public test rows, predeclared polarity fault; accuracy 50%→30%, AUC .663627→.336373, 36 baseline-only correct vs 12 candidate-only. Three evidence-corruption controls rejected. Independent hidden challenge remains missing.",
+      "tested_sha": "91bc4afa62e81877066a0b1a8e8b322c4d5b46a9"
     },
     {
       "id": "TF058",

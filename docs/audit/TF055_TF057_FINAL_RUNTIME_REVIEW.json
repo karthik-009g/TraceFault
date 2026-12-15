@@ -1,0 +1,99 @@
+{
+  "schema": "tf055-057-final-runtime-review-v1",
+  "tested_sha": "91bc4afa62e81877066a0b1a8e8b322c4d5b46a9",
+  "run_id": 49619434320,
+  "job_id": 152810359139,
+  "conclusion": "success",
+  "artifact_id": 16916313370,
+  "archive_sha256": "031708fd713632d5344b07e0c20b00a4c978c7d98d043254e8601d162031d50c",
+  "archive_size": 83804,
+  "archive_independently_rehashed": true,
+  "zip_crc_verified": true,
+  "member_sha256": {
+    "ml-independent-metrics-review.json": "d34c67614f0180992efe6060f5ba61cdb34ff58823f19f96cbfcd640c03807da",
+    "ml-metrics-negative-controls.json": "2a6198b07909cb128f053d3196ac66133e861d45e18660d14045ddf088006ada",
+    "ml-benchmark.json": "70c8e5f8a2801c72f51edcf5a68bd898534a44cf7cd8c856b9debb03f60e0b34",
+    "ml-mutation-campaign.json": "0569abbc1024c676391dd717574a1ce5a41cb48a1bf1d9faebd5c6cf92d5c6c9",
+    "ml-paired-benchmark.json": "5a6af2c5a08aeeceb2b2a11b32a80067cb8cb46a8781f421818ffad9b2990636",
+    "progress.json": "fa0fee5e0d4a551026c5ffaa616af9f898ea0a9301dbca55665702cb467a46f8"
+  },
+  "tests": 11,
+  "negative_controls": 3,
+  "mutations": {
+    "attempts": 140,
+    "witnesses": 120,
+    "valid_faults": 60,
+    "equivalent_controls": 30,
+    "invalid_data": 20,
+    "unmet_preconditions": 20,
+    "inconclusive": 10,
+    "false_alarms": 0,
+    "fault_correctness_directions": {
+      "degraded": 18,
+      "improved": 12,
+      "unchanged_correctness": 30
+    }
+  },
+  "paired": {
+    "rows": 120,
+    "baseline_only": 36,
+    "candidate_only": 12,
+    "both_correct": 24,
+    "both_wrong": 48,
+    "baseline_accuracy": 0.5,
+    "candidate_accuracy": 0.3,
+    "baseline_auc": 0.6636274829045914,
+    "candidate_auc": 0.33637251709540866,
+    "baseline_ap": 0.5033785833143555,
+    "candidate_ap": 0.23423085188521553,
+    "baseline_brier": 0.20021457047266805,
+    "candidate_brier": 0.41708016028852996,
+    "baseline_ece": 0.11799167092210189,
+    "candidate_ece": 0.44599565755753195,
+    "baseline_recall": 0.7027027027027027,
+    "candidate_recall": 0.9459459459459459,
+    "conditional_baseline_accuracy_interval": [
+      0.425,
+      0.5666666666666667
+    ],
+    "clusters": 10,
+    "resamples": 500,
+    "latency_ns": {
+      "p50": 56806,
+      "p95": 73718
+    }
+  },
+  "previous_archive_followup": {
+    "checkpoint_range": "TF052–054",
+    "artifact_id": 16914099387,
+    "sha256": "061a4cee7604602f279496d6e8537821bd9da4daf6322ae7e80007c9c62419f2",
+    "archive_independently_rehashed": true,
+    "zip_crc_verified": true
+  },
+  "review_basis": "Actual successful workflow. Independent CI verifier recalculates all raw metrics, all 120 observation/witness records and candidate perturbation effects, counting identities, paired labels, and rejects three deliberately altered copies. Downloaded archive SHA and CRC independently verified locally; local recomputation of baseline pairwise ROC-AUC, all 110 eligible distinct identities, all 140 classifications, fault correctness directions and all 120 paired correctness cells agrees.",
+  "limitations": [
+    "Public synthetic dataset; uncertainty is conditional, not population inference.",
+    "ML01–05 cover invalid input quality controls rather than eligible inference faults; original taxonomy definitions unavailable.",
+    "Precondition and inconclusive units excluded; no independent hidden challenge.",
+    "Official frozen dependency chain blocks acceptance after TF033; no deployment."
+  ],
+  "official": {
+    "verified_tasks": 33,
+    "verified_weight": 116,
+    "total_weight": 342,
+    "total_tasks": 86,
+    "weighted_verification_percent": 33.918129,
+    "accepted_gates": [
+      "G0",
+      "G1",
+      "G2"
+    ],
+    "release_criteria_task_coverage": [
+      "AC02",
+      "AC03",
+      "AC04",
+      "AC07"
+    ],
+    "deployment_ready": false
+  }
+}
