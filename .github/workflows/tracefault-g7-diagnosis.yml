@@ -9,6 +9,9 @@ on:
       - 'src/tracefault/agent_lab/**'
       - 'src/tracefault/ml_lab/**'
       - 'tests/integration/test_diagnosis.py'
+      - 'tests/unit/test_diagnosis_guards.py'
+      - 'scripts/review_diagnosis_lineage.py'
+      - 'scripts/review_diagnosis_negative.py'
       - 'tests/unit/test_diagnosis_experiments.py'
       - 'requirements.lock'
       - 'pyproject.toml'
@@ -65,6 +68,12 @@ jobs:
         run: |
           set -euo pipefail
           python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_diagnosis_experiments.py -v 2>&1 | tee diagnosis-evidence/experiments-tests.txt
+      - name: Verify trace, reviewer and replay controls; independently audit lineage
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -s "$GITHUB_WORKSPACE/tests/unit" -p test_diagnosis_guards.py -v 2>&1 | tee diagnosis-evidence/replay-guards.txt
+          python scripts/review_diagnosis_lineage.py diagnosis-evidence | tee diagnosis-evidence/independent-review.txt
+          python scripts/review_diagnosis_negative.py diagnosis-evidence | tee diagnosis-evidence/negative-controls.txt
       - name: Verify frozen ledger
         run: |
           set -euo pipefail

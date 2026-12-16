@@ -159,7 +159,7 @@ class CrossDomainTests(unittest.TestCase):
         return "ml-replay",snap,artifacts,execute
 
     def test_actual_four_domain_interventions(self):
-        reports=[]
+        reports=[];rejections=[]
         for factory in (self.sql_test,self.rag_test,self.agent_test,self.ml_test):
             test_id,snap,artifacts,execute=factory()
             s=snap();bad,good,negative=artifacts
@@ -173,6 +173,8 @@ class CrossDomainTests(unittest.TestCase):
                     "Replace exactly one registered stage artifact","Synthetic controlled reference only")
                 rejected=inv.investigate(h,Review("synthetic-reviewer",h.sha256,False),s,baseline,bad,replacement)
                 self.assertEqual((rejected["classification"],rejected["replays"]),("REVIEWER_REJECTED",0))
+                rejections.append({"hypothesis_sha256":h.sha256,"result":rejected})
+                with self.assertRaises(ValueError):inv.investigate(h,Review("SYNTHETIC-AUTHOR",h.sha256,True),s,baseline,bad,replacement)
                 report=inv.investigate(h,Review("synthetic-reviewer",h.sha256,True),s,baseline,bad,replacement)
                 self.assertEqual(report["classification"],"INTERVENTION_SUPPORTED" if predicted=="PASS" else "NEGATIVE_CONTROL_CONSISTENT",(test_id,report))
                 self.assertTrue(report["protected_restored"])
@@ -184,7 +186,7 @@ class CrossDomainTests(unittest.TestCase):
         if dest:
             p=Path(dest);p.mkdir(parents=True,exist_ok=True)
             (p/"diagnosis-interventions.json").write_text(json.dumps({"schema":"tf-diagnosis-interventions-v1",
-                "tested_sha":os.environ.get("GITHUB_SHA","LOCAL_UNCOMMITTED"),"reports":reports,
+                "tested_sha":os.environ.get("GITHUB_SHA","LOCAL_UNCOMMITTED"),"reports":reports,"rejections":rejections,
                 "provider_invocation":"NOT_APPLICABLE","reviewer_identity":"SYNTHETIC_TEST_ROLE_NOT_AUTHENTICATED",
                 "release_eligible":False},sort_keys=True,indent=2)+"\n",encoding="utf-8")
         print("TF058-061: four actual domain interventions, four negative substitutions, reviewer and drift controls",flush=True)

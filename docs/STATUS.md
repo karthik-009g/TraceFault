@@ -287,3 +287,7 @@ Adds standalone pairwise ROC/AP, confusion, calibration, slice, drift, latency a
 ## TF055–057 independent metrics and official ledger verification
 
 G6 run 49619434320 at 91bc4afa62e81877066a0b1a8e8b322c4d5b46a9 passed 11 tests, full independent metric/mutation/paired audit and three evidence-corruption controls. Downloaded archive 16916313370 SHA/CRC verified; local raw ROC, eligible identities, classification counts and paired correctness independently recomputed. 140 attempts, 120 witnessed records, 60 valid inference faults, 30 controls, 20 invalid-data rejections, 20 unmet preconditions, 10 inconclusive. Of 60 valid faults 18 worsened correctness, 12 improved it, 30 did not change correctness. Paired polarity fault accuracy 50%→30%, AUC .663627→.336373. Previous TF052–054 archive independently rehashed and CRC checked as follow-up. Official frozen ledger verifier passed 116/342 (33.918129%), 33/86, G0–G2, AC02/03/04/07 mapped task coverage, deployment_ready=false. Exact audit docs/audit/TF055_TF057_FINAL_RUNTIME_REVIEW.json; tracker updated. No independent hidden, original taxonomy or external release claim. No merge/deployment.
+
+## TF058–060 trace and snapshot verification candidate
+
+Strict trace graph validation, case-insensitive reviewer separation, typed stage enforcement, protected state binding to frozen domain assets, actual eight rejected review records, replay budget and drift controls. Independent standard-library archive auditor and private-copy corruption controls. CI pending; no external reviewer/provider claim or ledger changes.

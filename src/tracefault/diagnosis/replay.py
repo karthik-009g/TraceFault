@@ -20,6 +20,41 @@ def check_hash(v):
 def ident(v):
     if type(v) is not str or not re.fullmatch(r"[A-Za-z0-9_.:@-]{1,128}",v):raise ValueError("bounded identity required")
 
+def validate_trace(records):
+    """Validate bounded, single-root trace ancestry and times, fail closed."""
+    if type(records) is not list or not 1<=len(records)<=128:
+        raise ValueError("bounded trace required")
+    fields={"trace_id","span_id","parent_id","stage","start_ns","end_ns","status","attributes","missing_evidence","evidence_ids"}
+    by={};roots=[]
+    for s in records:
+        if type(s) is not dict or set(s)!=fields:
+            raise ValueError("trace schema")
+        for k,n in (("trace_id",32),("span_id",16)):
+            if type(s[k]) is not str or not re.fullmatch(r"[0-9a-f]{"+str(n)+r"}",s[k]) or int(s[k],16)==0:
+                raise ValueError("trace identity")
+        if s["span_id"] in by or type(s["start_ns"]) is not int or type(s["end_ns"]) is not int or not 0<s["start_ns"]<=s["end_ns"]:
+            raise ValueError("duplicate span or invalid time")
+        if s["stage"] not in ("CASE","PREPARE","GENERATE","EXECUTE","RETRIEVE","TOOL","ORACLE","EVALUATE","PERSIST","ADAPTER") or s["status"] not in ("OK","ERROR"):
+            raise ValueError("trace stage or status")
+        if type(s["attributes"]) is not dict or type(s["missing_evidence"]) is not list or type(s["evidence_ids"]) is not list:
+            raise ValueError("trace metadata")
+        by[s["span_id"]]=s
+        if s["parent_id"] is None:roots.append(s)
+        elif type(s["parent_id"]) is not str:raise ValueError("parent identity")
+    if len(roots)!=1 or roots[0]["stage"]!="CASE":raise ValueError("one CASE root required")
+    root=roots[0]
+    for s in records:
+        if s["trace_id"]!=root["trace_id"]:raise ValueError("mixed traces")
+        if s is root:continue
+        if s["stage"]=="CASE":raise ValueError("nested CASE")
+        seen={s["span_id"]};child=s
+        while child is not root:
+            parent=by.get(child["parent_id"])
+            if parent is None or parent["span_id"] in seen or not parent["start_ns"]<=child["start_ns"]<=child["end_ns"]<=parent["end_ns"]:
+                raise ValueError("orphan, cyclic or out-of-bounds span")
+            seen.add(parent["span_id"]);child=parent
+    return root
+
 class Domain(StrEnum):
     SQL="SQL"
     RAG="RAG"
@@ -101,7 +136,8 @@ class Run:
             if type(v) is not str or not 0<len(v.encode())<=2*1024*1024 or canonical(json.loads(v))!=v:raise ValueError("canonical bounded evidence")
         if digest(json.loads(self.evidence_json)["output"])!=self.output_sha256:raise ValueError("output evidence mismatch")
         traces=json.loads(self.trace_json)
-        if type(traces) is not list or not traces:raise ValueError("actual trace required")
+        root=validate_trace(traces)
+        if self.verdict in ("PASS","FAIL") and any(s["status"]!="OK" for s in traces):raise ValueError("assessed execution contains failed span")
     @property
     def sha256(self):return digest(asdict(self))
     @property
@@ -127,7 +163,7 @@ class Hypothesis:
     uncertainty:str
     def __post_init__(self):
         for v in (self.hypothesis_id,self.test_id,self.author_id):ident(v)
-        if not isinstance(self.domain,Domain) or self.stage not in STAGES[self.domain]:raise ValueError("stage/domain mismatch")
+        if not isinstance(self.domain,Domain) or not isinstance(self.stage,Stage) or self.stage not in STAGES[self.domain]:raise ValueError("stage/domain mismatch")
         for v in (self.snapshot_sha256,self.baseline_run_sha256,self.source_artifact_sha256,self.replacement_artifact_sha256):check_hash(v)
         if self.source_artifact_sha256==self.replacement_artifact_sha256:raise ValueError("one non-noop substitution required")
         if self.predicted_verdict not in ("PASS","FAIL"):raise ValueError("discriminating prediction required")
@@ -154,7 +190,7 @@ class Registration:
     execute:object
     def __post_init__(self):
         ident(self.test_id)
-        if not isinstance(self.domain,Domain) or self.stage not in STAGES[self.domain] or not callable(self.snapshot) or not callable(self.execute):
+        if not isinstance(self.domain,Domain) or not isinstance(self.stage,Stage) or self.stage not in STAGES[self.domain] or not callable(self.snapshot) or not callable(self.execute):
             raise ValueError("trusted server registration required")
         if type(self.allowed_artifacts) is not tuple or not 2<=len(self.allowed_artifacts)<=16 or len(set(self.allowed_artifacts))!=len(self.allowed_artifacts):
             raise ValueError("explicit artifact allowlist")
@@ -182,13 +218,17 @@ class Investigator:
         result=r.execute(snapshot,artifact)
         if not isinstance(result,Run) or result.snapshot_sha256!=snapshot.sha256 or result.artifact_sha256!=artifact.sha256:
             raise ValueError("execution lineage mismatch")
+        protected_key={Domain.SQL:"database",Domain.AGENT:"database",Domain.RAG:"corpus",Domain.DATA_ML:"data"}[snapshot.domain]
+        if result.protected_before_sha256!=dict(snapshot.assets)[protected_key]:raise ValueError("protected state does not match frozen asset")
+        root=validate_trace(json.loads(result.trace_json))
+        if root["attributes"].get("domain")!=snapshot.domain.value:raise ValueError("trace domain mismatch")
         if r.snapshot()!=snapshot:raise ValueError("post-execution environment drift")
         return result
 
     def investigate(self,hypothesis,review,snapshot,baseline,source,replacement):
         if not isinstance(hypothesis,Hypothesis) or not isinstance(review,Review) or not isinstance(baseline,Run):
             raise ValueError("typed investigation required")
-        if (review.hypothesis_sha256!=hypothesis.sha256 or review.reviewer_id==hypothesis.author_id or
+        if (review.hypothesis_sha256!=hypothesis.sha256 or review.reviewer_id.casefold()==hypothesis.author_id.casefold() or
             (hypothesis.domain,hypothesis.stage)!=(snapshot.domain,source.stage) or source.stage!=replacement.stage or
             (hypothesis.snapshot_sha256,hypothesis.baseline_run_sha256,hypothesis.source_artifact_sha256,hypothesis.replacement_artifact_sha256)!=
             (snapshot.sha256,baseline.sha256,source.sha256,replacement.sha256) or
