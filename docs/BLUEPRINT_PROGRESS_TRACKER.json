@@ -1,6 +1,6 @@
 {
   "schema": "tf-blueprint-tracker-v1",
-  "evidence_snapshot_sha": "91bc4afa62e81877066a0b1a8e8b322c4d5b46a9",
+  "evidence_snapshot_sha": "dec8ce47ced5d48db231e27f464c75c10758aab8",
   "ledger_blob": "8b86d2bf967679db0bdd8afae381a1327416f51e",
   "official": {
     "accepted_tasks": 33,
@@ -1362,8 +1362,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49229873427,
-      "remaining": "Typed stages and evidence-linked hypotheses exercised on four synthetic domains."
+      "run_id": 49738013813,
+      "remaining": "Eight typed, evidence-linked hypotheses across four domains, exact predicted verdicts and uncertainty; independent snapshot/artifact/run digest review. Controlled synthetic scope only.",
+      "tested_sha": "dec8ce47ced5d48db231e27f464c75c10758aab8"
     },
     {
       "id": "TF059",
@@ -1381,8 +1382,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49229873427,
-      "remaining": "Bounded interventions and reviewer rejection controls; no independently authenticated reviewer."
+      "run_id": 49738013813,
+      "remaining": "Eight rejected reviews execute zero replays; case-insensitive author/reviewer separation, stage allowlist, bounded budget and stop-on-baseline-drift controls passed. Synthetic reviewer identities, no external authentication or general causal claim.",
+      "tested_sha": "dec8ce47ced5d48db231e27f464c75c10758aab8"
     },
     {
       "id": "TF060",
@@ -1400,8 +1402,9 @@
       "evidence_scope": "TASK_SPECIFIC",
       "external_owner": false,
       "status": "SCOPED_RUNTIME_EVIDENCE",
-      "run_id": 49229873427,
-      "remaining": "Frozen snapshots, artifact bindings, state restoration and traces; no live model state."
+      "run_id": 49738013813,
+      "remaining": "Four frozen domain snapshots and 20 actual distinct local executions, all protected state digests restored; 75 unique trace spans independently checked. Trace graph, snapshot state binding and corrupted evidence controls passed. Not a general production snapshot or live model-state engine.",
+      "tested_sha": "dec8ce47ced5d48db231e27f464c75c10758aab8"
     },
     {
       "id": "TF061",

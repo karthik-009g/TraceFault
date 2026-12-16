@@ -1,0 +1,71 @@
+{
+  "schema": "tf058-060-final-runtime-review-v1",
+  "tested_sha": "dec8ce47ced5d48db231e27f464c75c10758aab8",
+  "run_id": 49738013813,
+  "job_id": 153219694200,
+  "conclusion": "success",
+  "artifact_id": 16971186725,
+  "archive_sha256": "c08f0bd06487429c7a1a2fe68b1df8013948a43a480c4f9ea0f0053ac66ea727",
+  "archive_size": 105218,
+  "archive_independently_rehashed": true,
+  "zip_crc_verified": true,
+  "member_sha256": {
+    "diagnosis-interventions.json": "41688982d4a4b663bd5915b8eef3f542f860afb3b450b05f962052a92014d29c",
+    "diagnosis-independent-review.json": "136c2a95017146efd12da0a78d1534374824be2d856c13c8b5fca1116c1eeb7b",
+    "diagnosis-negative-controls.json": "3375d81226576706dc0285b343369633bb67f5a197c46cb6533bec1c304d8706",
+    "progress.json": "fa0fee5e0d4a551026c5ffaa616af9f898ea0a9301dbca55665702cb467a46f8"
+  },
+  "tests": 8,
+  "negative_controls": 3,
+  "domains": [
+    "SQL",
+    "RAG",
+    "AGENT",
+    "DATA_ML"
+  ],
+  "snapshots": 4,
+  "hypotheses": 8,
+  "rejected_reviews": 8,
+  "unique_runs": 20,
+  "restored_runs": 20,
+  "output_hashes_recomputed": 20,
+  "spans": 75,
+  "classifications": {
+    "INTERVENTION_SUPPORTED": 4,
+    "NEGATIVE_CONTROL_CONSISTENT": 4
+  },
+  "core_regression": {
+    "run_id": 49738013821,
+    "conclusion": "success"
+  },
+  "compose_regression": {
+    "run_id": 49738013834,
+    "status_at_review": "in_progress"
+  },
+  "review_basis": "Actual G7 success, independent CI lineage audit and three private-copy corruption controls. Downloaded ZIP independently rehashed and CRC checked; all 20 distinct run hashes, protected restoration digests and output evidence digests independently recomputed locally. Trace graph and snapshot bindings verified by CI audit.",
+  "limitations": [
+    "Controlled reference executions only; not universal causality or independent heldout.",
+    "Reviewer identities are synthetic trusted roles, not independently authenticated.",
+    "Cooperative replay budget; no production writes, external provider or live model snapshots.",
+    "Formal acceptance remains blocked by TF034."
+  ],
+  "official": {
+    "verified_tasks": 33,
+    "verified_weight": 116,
+    "total_weight": 342,
+    "total_tasks": 86,
+    "weighted_verification_percent": 33.918129,
+    "accepted_gates": [
+      "G0",
+      "G1",
+      "G2"
+    ],
+    "release_criteria_task_coverage": [
+      "AC02",
+      "AC03",
+      "AC04",
+      "AC07"
+    ],
+    "deployment_ready": false
+  }
+}

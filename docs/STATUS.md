@@ -291,3 +291,7 @@ G6 run 49619434320 at 91bc4afa62e81877066a0b1a8e8b322c4d5b46a9 passed 11 tests, 
 ## TF058–060 trace and snapshot verification candidate
 
 Strict trace graph validation, case-insensitive reviewer separation, typed stage enforcement, protected state binding to frozen domain assets, actual eight rejected review records, replay budget and drift controls. Independent standard-library archive auditor and private-copy corruption controls. CI pending; no external reviewer/provider claim or ledger changes.
+
+## TF058–060 verified replay guards and official ledger verification
+
+G7 run 49738013813 at dec8ce47ced5d48db231e27f464c75c10758aab8 passed eight tests, independent lineage audit and three corrupted-evidence controls. Four frozen snapshots, eight hypotheses, eight rejected reviews, four supported repairs and four negative substitutions; 20 unique actual runs and 75 spans. Downloaded archive 16971186725 SHA/CRC independently verified; all 20 outputs and restoration digests independently recomputed locally. Trace graph, typed stage, case-insensitive reviewer separation, protected snapshot-state bindings and no replacement after baseline drift verified. Core run 49738013821 passed; Compose run 49738013834 still in progress at review. Official ledger 116/342, 33/86, G0–G2, deployment_ready=false. Exact audit docs/audit/TF058_TF060_FINAL_RUNTIME_REVIEW.json. Tracker updated. No merge or deployment.
